@@ -499,8 +499,21 @@
   }
 
   /* 4 Classes */
-  .class-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .class-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
   @media (max-width: 720px) { .class-grid { grid-template-columns: 1fr; } }
+  .class-summary-line { margin: 0 0 12px; font-size: 13.5px; line-height: 1.55; color: var(--body); }
+  .class-summary-label { margin-right: 8px; font-size: 12.5px; font-weight: 800; color: var(--muted); }
+  .class-toggle {
+    display: block; width: 100%; min-height: 44px; padding: 10px 16px; border-radius: 10px;
+    border: 1px solid var(--navy); background: var(--surface); color: var(--navy);
+    font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    transition: background .12s, color .12s, transform .1s;
+  }
+  .class-toggle:hover { background: var(--navy); color: #fff; }
+  .class-toggle:active { transform: translateY(1px); }
+  .class-toggle:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .class-body { margin-top: 16px; }
+  .class-body[hidden] { display: none; }
   .class-card {
     background: var(--surface);
     border: 1px solid var(--border);
@@ -1303,74 +1316,94 @@
 
     <div class="class-grid">
       <article class="class-card cc1">
-        <span class="class-badge">중등 · 기초</span>
-        <h3>중학교 기초반</h3>
-        <dl class="class-meta">
-          <div><dt>대상</dt><dd>영어 문법을 처음 시작했거나 기본 용어가 낯선 중학생</dd></div>
-          <div><dt>목표</dt><dd>중학 영어 문장의 뼈대를 이해하고 짧은 지문을 스스로 읽기</dd></div>
-        </dl>
-        <ul class="class-points">
-          <li>8품사와 문장 성분(주어·동사·목적어·보어) 기본기</li>
-          <li>기본 시제 · 부정문 · 의문문 등 중등 기본 문장 틀 반복 연습</li>
-          <li>짧은 지문 직독직해로 문법 개념을 독해와 연결</li>
-        </ul>
-        <div class="class-actions">
-          <button type="button" class="go-archive" data-class="기초문법">기초문법 복습 →</button>
-          <button type="button" class="go-archive" data-class="기초독해">기초독해 복습 →</button>
+        <div class="class-head">
+          <span class="class-badge">중등 · 기초</span>
+          <h3>중학교 기초반</h3>
+          <p class="class-summary-line"><span class="class-summary-label">대상</span>영어 문법을 처음 시작했거나 기본 용어가 낯선 중학생</p>
+          <button type="button" class="class-toggle" aria-expanded="false" aria-controls="classBody1">상세 보기 ▾</button>
+        </div>
+        <div class="class-body" id="classBody1" hidden>
+          <dl class="class-meta">
+            <div><dt>목표</dt><dd>중학 영어 문장의 뼈대를 이해하고 짧은 지문을 스스로 읽기</dd></div>
+          </dl>
+          <ul class="class-points">
+            <li>8품사와 문장 성분(주어·동사·목적어·보어) 기본기</li>
+            <li>기본 시제 · 부정문 · 의문문 등 중등 기본 문장 틀 반복 연습</li>
+            <li>짧은 지문 직독직해로 문법 개념을 독해와 연결</li>
+          </ul>
+          <div class="class-actions">
+            <button type="button" class="go-archive" data-class="기초문법">기초문법 복습 →</button>
+            <button type="button" class="go-archive" data-class="기초독해">기초독해 복습 →</button>
+          </div>
         </div>
       </article>
 
       <article class="class-card cc2">
-        <span class="class-badge">중등 · 중급</span>
-        <h3>중학교 중급반</h3>
-        <dl class="class-meta">
-          <div><dt>대상</dt><dd>기초 문법을 마쳤거나 중등 내신과 고1 진입 독해가 필요한 중학생</dd></div>
-          <div><dt>목표</dt><dd>중등 핵심 어법을 정리하고 서술형 영작과 문장 구조 분석으로 내신·고1 진입 독해 완성</dd></div>
-        </dl>
-        <ul class="class-points">
-          <li>관계사 · 분사 · 수동태 등 중등 핵심 어법 단원 정리</li>
-          <li>어법 선택 문제와 서술형 영작으로 정확성 훈련</li>
-          <li>구와 절 단위 문장 구조 분석으로 중학 내신~고1 진입 독해</li>
-        </ul>
-        <div class="class-actions">
-          <button type="button" class="go-archive" data-class="기본문법">기본문법 복습 →</button>
-          <button type="button" class="go-archive" data-class="기본독해">기본독해 복습 →</button>
+        <div class="class-head">
+          <span class="class-badge">중등 · 중급</span>
+          <h3>중학교 중급반</h3>
+          <p class="class-summary-line"><span class="class-summary-label">대상</span>기초 문법을 마쳤거나 중등 내신과 고1 진입 독해가 필요한 중학생</p>
+          <button type="button" class="class-toggle" aria-expanded="false" aria-controls="classBody2">상세 보기 ▾</button>
+        </div>
+        <div class="class-body" id="classBody2" hidden>
+          <dl class="class-meta">
+            <div><dt>목표</dt><dd>중등 핵심 어법을 정리하고 서술형 영작과 문장 구조 분석으로 내신·고1 진입 독해 완성</dd></div>
+          </dl>
+          <ul class="class-points">
+            <li>관계사 · 분사 · 수동태 등 중등 핵심 어법 단원 정리</li>
+            <li>어법 선택 문제와 서술형 영작으로 정확성 훈련</li>
+            <li>구와 절 단위 문장 구조 분석으로 중학 내신~고1 진입 독해</li>
+          </ul>
+          <div class="class-actions">
+            <button type="button" class="go-archive" data-class="기본문법">기본문법 복습 →</button>
+            <button type="button" class="go-archive" data-class="기본독해">기본독해 복습 →</button>
+          </div>
         </div>
       </article>
 
       <article class="class-card cc3">
-        <span class="class-badge">고등 · 기초</span>
-        <h3>고등학교 기초반</h3>
-        <dl class="class-meta">
-          <div><dt>대상</dt><dd>고등 어법·구문이 낯설거나 내신 지문 해석의 기본기를 다지고 싶은 고등학생</dd></div>
-          <div><dt>목표</dt><dd>고등 필수 어법을 총정리하고 구문 끊어 읽기로 내신 지문 해석력과 모의고사 기본기 다지기</dd></div>
-        </dl>
-        <ul class="class-points">
-          <li>고등 필수 어법 총정리</li>
-          <li>구문 끊어 읽기와 문장 구조 분석 훈련</li>
-          <li>내신 지문 해석력과 짧은 모의고사 유형 기본기 다지기</li>
-        </ul>
-        <div class="class-actions">
-          <button type="button" class="go-archive" data-class="기본문법">기본문법 복습 →</button>
-          <button type="button" class="go-archive" data-class="기초독해">기초독해 복습 →</button>
+        <div class="class-head">
+          <span class="class-badge">고등 · 기초</span>
+          <h3>고등학교 기초반</h3>
+          <p class="class-summary-line"><span class="class-summary-label">대상</span>고등 어법·구문이 낯설거나 내신 지문 해석의 기본기를 다지고 싶은 고등학생</p>
+          <button type="button" class="class-toggle" aria-expanded="false" aria-controls="classBody3">상세 보기 ▾</button>
+        </div>
+        <div class="class-body" id="classBody3" hidden>
+          <dl class="class-meta">
+            <div><dt>목표</dt><dd>고등 필수 어법을 총정리하고 구문 끊어 읽기로 내신 지문 해석력과 모의고사 기본기 다지기</dd></div>
+          </dl>
+          <ul class="class-points">
+            <li>고등 필수 어법 총정리</li>
+            <li>구문 끊어 읽기와 문장 구조 분석 훈련</li>
+            <li>내신 지문 해석력과 짧은 모의고사 유형 기본기 다지기</li>
+          </ul>
+          <div class="class-actions">
+            <button type="button" class="go-archive" data-class="기본문법">기본문법 복습 →</button>
+            <button type="button" class="go-archive" data-class="기초독해">기초독해 복습 →</button>
+          </div>
         </div>
       </article>
 
       <article class="class-card cc4">
-        <span class="class-badge">고등 · 중급</span>
-        <h3>고등학교 중급반</h3>
-        <dl class="class-meta">
-          <div><dt>대상</dt><dd>고1~고3 모의고사 유형별 논리 풀이와 실전 시간 배분을 익히려는 고등학생</dd></div>
-          <div><dt>목표</dt><dd>모의고사 유형별 논리 풀이와 오답 근거 정리로 수능 1등급 대비</dd></div>
-        </dl>
-        <ul class="class-points">
-          <li>고1~고3 모의고사 유형별 논리 풀이(빈칸·순서·삽입)</li>
-          <li>실전 듣기·독해 시간 배분 훈련</li>
-          <li>오답 근거 정리 및 수능 1등급 대비</li>
-        </ul>
-        <div class="class-actions">
-          <button type="button" class="go-archive" data-class="기본독해">기본독해 복습 →</button>
-          <button type="button" class="go-archive" data-class="모의고사반">모의고사반 복습 →</button>
+        <div class="class-head">
+          <span class="class-badge">고등 · 중급</span>
+          <h3>고등학교 중급반</h3>
+          <p class="class-summary-line"><span class="class-summary-label">대상</span>고1~고3 모의고사 유형별 논리 풀이와 실전 시간 배분을 익히려는 고등학생</p>
+          <button type="button" class="class-toggle" aria-expanded="false" aria-controls="classBody4">상세 보기 ▾</button>
+        </div>
+        <div class="class-body" id="classBody4" hidden>
+          <dl class="class-meta">
+            <div><dt>목표</dt><dd>모의고사 유형별 논리 풀이와 오답 근거 정리로 수능 1등급 대비</dd></div>
+          </dl>
+          <ul class="class-points">
+            <li>고1~고3 모의고사 유형별 논리 풀이(빈칸·순서·삽입)</li>
+            <li>실전 듣기·독해 시간 배분 훈련</li>
+            <li>오답 근거 정리 및 수능 1등급 대비</li>
+          </ul>
+          <div class="class-actions">
+            <button type="button" class="go-archive" data-class="기본독해">기본독해 복습 →</button>
+            <button type="button" class="go-archive" data-class="모의고사반">모의고사반 복습 →</button>
+          </div>
         </div>
       </article>
     </div>
@@ -2422,6 +2455,18 @@
 
   filterBtns.forEach(btn => {
     btn.addEventListener("click", () => setArchiveFilter(btn.dataset.filter));
+  });
+
+  // 4개 반 수업 안내 아코디언: 기본 접힘 → '상세 보기' 버튼으로 펼치고 접기
+  document.querySelectorAll(".class-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const body = document.getElementById(btn.getAttribute("aria-controls"));
+      if (!body) return;
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      body.hidden = !open;
+      btn.textContent = open ? "접기 ▴" : "상세 보기 ▾";
+    });
   });
 
   // 반 카드의 "~ 복습 →" 버튼: 해당 영역 필터 선택 + 복습 자료실로 부드럽게 스크롤
