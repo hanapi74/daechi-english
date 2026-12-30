@@ -1118,14 +1118,14 @@
       <div class="try-head">
         <span class="try-badge">📰 NEWS VOCAB · 뜻 가리기 테스트</span>
         <h2 id="vocabTitle">필수 뉴스 영단어 · 뜻 가리기 테스트</h2>
-        <p class="try-sub">경제 · 국제 · 정치 · 기술 · 비즈니스 기사에 자주 나오는 핵심 뉴스 영단어를 Day별 20단어씩 모았어요. Day를 고르고, 카드를 탭해 뜻과 예문 해석을 열었다 닫았다 하며 외워 보세요. 외운 단어는 오른쪽 ✓ 버튼으로 체크할 수 있어요.</p>
+        <p class="try-sub">경제 · 국제 · 정치 · 기술 · 비즈니스 · 환경 기사에 자주 나오는 핵심 뉴스 영단어를 Day별 20단어씩 모았어요. Day를 고르고, 카드를 탭해 뜻과 예문 해석을 열었다 닫았다 하며 외워 보세요. 외운 단어는 오른쪽 ✓ 버튼으로 체크할 수 있어요.</p>
       </div>
       <div class="vocab-day-bar" id="vocabDayBar" role="tablist" aria-label="뉴스 영단어 Day 선택"></div>
       <p class="vocab-meta" id="vocabMeta"></p>
       <div class="vocab-player" id="vocabPlayer" hidden></div>
       <div class="vocab-summary">
         <span class="vocab-progress" id="vocabProgress" aria-live="polite">✓ 0 / 20 완료</span>
-        <button type="button" class="vocab-toggle" id="vocabToggle" aria-expanded="false" aria-controls="vocabPanel">Day 4 · 단어 20개 보기 ▾</button>
+        <button type="button" class="vocab-toggle" id="vocabToggle" aria-expanded="false" aria-controls="vocabPanel">Day 5 · 단어 20개 보기 ▾</button>
       </div>
       <div class="vocab-panel" id="vocabPanel" hidden>
         <div class="vocab-controls">
@@ -1320,10 +1320,139 @@
     }
   ];
 
-  // ===================== 필수 뉴스 영단어 데이터 (Day 1~4 · 80단어) =====================
+  // ===================== 필수 뉴스 영단어 데이터 (Day 1~5 · 100단어) =====================
   // day: Day 번호 · theme: 테마 · date: 수업 날짜 · audio: 같은 폴더의 낭독 MP3 파일명(없으면 빈 문자열 → 플레이어 자동 숨김)
   // words: word(단어) · meaning(뜻·품사) · example(영어 예문) · translation(예문 한국어 해석)
   const NEWS_VOCAB_DAYS = [
+  {
+    "day": 5,
+    "label": "Day 5",
+    "theme": "환경·에너지·기후",
+    "date": "2026-12-31",
+    "audio": "news_vocab_day5_en.mp3",
+    "words": [
+      {
+        "word": "emission",
+        "meaning": "(n.) 배출(량), 배기가스",
+        "example": "The report found that global carbon emissions hit a record high last year.",
+        "translation": "보고서는 지난해 전 세계 탄소 배출량이 사상 최고치를 기록했다고 밝혔다."
+      },
+      {
+        "word": "decarbonize",
+        "meaning": "(v.) 탈탄소화하다, 탄소를 줄이다",
+        "example": "The utility plans to decarbonize its power fleet by replacing coal with solar and wind.",
+        "translation": "그 전력회사는 석탄을 태양광·풍력으로 대체해 발전 설비를 탈탄소화할 계획이다."
+      },
+      {
+        "word": "renewable",
+        "meaning": "(adj./n.) 재생 가능한; 재생에너지",
+        "example": "Renewable sources now supply more than a third of the country's electricity.",
+        "translation": "이제 재생에너지원이 그 나라 전력의 3분의 1 이상을 공급한다."
+      },
+      {
+        "word": "grid",
+        "meaning": "(n.) 전력망, 송배전망",
+        "example": "Upgrading the aging grid is essential to connecting new wind farms.",
+        "translation": "노후 전력망을 개선하는 것이 새 풍력 단지들을 연결하는 데 필수적이다."
+      },
+      {
+        "word": "drought",
+        "meaning": "(n.) 가뭄",
+        "example": "A severe drought has forced farmers to cut their crop yields for a third straight year.",
+        "translation": "심각한 가뭄으로 농부들은 3년 연속 수확량을 줄여야 했다."
+      },
+      {
+        "word": "wildfire",
+        "meaning": "(n.) 산불, 들불",
+        "example": "Dry winds fanned the wildfire across thousands of hectares of forest.",
+        "translation": "건조한 바람이 수천 헥타르의 숲으로 산불을 번지게 했다."
+      },
+      {
+        "word": "curtail",
+        "meaning": "(v.) 줄이다, 축소하다",
+        "example": "Grid operators curtail solar output when supply exceeds demand on sunny afternoons.",
+        "translation": "전력망 운영자는 화창한 오후에 공급이 수요를 넘으면 태양광 발전량을 줄인다."
+      },
+      {
+        "word": "cap-and-trade",
+        "meaning": "(n.) 배출권거래제",
+        "example": "The state's cap-and-trade program sets a declining limit on industrial emissions.",
+        "translation": "그 주의 배출권거래제는 산업 배출량에 대해 매년 줄어드는 상한을 설정한다."
+      },
+      {
+        "word": "offset",
+        "meaning": "(n./v.) 상쇄(하다), 탄소 상쇄",
+        "example": "Airlines rely on carbon offsets to market flights as carbon neutral.",
+        "translation": "항공사들은 항공편을 탄소 중립으로 홍보하기 위해 탄소 상쇄에 의존한다."
+      },
+      {
+        "word": "fossil",
+        "meaning": "(adj./n.) 화석연료의; 화석연료",
+        "example": "Burning fossil fuels accounts for the bulk of global greenhouse gas emissions.",
+        "translation": "화석연료 연소는 전 세계 온실가스 배출량의 대부분을 차지한다."
+      },
+      {
+        "word": "phase-out",
+        "meaning": "(n.) 단계적 폐지, 점진적 감축",
+        "example": "The summit produced a pledge for a gradual phase-out of unabated coal power.",
+        "translation": "정상회담에서는 감축 설비 없는 석탄 발전의 단계적 폐지를 위한 공약이 나왔다."
+      },
+      {
+        "word": "intermittent",
+        "meaning": "(adj.) 간헐적인, 불규칙한",
+        "example": "Battery storage helps balance intermittent wind and solar power.",
+        "translation": "배터리 저장 장치는 간헐적인 풍력·태양광 전력을 균형 잡는 데 도움이 된다."
+      },
+      {
+        "word": "conservation",
+        "meaning": "(n.) 보전, 보호, 절약",
+        "example": "The new rules aim to protect wildlife and water conservation in the river basin.",
+        "translation": "새 규정은 유역의 야생동물 보호와 수자원 보전을 목표로 한다."
+      },
+      {
+        "word": "mitigation",
+        "meaning": "(n.) 완화(책), 경감",
+        "example": "Climate mitigation costs far less than the damage from unchecked warming, the study says.",
+        "translation": "연구에 따르면 기후 완화 비용은 억제되지 않은 온난화의 피해보다 훨씬 적다."
+      },
+      {
+        "word": "adaptation",
+        "meaning": "(n.) 적응(책)",
+        "example": "Coastal cities are investing in flood barriers as part of their climate adaptation plans.",
+        "translation": "해안 도시들은 기후 적응 계획의 일환으로 홍수 방벽에 투자하고 있다."
+      },
+      {
+        "word": "contamination",
+        "meaning": "(n.) 오염",
+        "example": "Tests showed heavy metal contamination in the groundwater near the mine.",
+        "translation": "검사 결과 광산 인근 지하수에서 중금속 오염이 검출됐다."
+      },
+      {
+        "word": "landfill",
+        "meaning": "(n.) 매립지, 쓰레기 매립장",
+        "example": "New rules require large landfills to capture methane gas from rotting waste.",
+        "translation": "새 규정은 대형 매립지에 썩는 쓰레기에서 나오는 메탄가스를 포집하도록 요구한다."
+      },
+      {
+        "word": "biofuel",
+        "meaning": "(n.) 바이오연료",
+        "example": "The airline tested a biofuel blend made from used cooking oil on a long-haul flight.",
+        "translation": "그 항공사는 장거리 항공편에서 폐식용유로 만든 바이오연료 혼합유를 시험했다."
+      },
+      {
+        "word": "reservoir",
+        "meaning": "(n.) 저수지, 저수 댐; 저장소",
+        "example": "Low rainfall left the city's main reservoir well below its normal level.",
+        "translation": "적은 강수량으로 도시의 주 저수지 수위가 평년보다 훨씬 낮아졌다."
+      },
+      {
+        "word": "permafrost",
+        "meaning": "(n.) 영구동토(층)",
+        "example": "Thawing permafrost releases methane and threatens roads and buildings in the Arctic.",
+        "translation": "녹고 있는 영구동토는 메탄을 방출하고 북극의 도로와 건물을 위협한다."
+      }
+    ]
+  },
   {
     "day": 4,
     "label": "Day 4",
