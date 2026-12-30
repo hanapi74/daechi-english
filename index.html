@@ -821,6 +821,82 @@
     .try-reading-grid { grid-template-columns: 1fr; }
   }
 
+  /* 필수 뉴스 영단어 · 뜻 가리기 테스트 (#vocab) */
+  .vocab-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--navy);
+    border-radius: 18px;
+    box-shadow: 0 14px 40px rgba(14, 34, 61, 0.10);
+    padding: 30px 30px 26px;
+  }
+  @media (max-width: 768px) { .vocab-card { padding: 22px 16px 18px; } }
+  .vocab-day-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .vocab-day-btn {
+    min-height: 44px; padding: 10px 18px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+    transition: all .14s;
+  }
+  .vocab-day-btn:hover { border-color: var(--gold); color: var(--gold-dark); }
+  .vocab-day-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .vocab-day-btn:focus-visible,
+  .vocab-ctrl-btn:focus-visible,
+  .vocab-main:focus-visible,
+  .vocab-check:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .vocab-meta { margin: 0 0 12px; font-size: 13.5px; color: var(--body); font-weight: 700; }
+  .vocab-meta .vocab-date { color: var(--muted); font-weight: 600; margin-left: 6px; }
+  .vocab-player {
+    margin: 0 0 14px; padding: 12px 14px; border-radius: 12px;
+    background: var(--gold-soft); border: 1px solid var(--gold);
+  }
+  .vocab-player-label { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--gold-dark); }
+  .vocab-audio { width: 100%; display: block; }
+  .vocab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+  .vocab-ctrl-btn {
+    min-height: 44px; padding: 10px 16px; border-radius: 10px;
+    border: 1px solid var(--navy); background: var(--surface); color: var(--navy);
+    font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    transition: background .12s, color .12s, transform .1s;
+  }
+  .vocab-ctrl-btn:hover { background: var(--navy); color: #fff; }
+  .vocab-ctrl-btn:active { transform: translateY(1px); }
+  .vocab-ctrl-btn[aria-pressed="true"] { background: var(--navy); color: #fff; }
+  .vocab-progress { margin-left: auto; font-size: 13.5px; font-weight: 800; color: var(--teal); }
+  .vocab-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (max-width: 720px) { .vocab-grid { grid-template-columns: 1fr; } }
+  .vocab-item {
+    display: flex; align-items: stretch; gap: 8px;
+    background: var(--ivory); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px 10px 10px 14px;
+    transition: border-color .12s, background .12s;
+  }
+  .vocab-item.is-done { border-color: var(--teal); background: var(--teal-soft); }
+  .vocab-main {
+    flex: 1 1 auto; min-height: 44px; min-width: 0;
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+    background: transparent; border: none; padding: 4px 2px; text-align: left;
+    font-family: inherit; cursor: pointer; color: var(--ink);
+  }
+  .vocab-no { font-size: 11.5px; font-weight: 800; color: var(--gold-dark); letter-spacing: 0.2px; }
+  .vocab-word { font-size: 18px; font-weight: 800; color: var(--navy); letter-spacing: -0.2px; line-height: 1.3; word-break: break-word; }
+  .vocab-ex-en { font-size: 13px; color: var(--body); line-height: 1.55; }
+  .vocab-answer { display: block; width: 100%; margin-top: 2px; }
+  .vocab-item.is-hidden .vocab-answer { display: none; }
+  .vocab-meaning { display: block; font-size: 14.5px; font-weight: 800; color: var(--gold-dark); line-height: 1.5; }
+  .vocab-ex-ko { display: block; font-size: 13px; color: var(--muted); line-height: 1.55; margin-top: 2px; }
+  .vocab-hint { display: none; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 2px; }
+  .vocab-item.is-hidden .vocab-hint { display: inline-block; }
+  .vocab-check {
+    flex: 0 0 auto; width: 44px; min-height: 44px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+    font-size: 18px; font-weight: 800; font-family: inherit; cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s;
+  }
+  .vocab-check:hover { border-color: var(--teal); color: var(--teal); }
+  .vocab-check[aria-pressed="true"] { background: var(--teal); border-color: var(--teal); color: #fff; }
+
   footer {
     text-align: center; padding: 28px 20px;
     font-size: 12.5px; color: var(--muted);
@@ -859,6 +935,7 @@
       <a href="#curriculum">수업 과정</a>
       <a href="#classes">반 안내</a>
       <a href="#archive">복습 자료실</a>
+      <a href="#vocab">뉴스 영단어</a>
       <a href="#system">학습 시스템</a>
       <a href="#reviews">후기</a>
       <a href="#faq">자주 묻는 질문</a>
@@ -1264,6 +1341,27 @@
   </div>
 </section>
 
+<section id="vocab" aria-labelledby="vocabTitle">
+  <div class="wrap">
+    <div class="vocab-card">
+      <div class="try-head">
+        <span class="try-badge">📰 NEWS VOCAB · 뜻 가리기 테스트</span>
+        <h2 id="vocabTitle">필수 뉴스 영단어 · 뜻 가리기 테스트</h2>
+        <p class="try-sub">경제 · 국제 · 정치 · 기술 · 비즈니스 기사에 자주 나오는 핵심 뉴스 영단어를 Day별 20단어씩 모았어요. Day를 고르고, 카드를 탭해 뜻과 예문 해석을 열었다 닫았다 하며 외워 보세요. 외운 단어는 오른쪽 ✓ 버튼으로 체크할 수 있어요.</p>
+      </div>
+      <div class="vocab-day-bar" id="vocabDayBar" role="tablist" aria-label="뉴스 영단어 Day 선택"></div>
+      <p class="vocab-meta" id="vocabMeta"></p>
+      <div class="vocab-player" id="vocabPlayer" hidden></div>
+      <div class="vocab-controls">
+        <button type="button" class="vocab-ctrl-btn" id="vocabHideAll" aria-pressed="false">🙈 전체 뜻 가리기</button>
+        <button type="button" class="vocab-ctrl-btn" id="vocabShuffle" aria-pressed="false">🔀 순서 섞기</button>
+        <span class="vocab-progress" id="vocabProgress" aria-live="polite">0 / 20 완료</span>
+      </div>
+      <div class="vocab-grid" id="vocabGrid" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
 <section class="sec-alt" id="system">
   <div class="wrap">
     <div class="sec-header">
@@ -1512,6 +1610,528 @@
       lectureBadge: "🎧 해설 강의 포함"
     }
   ];
+
+  // ===================== 필수 뉴스 영단어 데이터 (Day 1~4 · 80단어) =====================
+  // day: Day 번호 · theme: 테마 · date: 수업 날짜 · audio: 같은 폴더의 낭독 MP3 파일명(없으면 빈 문자열 → 플레이어 자동 숨김)
+  // words: word(단어) · meaning(뜻·품사) · example(영어 예문) · translation(예문 한국어 해석)
+  const NEWS_VOCAB_DAYS = [
+  {
+    "day": 4,
+    "label": "Day 4",
+    "theme": "비즈니스·기업·시장",
+    "date": "2026-12-30",
+    "audio": "news_vocab_day4_en.mp3",
+    "words": [
+      {
+        "word": "acquisition",
+        "meaning": "(n.) 인수, 매입",
+        "example": "The software giant completed its $4 billion acquisition of a cloud startup.",
+        "translation": "그 소프트웨어 거대 기업은 40억 달러 규모의 클라우드 스타트업 인수를 마무리했다."
+      },
+      {
+        "word": "merger",
+        "meaning": "(n.) 합병",
+        "example": "Regulators raised concerns that the merger could reduce competition.",
+        "translation": "규제 당국은 이번 합병이 경쟁을 줄일 수 있다고 우려를 제기했다."
+      },
+      {
+        "word": "stake",
+        "meaning": "(n.) 지분, 이해관계",
+        "example": "The sovereign wealth fund agreed to buy a 10 percent stake in the chipmaker.",
+        "translation": "그 국부펀드는 반도체 제조사 지분 10%를 매입하기로 합의했다."
+      },
+      {
+        "word": "valuation",
+        "meaning": "(n.) 기업가치 평가",
+        "example": "Investors questioned whether the startup's steep valuation was justified.",
+        "translation": "투자자들은 그 스타트업의 높은 기업가치 평가가 정당한지 의문을 제기했다."
+      },
+      {
+        "word": "revenue",
+        "meaning": "(n.) 매출, 수익",
+        "example": "Quarterly revenue beat analyst expectations on strong overseas demand.",
+        "translation": "분기 매출은 견조한 해외 수요 덕분에 애널리스트 예상치를 웃돌았다."
+      },
+      {
+        "word": "margin",
+        "meaning": "(n.) 마진, 수익률",
+        "example": "Rising raw material costs squeezed the automaker's operating margin.",
+        "translation": "원자재 가격 상승이 자동차 제조사의 영업이익률을 압박했다."
+      },
+      {
+        "word": "guidance",
+        "meaning": "(n.) 실적 전망(가이던스)",
+        "example": "Shares fell after the retailer lowered its full-year profit guidance.",
+        "translation": "소매업체가 연간 이익 전망치를 낮추자 주가가 하락했다."
+      },
+      {
+        "word": "layoff",
+        "meaning": "(n.) 정리해고, 인력 감축",
+        "example": "The company announced another round of layoffs to cut fixed costs.",
+        "translation": "회사는 고정비를 줄이기 위해 추가 정리해고를 발표했다."
+      },
+      {
+        "word": "restructure",
+        "meaning": "(v.) 구조조정하다",
+        "example": "The indebted airline plans to restructure its debt by next spring.",
+        "translation": "부채가 많은 항공사는 내년 봄까지 부채를 구조조정할 계획이다."
+      },
+      {
+        "word": "liquidity",
+        "meaning": "(n.) 유동성, 현금 흐름",
+        "example": "Tighter credit conditions reduced liquidity across smaller corporate bonds.",
+        "translation": "신용 여건 긴축으로 중소 회사채 시장 전반의 유동성이 줄어들었다."
+      },
+      {
+        "word": "buyback",
+        "meaning": "(n.) 자사주 매입",
+        "example": "The bank unveiled a $2 billion share buyback program.",
+        "translation": "은행은 20억 달러 규모의 자사주 매입 계획을 발표했다."
+      },
+      {
+        "word": "dividend",
+        "meaning": "(n.) 배당금",
+        "example": "The energy firm raised its quarterly dividend after record cash flow.",
+        "translation": "에너지 기업은 사상 최대 현금흐름을 기록한 뒤 분기 배당금을 올렸다."
+      },
+      {
+        "word": "dilution",
+        "meaning": "(n.) 지분 희석",
+        "example": "Existing shareholders worried about dilution from the new stock offering.",
+        "translation": "기존 주주들은 신규 주식 발행에 따른 지분 희석을 우려했다."
+      },
+      {
+        "word": "insolvency",
+        "meaning": "(n.) 지급불능, 파산 상태",
+        "example": "Auditors warned that the supplier faces insolvency without fresh funding.",
+        "translation": "감사인들은 신규 자금 조달이 없으면 그 공급업체가 지급불능에 빠질 수 있다고 경고했다."
+      },
+      {
+        "word": "bankruptcy",
+        "meaning": "(n.) 파산, 도산",
+        "example": "The regional chain filed for bankruptcy protection after months of losses.",
+        "translation": "그 지역 체인점은 수개월간의 적자 끝에 파산보호를 신청했다."
+      },
+      {
+        "word": "headwind",
+        "meaning": "(n.) 역풍, 악재",
+        "example": "High borrowing costs remain a major headwind for commercial real estate.",
+        "translation": "높은 차입 비용은 상업용 부동산 시장에 여전히 큰 역풍으로 남아 있다."
+      },
+      {
+        "word": "tailwind",
+        "meaning": "(n.) 순풍, 호재",
+        "example": "A weaker local currency provided a tailwind for domestic exporters.",
+        "translation": "통화 약세가 국내 수출기업들에 호재로 작용했다."
+      },
+      {
+        "word": "turnaround",
+        "meaning": "(n.) 실적 반등, 회복세",
+        "example": "The new CEO promised a rapid turnaround in the flagging mobile unit.",
+        "translation": "새 CEO는 부진한 모바일 사업부의 빠른 실적 반등을 약속했다."
+      },
+      {
+        "word": "conglomerate",
+        "meaning": "(n.) 대기업, 복합기업",
+        "example": "The industrial conglomerate sold non-core units to focus on batteries.",
+        "translation": "그 산업 복합기업은 배터리 사업에 집중하기 위해 비핵심 부문을 매각했다."
+      },
+      {
+        "word": "synergy",
+        "meaning": "(n.) 시너지 효과",
+        "example": "Executives highlighted cost synergy as the main benefit of combining both networks.",
+        "translation": "경영진은 두 네트워크 결합의 주요 이점으로 비용 시너지 효과를 강조했다."
+      }
+    ]
+  },
+  {
+    "day": 3,
+    "label": "Day 3",
+    "theme": "기술·산업·AI",
+    "date": "2026-12-29",
+    "audio": "",
+    "words": [
+      {
+        "word": "rollout",
+        "meaning": "(n.) 출시, 단계적 도입",
+        "example": "The firm delayed the nationwide rollout of its new app.",
+        "translation": "그 회사는 새 앱의 전국 출시를 연기했다."
+      },
+      {
+        "word": "deployment",
+        "meaning": "(n.) 배치, 도입, 실전 활용",
+        "example": "Hospitals sped up the deployment of AI diagnostic tools.",
+        "translation": "병원들은 AI 진단 도구 도입 속도를 높였다."
+      },
+      {
+        "word": "bottleneck",
+        "meaning": "(n.) 병목 현상, 정체 구간",
+        "example": "Packaging shortages created a major supply bottleneck.",
+        "translation": "패키징 부족이 큰 공급 병목 현상을 일으켰다."
+      },
+      {
+        "word": "outage",
+        "meaning": "(n.) (전력·서비스) 중단, 장애",
+        "example": "A cloud outage disrupted flights at several major airports.",
+        "translation": "클라우드 장애로 여러 주요 공항의 항공편 운항이 차질을 빚었다."
+      },
+      {
+        "word": "breach",
+        "meaning": "(n./v.) (보안) 유출, 침해; 위반하다",
+        "example": "Investigators traced the data breach to a stolen password.",
+        "translation": "조사관들은 데이터 유출의 원인이 도난된 비밀번호에 있음을 밝혀냈다."
+      },
+      {
+        "word": "vulnerability",
+        "meaning": "(n.) (보안) 취약점, 취약성",
+        "example": "Engineers rushed to patch a critical security vulnerability.",
+        "translation": "엔지니어들은 치명적인 보안 취약점을 서둘러 수정했다."
+      },
+      {
+        "word": "overhaul",
+        "meaning": "(n./v.) 전면 개편, 대대적 정비",
+        "example": "The platform announced a major overhaul of its privacy rules.",
+        "translation": "해당 플랫폼은 개인정보 규정의 전면 개편을 발표했다."
+      },
+      {
+        "word": "streamline",
+        "meaning": "(v.) 간소화하다, 효율화하다",
+        "example": "Automation helped the factory streamline its assembly line.",
+        "translation": "자동화는 공장이 조립 라인을 효율화하는 데 도움이 됐다."
+      },
+      {
+        "word": "benchmark",
+        "meaning": "(n./v.) 기준점, 벤치마크; 비교 평가하다",
+        "example": "The new chip topped rivals on a widely used benchmark.",
+        "translation": "새 칩은 널리 쓰이는 성능 기준에서 경쟁 제품을 앞섰다."
+      },
+      {
+        "word": "proprietary",
+        "meaning": "(adj.) 독자적인, 독점 소유의",
+        "example": "The startup protects its proprietary code under strict licenses.",
+        "translation": "그 스타트업은 엄격한 라이선스로 독자 코드를 보호한다."
+      },
+      {
+        "word": "open-source",
+        "meaning": "(adj.) 오픈 소스의, 공개 소스의",
+        "example": "Developers rallied behind the new open-source language model.",
+        "translation": "개발자들은 새 오픈 소스 언어 모델에 지지를 보냈다."
+      },
+      {
+        "word": "scalable",
+        "meaning": "(adj.) 확장 가능한",
+        "example": "Investors favored startups with scalable cloud platforms.",
+        "translation": "투자자들은 확장 가능한 클라우드 플랫폼을 갖춘 스타트업을 선호했다."
+      },
+      {
+        "word": "obsolete",
+        "meaning": "(adj.) 구식의, 쓸모없어진",
+        "example": "Rapid updates could make older devices obsolete sooner.",
+        "translation": "빠른 업데이트는 구형 기기를 더 빨리 쓸모없게 만들 수 있다."
+      },
+      {
+        "word": "flagship",
+        "meaning": "(adj./n.) 주력(의), 대표 상품",
+        "example": "Sales of the flagship smartphone missed analyst forecasts.",
+        "translation": "주력 스마트폰 판매량이 애널리스트 예상치를 밑돌았다."
+      },
+      {
+        "word": "subsidy",
+        "meaning": "(n.) 보조금, 지원금",
+        "example": "Lawmakers approved a subsidy for domestic chip plants.",
+        "translation": "의원들은 국내 반도체 공장 보조금을 승인했다."
+      },
+      {
+        "word": "antitrust",
+        "meaning": "(adj.) 반독점의, 공정거래의",
+        "example": "Regulators opened an antitrust probe into the app store.",
+        "translation": "규제 당국은 해당 앱 스토어에 대한 반독점 조사에 착수했다."
+      },
+      {
+        "word": "monopoly",
+        "meaning": "(n.) 독점, 독점 기업",
+        "example": "Critics accused the tech giant of holding a search monopoly.",
+        "translation": "비평가들은 그 거대 기술 기업이 검색 독점을 유지한다고 비난했다."
+      },
+      {
+        "word": "interoperable",
+        "meaning": "(adj.) 상호 운용이 가능한",
+        "example": "New rules require messaging apps to become interoperable.",
+        "translation": "새 규정은 메신저 앱들이 상호 운용 가능하도록 요구한다."
+      },
+      {
+        "word": "latency",
+        "meaning": "(n.) 지연 시간, 응답 지연",
+        "example": "Edge servers cut latency for real-time gaming users.",
+        "translation": "에지 서버는 실시간 게임 이용자의 지연 시간을 줄였다."
+      },
+      {
+        "word": "retrofit",
+        "meaning": "(v.) 개조하다, 보강하다",
+        "example": "Automakers plan to retrofit older plants for EV batteries.",
+        "translation": "자동차 업체들은 전기차 배터리용으로 기존 공장을 개조할 계획이다."
+      }
+    ]
+  },
+  {
+    "day": 2,
+    "label": "Day 2",
+    "theme": "국제·외교·정치",
+    "date": "2026-12-28",
+    "audio": "",
+    "words": [
+      {
+        "word": "impasse",
+        "meaning": "(n.) 교착 상태, 막다른 국면",
+        "example": "Talks reached an impasse over border controls.",
+        "translation": "국경 통제 문제를 두고 회담이 교착 상태에 빠졌다."
+      },
+      {
+        "word": "stall",
+        "meaning": "(v./n.) 교착시키다, 멈추다",
+        "example": "Budget talks stalled ahead of the year-end deadline.",
+        "translation": "연말 마감을 앞두고 예산 협상이 멈춰 섰다."
+      },
+      {
+        "word": "broker",
+        "meaning": "(v.) (협상을) 중재하다, 성사시키다",
+        "example": "Regional leaders tried to broker a lasting deal.",
+        "translation": "역내 지도자들은 항구적인 합의를 중재하려 했다."
+      },
+      {
+        "word": "bilateral",
+        "meaning": "(adj.) 양자 간의, 쌍무적인",
+        "example": "The two capitals expanded bilateral trade ties.",
+        "translation": "양국 수도는 양자 무역 관계를 확대했다."
+      },
+      {
+        "word": "sovereignty",
+        "meaning": "(n.) 주권, 자주권",
+        "example": "The ministry vowed to defend national sovereignty.",
+        "translation": "외교부는 국가 주권을 수호하겠다고 다짐했다."
+      },
+      {
+        "word": "envoy",
+        "meaning": "(n.) 특사, 사절",
+        "example": "A special envoy arrived in Seoul for urgent talks.",
+        "translation": "긴급 회담을 위해 특사가 서울에 도착했다."
+      },
+      {
+        "word": "ceasefire",
+        "meaning": "(n.) 휴전, 정전",
+        "example": "Mediators pushed to extend the fragile ceasefire.",
+        "translation": "중재국들은 위태로운 휴전을 연장하려 압박했다."
+      },
+      {
+        "word": "mandate",
+        "meaning": "(n./v.) 권한, 위임; 의무화하다",
+        "example": "The court said the agency exceeded its mandate.",
+        "translation": "법원은 해당 기관이 권한을 넘었다고 판단했다."
+      },
+      {
+        "word": "coalition",
+        "meaning": "(n.) 연립(정부), 연합",
+        "example": "The ruling coalition lost its narrow majority.",
+        "translation": "집권 연정은 근소한 과반 의석을 잃었다."
+      },
+      {
+        "word": "referendum",
+        "meaning": "(n.) 국민투표",
+        "example": "Voters will decide the reform in a referendum.",
+        "translation": "유권자들은 국민투표로 개혁안을 결정할 것이다."
+      },
+      {
+        "word": "bipartisan",
+        "meaning": "(adj.) 초당적인",
+        "example": "Lawmakers reached a bipartisan deal on funding.",
+        "translation": "의원들은 재원 조달에 초당적 합의를 이뤘다."
+      },
+      {
+        "word": "ratify",
+        "meaning": "(v.) 비준하다, 공식 승인하다",
+        "example": "Parliament voted to ratify the trade treaty.",
+        "translation": "의회는 무역 조약을 비준하기로 가결했다."
+      },
+      {
+        "word": "veto",
+        "meaning": "(v./n.) 거부권을 행사하다; 거부권",
+        "example": "The president threatened to veto the spending bill.",
+        "translation": "대통령은 지출 법안에 거부권을 행사하겠다고 경고했다."
+      },
+      {
+        "word": "concession",
+        "meaning": "(n.) 양보(안), 이권",
+        "example": "Neither side offered a major concession.",
+        "translation": "양측 모두 큰 양보안을 내놓지 않았다."
+      },
+      {
+        "word": "allegation",
+        "meaning": "(n.) (미확인) 혐의, 주장",
+        "example": "The executive denied every allegation of fraud.",
+        "translation": "그 임원은 모든 사기 혐의를 부인했다."
+      },
+      {
+        "word": "crackdown",
+        "meaning": "(n.) 대대적인 단속, 탄압",
+        "example": "Police launched a crackdown on illegal gambling.",
+        "translation": "경찰은 불법 도박에 대한 대대적 단속에 나섰다."
+      },
+      {
+        "word": "oust",
+        "meaning": "(v.) 축출하다, 몰아내다",
+        "example": "The board moved to oust the longtime CEO.",
+        "translation": "이사회는 장기 재임한 대표를 축출하기로 움직였다."
+      },
+      {
+        "word": "detain",
+        "meaning": "(v.) 구금하다, 억류하다",
+        "example": "Authorities detained three suspects near the port.",
+        "translation": "당국은 항구 인근에서 용의자 세 명을 구금했다."
+      },
+      {
+        "word": "extradite",
+        "meaning": "(v.) (범죄인을) 인도하다",
+        "example": "Officials sought to extradite the fugitive.",
+        "translation": "당국은 도주범의 범죄인 인도를 추진했다."
+      },
+      {
+        "word": "jurisdiction",
+        "meaning": "(n.) 관할권, 사법권",
+        "example": "The dispute falls under federal jurisdiction.",
+        "translation": "해당 분쟁은 연방 관할권에 속한다."
+      }
+    ]
+  },
+  {
+    "day": 1,
+    "label": "Day 1",
+    "theme": "경제·국제 시사",
+    "date": "2026-12-27",
+    "audio": "",
+    "words": [
+      {
+        "word": "inflation",
+        "meaning": "(n.) 물가 상승(인플레이션)",
+        "example": "Cooling inflation eased pressure on rates.",
+        "translation": "물가 상승세가 둔화되며 금리 부담이 줄었다."
+      },
+      {
+        "word": "hawkish",
+        "meaning": "(adj.) 매파적인 (금리 인상·강경책 선호)",
+        "example": "Investors reacted to the Fed's hawkish tone.",
+        "translation": "투자자들은 연준의 매파적 발언에 반응했다."
+      },
+      {
+        "word": "dovish",
+        "meaning": "(adj.) 비둘기파적인 (금리 인하·완화책 선호)",
+        "example": "Dovish remarks lifted tech stocks.",
+        "translation": "비둘기파적 발언이 기술주를 끌어올렸다."
+      },
+      {
+        "word": "stimulus",
+        "meaning": "(n.) 경기 부양책",
+        "example": "The government unveiled a fiscal stimulus package.",
+        "translation": "정부가 재정 부양책을 발표했다."
+      },
+      {
+        "word": "surge",
+        "meaning": "(v./n.) 급증하다, 급등하다",
+        "example": "Energy prices surged amid cold weather.",
+        "translation": "한파 속에 에너지 가격이 급등했다."
+      },
+      {
+        "word": "slump",
+        "meaning": "(v./n.) 급락하다, 침체되다",
+        "example": "Retail sales slumped for a third straight month.",
+        "translation": "소매판매가 3개월 연속 부진했다."
+      },
+      {
+        "word": "stagnant",
+        "meaning": "(adj.) 정체된, 침체된",
+        "example": "Wage growth remained stagnant this year.",
+        "translation": "올해 임금 상승률은 정체된 상태였다."
+      },
+      {
+        "word": "deficit",
+        "meaning": "(n.) 적자, 부족액",
+        "example": "The trade deficit widened in November.",
+        "translation": "11월 무역 적자가 확대됐다."
+      },
+      {
+        "word": "consensus",
+        "meaning": "(n.) 합의, 시장 전망치(컨센서스)",
+        "example": "Growth beat the market consensus.",
+        "translation": "성장률이 시장 전망치를 웃돌았다."
+      },
+      {
+        "word": "resilient",
+        "meaning": "(adj.) 회복력이 있는, 탄탄한",
+        "example": "The labor market proved surprisingly resilient.",
+        "translation": "고용 시장은 예상외로 탄탄함을 보였다."
+      },
+      {
+        "word": "volatile",
+        "meaning": "(adj.) 변동성이 큰, 불안정한",
+        "example": "Crypto markets stayed volatile all week.",
+        "translation": "가상자산 시장은 한 주 내내 변동성이 컸다."
+      },
+      {
+        "word": "escalate",
+        "meaning": "(v.) (갈등·위기가) 격화되다",
+        "example": "Tensions escalated after the failed talks.",
+        "translation": "회담 결렬 후 긴장이 격화됐다."
+      },
+      {
+        "word": "sanction",
+        "meaning": "(n./v.) 제재; 제재하다",
+        "example": "The EU imposed new sanctions on oil exports.",
+        "translation": "EU가 원유 수출에 새 제재를 부과했다."
+      },
+      {
+        "word": "tariff",
+        "meaning": "(n.) 관세",
+        "example": "The new tariffs target imported steel.",
+        "translation": "새 관세는 수입 철강을 겨냥하고 있다."
+      },
+      {
+        "word": "retaliate",
+        "meaning": "(v.) 보복하다, 맞대응하다",
+        "example": "Officials vowed to retaliate with counter-tariffs.",
+        "translation": "당국은 보복 관세로 맞대응하겠다고 밝혔다."
+      },
+      {
+        "word": "unveil",
+        "meaning": "(v.) (계획·제품을) 발표하다, 공개하다",
+        "example": "The ministry unveiled a housing reform plan.",
+        "translation": "부처가 주택 개편안을 공개했다."
+      },
+      {
+        "word": "scrutiny",
+        "meaning": "(n.) 면밀한 조사·감시",
+        "example": "The merger faces intense regulatory scrutiny.",
+        "translation": "그 합병은 당국의 강도 높은 심사를 받고 있다."
+      },
+      {
+        "word": "backlash",
+        "meaning": "(n.) 강한 반발, 역풍",
+        "example": "The fee hike sparked a fierce backlash.",
+        "translation": "요금 인상은 거센 반발을 불러일으켰다."
+      },
+      {
+        "word": "disrupt",
+        "meaning": "(v.) 차질을 빚다, 방해하다",
+        "example": "Heavy snow disrupted flights nationwide.",
+        "translation": "폭설로 전국 항공편 운항에 차질이 빚어졌다."
+      },
+      {
+        "word": "pledge",
+        "meaning": "(v./n.) 공약하다, 약속하다; 서약",
+        "example": "Leaders pledged to cut carbon emissions.",
+        "translation": "정상들은 탄소 배출을 줄이겠다고 약속했다."
+      }
+    ]
+  }
+];
 
   /* =====================================================================
      [ 학생 · 학부모 수강 후기 편집 가이드 ]
@@ -1797,6 +2417,7 @@
     iframe.referrerPolicy = "strict-origin-when-cross-origin";
     videoFrame.appendChild(iframe);
     pauseInlineListening();
+    pauseVocabAudio();
     videoModal.hidden = false;
     document.body.classList.add("modal-open");
     videoClose.focus();
@@ -1990,6 +2611,7 @@
 
   function openStudyModal() {
     pauseInlineListening();
+    pauseVocabAudio();
     studyModal.hidden = false;
     document.body.classList.add("modal-open");
     studyDialog.scrollTop = 0;
@@ -2413,6 +3035,241 @@
     mount.appendChild(wrap);
   }
 
+  // ===================== 필수 뉴스 영단어 · 뜻 가리기 테스트 (#vocab) =====================
+  const VOCAB_STORAGE_KEY = "daechi_news_vocab_v1";
+  const vocabDayBar = document.getElementById("vocabDayBar");
+  const vocabMeta = document.getElementById("vocabMeta");
+  const vocabPlayer = document.getElementById("vocabPlayer");
+  const vocabGrid = document.getElementById("vocabGrid");
+  const vocabHideAllBtn = document.getElementById("vocabHideAll");
+  const vocabShuffleBtn = document.getElementById("vocabShuffle");
+  const vocabProgress = document.getElementById("vocabProgress");
+  let vocabCurrentDay = NEWS_VOCAB_DAYS.length ? NEWS_VOCAB_DAYS[0].day : 0;
+  let vocabAllHidden = false;
+  let vocabShuffled = false;
+  let vocabRevealed = {};
+
+  function loadVocabDone() {
+    try {
+      if (typeof localStorage === "undefined" || !localStorage) return {};
+      const raw = localStorage.getItem(VOCAB_STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) return parsed;
+    } catch (err) {}
+    return {};
+  }
+
+  let vocabDone = loadVocabDone();
+
+  function saveVocabDone() {
+    try {
+      if (typeof localStorage === "undefined" || !localStorage) return;
+      localStorage.setItem(VOCAB_STORAGE_KEY, JSON.stringify(vocabDone));
+    } catch (err) {}
+  }
+
+  function getVocabDoneList(day) {
+    const arr = vocabDone[String(day)];
+    return Array.isArray(arr) ? arr : [];
+  }
+
+  function isVocabDone(day, word) {
+    return getVocabDoneList(day).indexOf(word) >= 0;
+  }
+
+  function toggleVocabDone(day, word) {
+    const list = getVocabDoneList(day).slice();
+    const idx = list.indexOf(word);
+    if (idx >= 0) list.splice(idx, 1); else list.push(word);
+    vocabDone[String(day)] = list;
+    saveVocabDone();
+  }
+
+  function getVocabDay(day) {
+    for (let i = 0; i < NEWS_VOCAB_DAYS.length; i++) {
+      if (NEWS_VOCAB_DAYS[i].day === day) return NEWS_VOCAB_DAYS[i];
+    }
+    return null;
+  }
+
+  function shuffleVocabOrder(length) {
+    const order = [];
+    for (let i = 0; i < length; i++) order.push(i);
+    for (let i = length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = order[i]; order[i] = order[j]; order[j] = tmp;
+    }
+    if (length > 1 && order.every((v, i) => v === i)) {
+      const tmp = order[0]; order[0] = order[1]; order[1] = tmp;
+    }
+    return order;
+  }
+
+  function pauseVocabAudio() {
+    if (!vocabPlayer) return;
+    vocabPlayer.querySelectorAll("audio").forEach(a => {
+      if (!a.paused) {
+        try { a.pause(); } catch (err) {}
+      }
+    });
+  }
+
+  function updateVocabProgress(day) {
+    if (!vocabProgress) return;
+    const total = day && day.words ? day.words.length : 0;
+    let done = 0;
+    if (day && day.words) {
+      day.words.forEach(w => { if (isVocabDone(day.day, w.word)) done++; });
+    }
+    vocabProgress.textContent = "✓ " + done + " / " + total + " 완료";
+  }
+
+  function updateVocabControlLabels() {
+    if (vocabHideAllBtn) {
+      vocabHideAllBtn.textContent = vocabAllHidden ? "👀 전체 뜻 보기" : "🙈 전체 뜻 가리기";
+      vocabHideAllBtn.setAttribute("aria-pressed", vocabAllHidden ? "true" : "false");
+    }
+    if (vocabShuffleBtn) {
+      vocabShuffleBtn.textContent = vocabShuffled ? "↩ 원래 순서" : "🔀 순서 섞기";
+      vocabShuffleBtn.setAttribute("aria-pressed", vocabShuffled ? "true" : "false");
+    }
+  }
+
+  function renderVocabDayBar() {
+    if (!vocabDayBar) return;
+    vocabDayBar.textContent = "";
+    const latestDay = NEWS_VOCAB_DAYS.length ? NEWS_VOCAB_DAYS[0].day : 0;
+    NEWS_VOCAB_DAYS.forEach(d => {
+      const btn = makeEl("button", "vocab-day-btn" + (d.day === vocabCurrentDay ? " active" : ""),
+        "Day " + d.day + (d.day === latestDay ? " (최신)" : ""));
+      btn.type = "button";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", d.day === vocabCurrentDay ? "true" : "false");
+      btn.addEventListener("click", () => {
+        if (vocabCurrentDay === d.day) return;
+        vocabCurrentDay = d.day;
+        vocabShuffled = false;
+        vocabAllHidden = false;
+        vocabRevealed = {};
+        pauseVocabAudio();
+        renderVocabDayBar();
+        renderVocab();
+      });
+      vocabDayBar.appendChild(btn);
+    });
+  }
+
+  function renderVocabPlayer(day) {
+    if (!vocabPlayer) return;
+    vocabPlayer.textContent = "";
+    if (!day || !day.audio) {
+      vocabPlayer.hidden = true;
+      return;
+    }
+    vocabPlayer.hidden = false;
+    vocabPlayer.appendChild(makeEl("p", "vocab-player-label", "🎧 Day " + day.day + " 영어 낭독 듣기"));
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.preload = "metadata";
+    audio.className = "listen-audio vocab-audio";
+    audio.setAttribute("playsinline", "");
+    audio.setAttribute("webkit-playsinline", "");
+    audio.setAttribute("aria-label", "Day " + day.day + " 뉴스 영단어 영어 낭독 듣기");
+    const source = document.createElement("source");
+    source.src = day.audio;
+    source.type = "audio/mpeg";
+    audio.appendChild(source);
+    vocabPlayer.appendChild(audio);
+  }
+
+  function renderVocab() {
+    if (!vocabGrid) return;
+    const day = getVocabDay(vocabCurrentDay);
+    if (!day) {
+      vocabGrid.textContent = "";
+      return;
+    }
+    if (vocabMeta) {
+      vocabMeta.textContent = "";
+      vocabMeta.appendChild(makeEl("span", "vocab-meta-main", "Day " + day.day + " · " + day.theme));
+      vocabMeta.appendChild(makeEl("span", "vocab-date", day.date));
+    }
+    renderVocabPlayer(day);
+    updateVocabControlLabels();
+    updateVocabProgress(day);
+
+    const total = day.words.length;
+    const order = vocabShuffled ? shuffleVocabOrder(total) : day.words.map((_, i) => i);
+    vocabGrid.textContent = "";
+    order.forEach(idx => {
+      const w = day.words[idx];
+      const revealed = vocabRevealed[idx] !== undefined ? vocabRevealed[idx] === true : !vocabAllHidden;
+      const done = isVocabDone(day.day, w.word);
+      const item = makeEl("article", "vocab-item" + (revealed ? "" : " is-hidden") + (done ? " is-done" : ""));
+      item.setAttribute("data-index", String(idx));
+
+      const main = makeEl("button", "vocab-main");
+      main.type = "button";
+      main.setAttribute("aria-expanded", revealed ? "true" : "false");
+      main.appendChild(makeEl("span", "vocab-no", (idx + 1 < 10 ? "0" : "") + (idx + 1)));
+      main.appendChild(makeEl("span", "vocab-word", w.word));
+      main.appendChild(makeEl("span", "vocab-ex-en", w.example));
+      const answer = makeEl("span", "vocab-answer");
+      answer.appendChild(makeEl("span", "vocab-meaning", w.meaning));
+      answer.appendChild(makeEl("span", "vocab-ex-ko", w.translation));
+      main.appendChild(answer);
+      main.appendChild(makeEl("span", "vocab-hint", "탭해서 뜻 · 해석 보기"));
+      main.addEventListener("click", () => {
+        const next = vocabRevealed[idx] !== true;
+        vocabRevealed[idx] = next;
+        item.classList.toggle("is-hidden", !next);
+        main.setAttribute("aria-expanded", next ? "true" : "false");
+      });
+      item.appendChild(main);
+
+      const check = makeEl("button", "vocab-check", done ? "✓" : "○");
+      check.type = "button";
+      check.setAttribute("aria-pressed", done ? "true" : "false");
+      check.setAttribute("aria-label", w.word + " 외운 단어 체크");
+      check.addEventListener("click", () => {
+        toggleVocabDone(day.day, w.word);
+        const nowDone = isVocabDone(day.day, w.word);
+        check.textContent = nowDone ? "✓" : "○";
+        check.setAttribute("aria-pressed", nowDone ? "true" : "false");
+        item.classList.toggle("is-done", nowDone);
+        updateVocabProgress(day);
+      });
+      item.appendChild(check);
+
+      vocabGrid.appendChild(item);
+    });
+  }
+
+  function renderNewsVocab() {
+    renderVocabDayBar();
+    renderVocab();
+  }
+
+  if (vocabHideAllBtn) {
+    vocabHideAllBtn.addEventListener("click", () => {
+      vocabAllHidden = !vocabAllHidden;
+      vocabRevealed = {};
+      const day = getVocabDay(vocabCurrentDay);
+      if (day) {
+        day.words.forEach((_, i) => { vocabRevealed[i] = !vocabAllHidden; });
+      }
+      renderVocab();
+    });
+  }
+
+  if (vocabShuffleBtn) {
+    vocabShuffleBtn.addEventListener("click", () => {
+      vocabShuffled = !vocabShuffled;
+      renderVocab();
+    });
+  }
+
   document.addEventListener("keydown", e => {
     if (e.key !== "Escape") return;
     if (!studyModal.hidden) closeStudyModal();
@@ -2426,6 +3283,7 @@
 
   renderTestimonials();
   renderReviewItems();
+  renderNewsVocab();
   renderInlineListening();
   renderTryReading();
 </script>
