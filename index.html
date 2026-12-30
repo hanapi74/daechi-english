@@ -449,7 +449,7 @@
     display: flex; flex-direction: column; gap: 10px;
   }
   .review-top { display: flex; flex-wrap: wrap; gap: 6px; }
-  .review-class, .review-type, .review-pending, .review-ready {
+  .review-class, .review-type, .review-pending, .review-ready, .review-lecture {
     display: inline-block; font-size: 11.5px; font-weight: 800;
     padding: 3px 9px; border-radius: 999px; line-height: 1.5;
   }
@@ -457,6 +457,7 @@
   .review-type { background: var(--gold-soft); color: var(--gold-dark); }
   .review-pending { background: var(--surface-alt); color: var(--muted); border: 1px dashed var(--border); }
   .review-ready { background: var(--teal-soft); color: var(--teal); }
+  .review-lecture { background: var(--surface-alt); color: var(--navy); border: 1px solid var(--border); }
   .review-card h3 { margin: 0; font-size: 16px; color: var(--navy); line-height: 1.45; }
   .review-summary { margin: 0; font-size: 13.5px; color: var(--body); flex: 1; }
   .review-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
@@ -638,6 +639,26 @@
   /* 듣기 실전 (오디오 · 구간 점프 · 대본) */
   .listen-audio-wrap { display: flex; flex-direction: column; gap: 10px; }
   .listen-audio { width: 100%; height: 44px; border-radius: 10px; background: var(--surface-alt); }
+
+  /* 독해 모달: 접어 두는 선생님 해설 강의 플레이어 */
+  .quiz-lecture {
+    margin-top: 14px; border: 1px solid var(--border); border-radius: 12px;
+    background: var(--blue-soft);
+  }
+  .quiz-lecture summary {
+    cursor: pointer; padding: 13px 16px; list-style: none;
+    font-size: 14px; font-weight: 800; color: var(--blue);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .quiz-lecture summary::-webkit-details-marker { display: none; }
+  .quiz-lecture summary::after { content: "▾"; font-size: 13px; }
+  .quiz-lecture[open] summary::after { content: "▴"; }
+  .lecture-body {
+    padding: 12px 16px 16px; background: var(--surface);
+    border-top: 1px solid var(--border); border-radius: 0 0 12px 12px;
+  }
+  .lecture-note { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); }
+  .lecture-audio { width: 100%; height: 44px; border-radius: 10px; background: var(--surface-alt); }
   .listen-guide { margin: 0; font-size: 12.5px; color: var(--muted); }
   .listen-segs { display: flex; flex-wrap: wrap; gap: 8px; }
   .listen-seg-btn {
@@ -1379,7 +1400,8 @@
       url: "",
       date: "2026-12-28",
       isSample: false,
-      quizId: "day1"
+      quizId: "day1",
+      lectureBadge: "🎧 해설 강의 포함"
     },
     {
       class: "모의고사반",
@@ -1389,7 +1411,8 @@
       url: "",
       date: "2026-12-29",
       isSample: false,
-      quizId: "day2"
+      quizId: "day2",
+      lectureBadge: "🎧 해설 강의 포함"
     }
   ];
 
@@ -1549,6 +1572,9 @@
         top.appendChild(makeBadge("웹에서 바로 풀기", "review-ready"));
       } else if (!safeUrl) {
         top.appendChild(makeBadge("링크 연결 대기", "review-pending"));
+      }
+      if (item.lectureBadge) {
+        top.appendChild(makeBadge(item.lectureBadge, "review-lecture"));
       }
       card.appendChild(top);
 
@@ -1723,6 +1749,8 @@
       title: "고1 모의고사 독해 · Day 1 (빈칸 추론)",
       typeLabel: "빈칸 추론",
       date: "2026-12-28",
+      lectureAudio: "reading_day1_lecture.mp3",
+      lectureDuration: "5분 22초",
       stem: "다음 빈칸에 들어갈 말로 가장 적절한 것은?",
       passage: "When people speak in front of an audience, they often try to fill every second with words. They worry that a brief moment of silence will make them seem unprepared or nervous. However, researchers who study communication have found that carefully placed pauses actually make a speaker sound more confident and trustworthy. When you stop speaking for just two or three seconds after making an important point, listeners gain a rare opportunity to digest what they just heard. Without that pause, new information immediately pushes the previous idea out of their short-term memory. Furthermore, silence naturally draws attention back to the room. People who were glancing at their phones or drifting off suddenly look up, curious about what comes next. In short, rather than showing a lack of skill, strategic silence is a powerful tool that lets your message ____________.",
       options: [
@@ -1762,6 +1790,8 @@
       title: "고1 모의고사 독해 · Day 2 (문맥상 낱말의 쓰임)",
       typeLabel: "문맥상 낱말의 쓰임",
       date: "2026-12-29",
+      lectureAudio: "reading_day2_lecture.mp3",
+      lectureDuration: "5분 13초",
       stem: "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
       passage: "Imagine walking into a small neighborhood cafe and finding forty kinds of coffee on the menu. At first, having so many options sounds ① appealing because you feel free to pick the exact drink you want. However, psychologists have found that too many choices often leave customers ② exhausted. When people face a long list of similar drinks, they spend extra time comparing every detail and worry about picking the wrong one. After finally ordering, they may still ③ doubt their choice, wondering whether another drink would have been better. In contrast, shops that offer a shorter, carefully selected menu tend to earn higher satisfaction. With fewer options to weigh, visitors decide more ④ anxiously and appreciate what they get without second-guessing themselves. Therefore, reducing the number of choices can actually ⑤ improve the overall customer experience by making everyday decisions simpler.",
       options: ["appealing", "exhausted", "doubt", "anxiously", "improve"],
@@ -1865,12 +1895,12 @@
     studyClose.focus();
   }
 
-  // 모달을 닫거나 다른 문제로 바꿀 때 듣기 오디오를 즉시 멈추고 처음으로 되돌립니다.
+  // 모달을 닫거나 다른 문제로 바꿀 때 듣기·해설 오디오를 모두 즉시 멈추고 처음으로 되돌립니다.
   function stopStudyAudio() {
-    const audio = studyBody.querySelector("audio");
-    if (!audio) return;
-    try { audio.pause(); } catch (err) {}
-    try { audio.currentTime = 0; } catch (err) {}
+    studyBody.querySelectorAll("audio").forEach(audio => {
+      try { audio.pause(); } catch (err) {}
+      try { audio.currentTime = 0; } catch (err) {}
+    });
   }
 
   // 인라인 체험(#try-listening) 오디오가 재생 중이면 모달이 열릴 때 즉시 멈춥니다.
@@ -1959,6 +1989,34 @@
       optWrap.appendChild(btn);
     });
     block.appendChild(optWrap);
+
+    // 선생님 해설 강의 MP3 (독해 문제 전용 · 기본 접힘 → 스포일러 방지)
+    if (quiz.lectureAudio) {
+      const lecture = document.createElement("details");
+      lecture.className = "quiz-lecture";
+      lecture.appendChild(makeEl("summary", "", "🎧 선생님 해설 강의 듣기 (" + (quiz.lectureDuration || "") + ")"));
+      const lecBody = makeEl("div", "lecture-body");
+      lecBody.appendChild(makeEl("p", "lecture-note", "문제를 먼저 푼 뒤 들어 보세요. 지문 구조·핵심 어휘·정답 근거를 소리로 짚어 줍니다."));
+      const lectureAudio = document.createElement("audio");
+      lectureAudio.controls = true;
+      lectureAudio.preload = "metadata";
+      lectureAudio.className = "listen-audio lecture-audio";
+      lectureAudio.setAttribute("playsinline", "");
+      lectureAudio.setAttribute("webkit-playsinline", "");
+      lectureAudio.setAttribute("aria-label", (quiz.title || "독해") + " 해설 강의 듣기");
+      const lectureSource = document.createElement("source");
+      lectureSource.src = quiz.lectureAudio;
+      lectureSource.type = "audio/mpeg";
+      lectureAudio.appendChild(lectureSource);
+      lecBody.appendChild(lectureAudio);
+      lecture.appendChild(lecBody);
+      lecture.addEventListener("toggle", () => {
+        if (!lecture.open) {
+          try { lectureAudio.pause(); } catch (err) {}
+        }
+      });
+      block.appendChild(lecture);
+    }
 
     const actions = makeEl("div", "quiz-actions");
     const gradeBtn = makeEl("button", "btn btn-navy quiz-grade", "채점하기");
