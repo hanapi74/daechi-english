@@ -76,6 +76,7 @@
   .logo {
     display: flex; align-items: center; gap: 10px;
     font-weight: 800; font-size: 16.5px; letter-spacing: -0.3px;
+    white-space: nowrap; flex: 0 0 auto;
   }
   .logo-mark {
     width: 30px; height: 30px; border-radius: 8px;
@@ -83,7 +84,7 @@
     display: flex; align-items: center; justify-content: center;
     font-size: 15px; font-weight: 900;
   }
-  .nav-links { display: flex; align-items: center; gap: 18px; font-size: 13.5px; font-weight: 500; color: #d6e1ee; margin-left: auto; }
+  .nav-links { display: flex; align-items: center; gap: 13px; font-size: 13.5px; font-weight: 500; color: #d6e1ee; margin-left: auto; }
   .nav-links a { white-space: nowrap; }
   .nav-links a:hover { color: var(--gold-light); }
   .nav-cta {
@@ -889,7 +890,9 @@
   .vocab-hint { display: none; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-top: 2px; }
   .vocab-item.is-hidden .vocab-hint { display: inline-block; }
   .vocab-check {
-    flex: 0 0 auto; width: 44px; min-height: 44px; border-radius: 10px;
+    flex: 0 0 48px; width: 48px; min-width: 48px; min-height: 44px; padding: 0;
+    display: flex; align-items: center; justify-content: center; line-height: 1;
+    border-radius: 10px;
     border: 1px solid var(--border); background: var(--surface); color: var(--muted);
     font-size: 18px; font-weight: 800; font-family: inherit; cursor: pointer;
     transition: background .12s, color .12s, border-color .12s;
