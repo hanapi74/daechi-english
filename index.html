@@ -1,0 +1,2271 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>대치영어과외방 · AI 시대 초·중·고 영어 & 수능 1등급</title>
+<meta name="description" content="초등 기초부터 고3 수능 1등급까지. AI가 번역하는 시대에 진짜 필요한 원문 문해력과 실전 독해력을 키우는 대치영어과외방입니다. 상담 문의 010-8794-7809">
+<style>
+  :root {
+    --navy: #0e223d;
+    --navy-mid: #1b375e;
+    --ivory: #faf8f3;
+    --surface: #ffffff;
+    --surface-alt: #f3f0e8;
+    --border: #e1dcd1;
+    --gold: #c8963e;
+    --gold-light: #f4ce7a;
+    --gold-soft: #fbf5e8;
+    --gold-dark: #94681c;
+    --blue: #245782;
+    --blue-soft: #edf4fa;
+    --teal: #1b615a;
+    --teal-soft: #e9f4f2;
+    --ink: #1a222d;
+    --body: #3c4452;
+    --muted: #6c7584;
+    --maxw: 1080px;
+    --radius: 14px;
+    --shadow: 0 6px 24px rgba(14, 34, 61, 0.07);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ivory);
+    color: var(--ink);
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, -apple-system, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 70px;
+  }
+  @media (min-width: 769px) { body { padding-bottom: 0; } }
+
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 22px; }
+
+  /* Sticky Navigation */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(14, 34, 61, 0.96);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: #fff;
+  }
+  .nav-inner {
+    max-width: var(--maxw); margin: 0 auto; padding: 0 22px;
+    height: 62px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 16.5px; letter-spacing: -0.3px;
+  }
+  .logo-mark {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: var(--gold); color: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 900;
+  }
+  .nav-links { display: flex; align-items: center; gap: 18px; font-size: 13.5px; font-weight: 500; color: #d6e1ee; margin-left: auto; }
+  .nav-links a { white-space: nowrap; }
+  .nav-links a:hover { color: var(--gold-light); }
+  .nav-cta {
+    background: var(--gold); color: var(--navy) !important;
+    font-weight: 800; padding: 8px 14px; border-radius: 999px; font-size: 13px;
+    white-space: nowrap; flex: 0 0 auto;
+  }
+  .nav-cta:hover { filter: brightness(0.95); }
+  @media (max-width: 960px) {
+    .nav-links { gap: 12px; font-size: 12px; }
+  }
+  @media (max-width: 860px) {
+    .nav-inner { height: auto; min-height: 56px; padding: 9px 16px; flex-wrap: wrap; row-gap: 8px; }
+    .nav-inner > .nav-cta { margin-left: auto; }
+    .nav-links {
+      order: 3; width: 100%; margin-left: 0;
+      overflow-x: auto; gap: 16px; font-size: 13px;
+      padding-bottom: 2px; -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+  }
+  section[id], header[id] { scroll-margin-top: 72px; }
+  @media (max-width: 860px) { section[id], header[id] { scroll-margin-top: 110px; } }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(125deg, var(--navy) 0%, var(--navy-mid) 65%, #162e4f 100%);
+    color: #fff;
+    padding: 78px 0 74px;
+    border-bottom: 4px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute; right: -80px; top: -80px;
+    width: 420px; height: 420px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(200,150,62,0.16) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-grid {
+    display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 44px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  @media (max-width: 860px) {
+    .hero { padding: 54px 0 50px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 28px; }
+  }
+  .eyebrow {
+    display: inline-block;
+    border: 1px solid rgba(244,206,122,0.65);
+    background: rgba(255,255,255,0.06);
+    color: var(--gold-light);
+    font-size: 12.5px; font-weight: 600;
+    padding: 5px 14px; border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .hero h1 {
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-size: clamp(29px, 4.2vw, 44px);
+    line-height: 1.28;
+    margin: 0 0 18px;
+    letter-spacing: -0.6px;
+    font-weight: 700;
+  }
+  .hero h1 em { font-style: normal; color: var(--gold-light); }
+  .hero-sub {
+    font-size: clamp(14.5px, 1.8vw, 17px);
+    color: #d2deec;
+    margin: 0 0 28px;
+    max-width: 560px;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+    padding: 13px 22px; border-radius: 10px;
+    font-size: 14.5px; font-weight: 700;
+    cursor: pointer; border: none;
+    transition: transform .1s, filter .12s;
+  }
+  .btn:hover { filter: brightness(0.95); }
+  .btn:active { transform: translateY(1px); }
+  .btn-gold { background: var(--gold); color: var(--navy); }
+  .btn-outline-w { background: rgba(255,255,255,0.08); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+  .btn-navy { background: var(--navy); color: #fff; }
+
+  .hero-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 16px;
+    padding: 24px;
+    backdrop-filter: blur(4px);
+  }
+  .hero-card-title { font-size: 13px; color: var(--gold-light); font-weight: 700; margin-bottom: 14px; }
+  .hero-step {
+    display: flex; align-items: center; gap: 12px;
+    padding: 11px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-step:last-child { border-bottom: none; padding-bottom: 0; }
+  .hs-badge {
+    min-width: 50px; text-align: center;
+    font-size: 12px; font-weight: 800;
+    padding: 4px 8px; border-radius: 999px;
+    background: rgba(244,206,122,0.18); color: var(--gold-light);
+  }
+  .hs-text { font-size: 13.5px; color: #ebf1f8; }
+  .hs-text small { display: block; font-size: 12px; color: #b7c8dd; }
+
+  /* Sections */
+  section { padding: 72px 0; }
+  @media (max-width: 768px) { section { padding: 50px 0; } }
+  .sec-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .sec-header { margin-bottom: 34px; }
+  .sec-tag { font-size: 12px; font-weight: 800; color: var(--gold-dark); letter-spacing: 0.4px; margin-bottom: 6px; }
+  .sec-header h2 {
+    font-family: "Noto Serif KR", Georgia, serif;
+    font-size: clamp(23px, 3vw, 31px);
+    margin: 0 0 10px;
+    color: var(--navy);
+    letter-spacing: -0.4px;
+  }
+  .sec-header p { margin: 0; color: var(--muted); font-size: 15px; max-width: 650px; }
+
+  /* 3 Pillars */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 820px) { .grid-3 { grid-template-columns: 1fr; } }
+  .pillar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px 22px;
+    box-shadow: var(--shadow);
+    border-top: 4px solid var(--navy);
+  }
+  .pillar.p2 { border-top-color: var(--gold); }
+  .pillar.p3 { border-top-color: var(--teal); }
+  .p-num {
+    display: inline-block; font-size: 12px; font-weight: 800;
+    padding: 3px 10px; border-radius: 999px;
+    background: var(--blue-soft); color: var(--blue);
+    margin-bottom: 12px;
+  }
+  .pillar.p2 .p-num { background: var(--gold-soft); color: var(--gold-dark); }
+  .pillar.p3 .p-num { background: var(--teal-soft); color: var(--teal); }
+  .pillar h3 { margin: 0 0 8px; font-size: 17.5px; color: var(--navy); }
+  .pillar p { margin: 0; font-size: 14px; color: var(--body); }
+
+  /* Comparison Strip */
+  .cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 22px; }
+  @media (max-width: 720px) { .cmp-grid { grid-template-columns: 1fr; } }
+  .cmp-box {
+    border-radius: 12px; padding: 18px 20px; border: 1px solid var(--border);
+    background: var(--surface-alt);
+  }
+  .cmp-box.good { background: var(--gold-soft); border-color: var(--gold); }
+  .cmp-box h4 { margin: 0 0 6px; font-size: 14.5px; color: var(--muted); }
+  .cmp-box.good h4 { color: var(--gold-dark); }
+  .cmp-box p { margin: 0; font-size: 14px; color: var(--body); }
+  .cmp-box.good p { color: var(--ink); font-weight: 600; }
+
+  /* Roadmap Table */
+  .table-wrap {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    background: var(--surface);
+  }
+  table.roadmap {
+    width: 100%; border-collapse: collapse; min-width: 680px;
+  }
+  table.roadmap th {
+    background: var(--navy); color: #fff;
+    font-size: 13.5px; font-weight: 700;
+    padding: 15px 16px; text-align: left;
+    border-right: 1px solid rgba(255,255,255,0.1);
+  }
+  table.roadmap th:first-child { text-align: center; width: 120px; }
+  table.roadmap th:last-child { border-right: none; }
+  table.roadmap td {
+    padding: 20px 18px; vertical-align: top;
+    border-top: 1px solid var(--border);
+    border-right: 1px solid #ede8de;
+    font-size: 13.8px; color: var(--body);
+  }
+  table.roadmap td:last-child { border-right: none; }
+  table.roadmap tr:nth-child(2) td { background: #faf8f4; }
+  table.roadmap tr:nth-child(3) td { background: #f2faf8; }
+  .stage-cell { text-align: center; vertical-align: middle !important; }
+  .stage-pill {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    font-weight: 800; font-size: 14.5px; margin-bottom: 5px;
+  }
+  .st-el { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue); }
+  .st-md { background: var(--gold-soft); color: var(--gold-dark); border: 1px solid var(--gold); }
+  .st-hi { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal); }
+  .stage-sub { display: block; font-size: 12px; color: var(--muted); }
+  .cell-title { display: block; font-weight: 700; color: var(--navy); margin-bottom: 6px; font-size: 14.2px; }
+
+  /* Interactive Curriculum Tabs */
+  .tabs { display: flex; gap: 8px; margin-bottom: 18px; flex-wrap: wrap; }
+  .tab-btn {
+    padding: 10px 18px; border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted);
+    font-weight: 700; font-size: 14px; cursor: pointer;
+    font-family: inherit;
+    transition: all .14s;
+  }
+  .tab-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .tab-panel {
+    display: none;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 26px;
+    box-shadow: var(--shadow);
+  }
+  .tab-panel.active { display: grid; grid-template-columns: 1.1fr 1fr; gap: 28px; }
+  @media (max-width: 780px) { .tab-panel.active { grid-template-columns: 1fr; } }
+  .tab-panel h3 { margin: 0 0 8px; font-size: 20px; color: var(--navy); }
+  .tab-panel ul { margin: 12px 0 0; padding-left: 18px; font-size: 14.5px; color: var(--body); }
+  .tab-panel li { margin-bottom: 7px; }
+  .tab-meta {
+    background: var(--surface-alt); border-radius: 12px; padding: 18px 20px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .meta-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .meta-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .meta-row span:first-child { color: var(--muted); font-weight: 600; flex-shrink: 0; }
+  .meta-row span:last-child { color: var(--ink); font-weight: 700; text-align: right; }
+
+  /* Learning System Cards */
+  .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  @media (max-width: 900px) { .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .grid-4 { grid-template-columns: 1fr; } }
+  .sys-card {
+    background: var(--ivory);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 18px;
+  }
+  .sys-icon { font-size: 24px; margin-bottom: 10px; }
+  .sys-card h4 { margin: 0 0 6px; font-size: 15.5px; color: var(--navy); }
+  .sys-card p { margin: 0; font-size: 13.5px; color: var(--body); }
+
+  /* FAQ */
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  details.faq {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 20px;
+  }
+  details.faq summary {
+    cursor: pointer; font-weight: 700; font-size: 15px; color: var(--navy);
+    list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  }
+  details.faq summary::after { content: "＋"; color: var(--gold-dark); font-size: 18px; }
+  details.faq[open] summary::after { content: "－"; }
+  details.faq p { margin: 12px 0 0; font-size: 14px; color: var(--body); }
+
+  /* Contact Section */
+  .contact-box {
+    background: var(--navy);
+    color: #fff;
+    border-radius: 18px;
+    padding: 40px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start;
+    border-top: 4px solid var(--gold);
+  }
+  @media (max-width: 820px) { .contact-box { grid-template-columns: 1fr; padding: 28px 22px; } }
+  .contact-box h2 {
+    font-family: "Noto Serif KR", Georgia, serif;
+    margin: 0 0 10px; font-size: 27px; color: #fff;
+  }
+  .contact-box > div p { color: #cfdceb; font-size: 14.5px; margin: 0 0 22px; }
+  .phone-big {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--gold); color: var(--navy);
+    font-size: 22px; font-weight: 900;
+    padding: 13px 22px; border-radius: 12px;
+    margin-bottom: 14px;
+    letter-spacing: 0.4px;
+  }
+  .contact-note { font-size: 13px; color: #a9bdd5; }
+  form.inquiry {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.16);
+    border-radius: 14px; padding: 22px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  form.inquiry label { font-size: 12.5px; color: #d6e1ee; font-weight: 600; display: block; margin-bottom: 4px; }
+  form.inquiry input, form.inquiry select, form.inquiry textarea {
+    width: 100%; font-family: inherit; font-size: 14px;
+    padding: 10px 12px; border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.96); color: var(--ink);
+  }
+  .form-note { font-size: 11.5px; color: #b7c8dd; margin: 0; }
+  .form-status { font-size: 13px; color: var(--gold-light); font-weight: 600; min-height: 18px; }
+
+  /* 4 Classes */
+  .class-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 720px) { .class-grid { grid-template-columns: 1fr; } }
+  .class-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--blue);
+    border-radius: var(--radius);
+    padding: 24px 22px;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column;
+  }
+  .class-card.cc2 { border-top-color: var(--gold); }
+  .class-card.cc3 { border-top-color: var(--teal); }
+  .class-card.cc4 { border-top-color: var(--navy); }
+  .class-badge {
+    display: inline-block; font-size: 11.5px; font-weight: 800;
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 8px;
+    background: var(--blue-soft); color: var(--blue);
+  }
+  .class-card.cc2 .class-badge { background: var(--gold-soft); color: var(--gold-dark); }
+  .class-card.cc3 .class-badge { background: var(--teal-soft); color: var(--teal); }
+  .class-card.cc4 .class-badge { background: #e8edf4; color: var(--navy); }
+  .class-card.cc5 {
+    grid-column: 1 / -1;
+    border-top-color: var(--gold-dark);
+    background: linear-gradient(180deg, #fffdf6 0%, var(--surface) 70%);
+  }
+  .class-card.cc5 .class-badge { background: var(--gold-soft); color: var(--gold-dark); }
+  @media (min-width: 721px) {
+    .class-card.cc5 .class-points { columns: 2; column-gap: 30px; }
+  }
+  .class-card h3 { margin: 0 0 12px; font-size: 21px; color: var(--navy); letter-spacing: -0.3px; }
+  .class-meta { margin: 0 0 14px; display: flex; flex-direction: column; gap: 6px; }
+  .class-meta div { display: flex; gap: 10px; font-size: 13.5px; }
+  .class-meta dt { flex: 0 0 36px; color: var(--muted); font-weight: 700; }
+  .class-meta dd { margin: 0; color: var(--body); }
+  .class-points { margin: 0 0 18px; padding-left: 18px; font-size: 13.8px; color: var(--body); flex: 1; }
+  .class-points li { margin-bottom: 6px; }
+  .go-archive {
+    align-self: flex-start;
+    background: var(--navy); color: #fff;
+    border: none; border-radius: 9px;
+    padding: 11px 16px; font-size: 13.5px; font-weight: 700;
+    font-family: inherit; cursor: pointer;
+    transition: filter .12s, transform .1s;
+  }
+  .go-archive:hover { filter: brightness(1.2); }
+  .go-archive:active { transform: translateY(1px); }
+
+  /* Review Archive */
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .filter-btn {
+    padding: 10px 18px; border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted);
+    font-weight: 700; font-size: 14px; cursor: pointer;
+    font-family: inherit; transition: all .14s;
+  }
+  .filter-btn:hover { border-color: var(--gold); color: var(--gold-dark); }
+  .filter-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .archive-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 900px) { .archive-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .archive-grid { grid-template-columns: 1fr; } }
+  .review-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 20px 18px;
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .review-top { display: flex; flex-wrap: wrap; gap: 6px; }
+  .review-class, .review-type, .review-pending, .review-ready {
+    display: inline-block; font-size: 11.5px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px; line-height: 1.5;
+  }
+  .review-class { background: var(--blue-soft); color: var(--blue); }
+  .review-type { background: var(--gold-soft); color: var(--gold-dark); }
+  .review-pending { background: var(--surface-alt); color: var(--muted); border: 1px dashed var(--border); }
+  .review-ready { background: var(--teal-soft); color: var(--teal); }
+  .review-card h3 { margin: 0; font-size: 16px; color: var(--navy); line-height: 1.45; }
+  .review-summary { margin: 0; font-size: 13.5px; color: var(--body); flex: 1; }
+  .review-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .review-date { font-size: 12px; color: var(--muted); }
+  .review-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 10px 14px; border-radius: 9px;
+    font-size: 13px; font-weight: 700; font-family: inherit;
+    border: none; cursor: pointer; text-decoration: none;
+  }
+  .review-btn.go { background: var(--gold); color: var(--navy); }
+  .review-btn.go:hover { filter: brightness(0.95); }
+  .review-btn.pending { background: var(--surface-alt); color: var(--muted); border: 1px dashed var(--border); cursor: not-allowed; }
+  .archive-empty { margin: 18px 0 0; font-size: 14px; color: var(--muted); text-align: center; }
+  .archive-callout {
+    margin-top: 24px; padding: 18px 20px;
+    background: var(--gold-soft); border: 1px solid var(--gold);
+    border-radius: 12px; font-size: 13.5px; color: var(--body);
+  }
+  .archive-callout strong { color: var(--gold-dark); }
+  .archive-callout p { margin: 4px 0 0; }
+
+  /* Student / Parent Reviews */
+  .review-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 860px) { .review-grid { grid-template-columns: 1fr; } }
+  .testimonial-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 22px 20px;
+    box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 12px;
+    border-top: 4px solid var(--gold);
+    position: relative;
+  }
+  .testimonial-card.is-placeholder {
+    background: var(--surface-alt); border-style: dashed;
+    border-top: 4px dashed var(--border); box-shadow: none;
+  }
+  .testimonial-top { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .testimonial-tag {
+    display: inline-block; font-size: 11.5px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px; line-height: 1.5;
+    background: var(--blue-soft); color: var(--blue);
+  }
+  .testimonial-pending {
+    display: inline-block; font-size: 11.5px; font-weight: 800;
+    padding: 3px 9px; border-radius: 999px; line-height: 1.5;
+    background: var(--gold-soft); color: var(--gold-dark); border: 1px dashed var(--gold);
+  }
+  .testimonial-quote {
+    margin: 0; flex: 1; font-size: 14.5px; line-height: 1.75; color: var(--ink);
+    font-family: "Noto Serif KR", Georgia, serif;
+  }
+  .testimonial-card.is-placeholder .testimonial-quote { color: var(--muted); font-style: normal; }
+  .testimonial-quote::before { content: "“"; color: var(--gold); font-weight: 800; }
+  .testimonial-quote::after { content: "”"; color: var(--gold); font-weight: 800; }
+  .testimonial-foot {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px;
+    border-top: 1px solid var(--border); padding-top: 10px;
+    font-size: 12.5px; color: var(--muted);
+  }
+  .testimonial-author { font-weight: 700; color: var(--navy); }
+  .reviews-note { margin: 16px 0 0; font-size: 12.5px; color: var(--muted); }
+
+  /* Video Modal */
+  [hidden] { display: none !important; }
+  body.modal-open { overflow: hidden; }
+  .video-modal {
+    position: fixed; inset: 0; z-index: 300;
+    display: flex; align-items: center; justify-content: center;
+    padding: 18px; background: rgba(14, 34, 61, 0.8);
+  }
+  .video-dialog {
+    width: min(880px, 100%); max-height: 92vh; overflow: auto;
+    background: var(--navy); color: #fff;
+    border-radius: 14px; border-top: 4px solid var(--gold);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+  }
+  .video-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 18px; }
+  .video-head strong { font-size: 15px; line-height: 1.4; }
+  .video-close {
+    flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.3); background: rgba(255,255,255,0.1);
+    color: #fff; font-size: 15px; cursor: pointer; font-family: inherit;
+  }
+  .video-close:hover { background: rgba(255,255,255,0.22); }
+  .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+  .video-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-foot { padding: 12px 18px; text-align: right; }
+  .video-foot a { font-size: 13px; color: var(--gold-light); font-weight: 600; }
+  .video-foot a:hover { text-decoration: underline; }
+
+  /* Study Modal (실전 듣기 · 독해 퀴즈) */
+  .study-dialog {
+    width: min(920px, 100%); max-height: 92vh; overflow: auto;
+    background: var(--ivory); color: var(--ink);
+    border-radius: 14px; border-top: 4px solid var(--gold);
+    box-shadow: 0 18px 50px rgba(0,0,0,0.35);
+  }
+  .study-head {
+    position: sticky; top: 0; z-index: 2;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 18px; background: var(--navy); color: #fff;
+  }
+  .study-head strong { font-size: 15px; line-height: 1.4; }
+  .study-body { padding: 20px 20px 26px; display: flex; flex-direction: column; gap: 18px; }
+  .study-lead { margin: 0 0 6px; font-size: 15px; font-weight: 800; color: var(--navy); }
+  .study-block {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px 18px 16px;
+  }
+
+  .quiz-stem { margin: 12px 0 10px; font-size: 14.5px; font-weight: 700; color: var(--navy); }
+  .quiz-passage {
+    margin: 0; font-size: 15px; line-height: 1.85; color: var(--ink);
+    background: var(--ivory); border: 1px solid var(--border);
+    border-radius: 12px; padding: 18px;
+  }
+  .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+  .quiz-opt {
+    display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+    padding: 11px 14px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface); color: var(--ink);
+    font-family: inherit; font-size: 14px; line-height: 1.55; cursor: pointer;
+    transition: border-color .12s, background .12s;
+  }
+  .quiz-opt:hover { border-color: var(--gold); }
+  .quiz-opt:disabled { cursor: default; }
+  .quiz-opt .opt-mark { flex: 0 0 auto; font-weight: 800; color: var(--navy); }
+  .quiz-opt.selected { border-color: var(--navy); background: var(--blue-soft); }
+  .quiz-opt.correct { border-color: var(--teal); background: var(--teal-soft); }
+  .quiz-opt.correct .opt-mark { color: var(--teal); }
+  .quiz-opt.wrong { border-color: #c0392b; background: #fdeeeb; }
+  .quiz-opt.wrong .opt-mark { color: #b03a2e; }
+  .quiz-actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 16px; }
+  .quiz-grade { padding: 11px 20px; font-size: 14px; }
+  .quiz-grade:disabled { opacity: .55; cursor: default; }
+  .quiz-reset {
+    padding: 11px 16px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-alt); color: var(--body);
+    font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .quiz-result { margin-top: 12px; min-height: 20px; font-size: 14px; font-weight: 700; }
+  .quiz-result.ok { color: var(--teal); }
+  .quiz-result.ng { color: #b03a2e; }
+  .quiz-explain {
+    margin-top: 14px; border: 1px solid var(--border); border-radius: 12px;
+    background: var(--gold-soft);
+  }
+  .quiz-explain summary {
+    cursor: pointer; padding: 13px 16px; list-style: none;
+    font-size: 14px; font-weight: 800; color: var(--gold-dark);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .quiz-explain summary::-webkit-details-marker { display: none; }
+  .quiz-explain summary::after { content: "▾"; font-size: 13px; }
+  .quiz-explain[open] summary::after { content: "▴"; }
+  .explain-body {
+    padding: 4px 16px 16px; font-size: 13.8px; color: var(--body);
+    background: var(--surface); border-top: 1px solid var(--border);
+    border-radius: 0 0 12px 12px;
+  }
+  .explain-body h4 { margin: 16px 0 6px; font-size: 14px; color: var(--navy); }
+  .explain-body p { margin: 0 0 8px; }
+  .explain-answer {
+    margin: 14px 0 0 !important; font-size: 14.5px; font-weight: 800; color: var(--gold-dark);
+  }
+  .explain-list { margin: 0 0 8px; padding-left: 18px; }
+  .explain-list li { margin-bottom: 6px; }
+  .vocab-list {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 18px;
+  }
+  @media (max-width: 560px) { .vocab-list { grid-template-columns: 1fr; } }
+  .vocab-list li {
+    display: flex; gap: 8px; align-items: baseline;
+    padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: 13.3px;
+  }
+  .vocab-list li strong { flex: 0 0 auto; min-width: 96px; color: var(--navy); }
+
+  /* 듣기 실전 (오디오 · 구간 점프 · 대본) */
+  .listen-audio-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .listen-audio { width: 100%; height: 44px; border-radius: 10px; background: var(--surface-alt); }
+  .listen-guide { margin: 0; font-size: 12.5px; color: var(--muted); }
+  .listen-segs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .listen-seg-btn {
+    padding: 9px 14px; border-radius: 999px;
+    border: 1px solid var(--gold); background: var(--gold-soft); color: var(--gold-dark);
+    font-family: inherit; font-size: 13px; font-weight: 700; cursor: pointer;
+    transition: filter .12s, transform .1s;
+  }
+  .listen-seg-btn:hover { filter: brightness(0.96); }
+  .listen-seg-btn:active { transform: translateY(1px); }
+  .listen-script-en {
+    margin: 0 0 8px; font-size: 14px; line-height: 1.8; color: var(--ink);
+    background: var(--ivory); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+  }
+  .listen-script-ko {
+    margin: 0 0 8px; font-size: 13.5px; line-height: 1.8; color: var(--body);
+    background: var(--ivory); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+  }
+
+  /* 히어로 직후 인라인 듣기 체험 (#try-listening) */
+  .btn-outline-navy { background: var(--surface); color: var(--navy); border: 1px solid var(--navy); }
+  .try-section { padding: 38px 0 6px; }
+  @media (max-width: 768px) { .try-section { padding: 24px 0 2px; } }
+  .try-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-top: 5px solid var(--gold);
+    border-radius: 18px;
+    box-shadow: 0 14px 40px rgba(14, 34, 61, 0.12);
+    padding: 30px 30px 26px;
+    overflow: hidden;
+  }
+  @media (max-width: 768px) { .try-card { padding: 22px 16px 18px; } }
+  .try-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+  .try-badge {
+    align-self: flex-start;
+    display: inline-block;
+    background: var(--navy); color: var(--gold-light);
+    font-size: 12.5px; font-weight: 800; letter-spacing: 0.2px;
+    padding: 6px 13px; border-radius: 999px;
+  }
+  .try-head h2 {
+    font-family: "Noto Serif KR", Georgia, serif;
+    margin: 0; font-size: clamp(22px, 3vw, 30px);
+    color: var(--navy); letter-spacing: -0.4px; line-height: 1.35;
+  }
+  .try-sub { margin: 0; color: var(--body); font-size: 14.5px; max-width: 720px; }
+  .try-mount { display: flex; flex-direction: column; gap: 16px; }
+  .try-mount .study-block { border-color: var(--gold); box-shadow: 0 4px 16px rgba(200, 150, 62, 0.08); }
+  /* JS 없는 미리보기용 정적 fallback + 오디오 오류 안내 */
+  .try-static-title { margin: 4px 0 0; font-size: 17px; font-weight: 800; color: var(--navy); line-height: 1.45; }
+  .listen-error { color: #b03a2e; font-weight: 700; }
+  .try-cta {
+    display: flex; gap: 10px; flex-wrap: wrap;
+    margin-top: 20px; padding-top: 18px;
+    border-top: 1px dashed var(--border);
+  }
+
+  /* 듣기 체험 바로 아래: 독해 문제 바로 풀기 */
+  .try-reading { margin-top: 18px; }
+  .try-reading-label {
+    margin: 0 0 10px; font-size: 13px; font-weight: 800;
+    color: var(--gold-dark); letter-spacing: 0.2px;
+  }
+  .try-reading-grid {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;
+  }
+  .try-reading-card {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 4px;
+    width: 100%; text-align: left; cursor: pointer;
+    padding: 15px 18px; border-radius: 12px;
+    border: 1px solid var(--border); border-left: 4px solid var(--gold);
+    background: var(--surface); font-family: inherit;
+    transition: border-color .12s, box-shadow .12s, transform .1s;
+  }
+  .try-reading-card:hover { border-color: var(--gold); box-shadow: 0 6px 18px rgba(200, 150, 62, 0.16); }
+  .try-reading-card:active { transform: translateY(1px); }
+  .try-reading-card:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .try-reading-main { font-size: 15.5px; font-weight: 800; color: var(--navy); letter-spacing: -0.2px; }
+  .try-reading-sub { font-size: 13px; font-weight: 700; color: var(--gold-dark); }
+  @media (max-width: 600px) {
+    .try-reading-grid { grid-template-columns: 1fr; }
+  }
+
+  footer {
+    text-align: center; padding: 28px 20px;
+    font-size: 12.5px; color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+
+  /* Mobile Sticky Bottom Bar */
+  .mobile-bar {
+    display: none;
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 200;
+    background: var(--navy); padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    gap: 10px;
+    border-top: 2px solid var(--gold);
+  }
+  .mobile-bar a {
+    flex: 1; text-align: center; padding: 11px 0; border-radius: 9px;
+    font-weight: 800; font-size: 14px;
+  }
+  .mb-call { background: var(--gold); color: var(--navy); }
+  .mb-sms { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
+  @media (max-width: 768px) { .mobile-bar { display: flex; } }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#top" class="logo">
+      <span class="logo-mark">D</span>
+      <span>대치영어과외방</span>
+    </a>
+    <div class="nav-links">
+      <a href="#try-listening">실전 체험</a>
+      <a href="#why">왜 영어인가</a>
+      <a href="#roadmap">초·중·고 도표</a>
+      <a href="#curriculum">수업 과정</a>
+      <a href="#classes">5개 반</a>
+      <a href="#archive">복습 자료실</a>
+      <a href="#system">학습 시스템</a>
+      <a href="#reviews">후기</a>
+      <a href="#faq">자주 묻는 질문</a>
+    </div>
+    <a href="#contact" class="nav-cta">상담 문의</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">초 · 중 · 고 맞춤형 AI 시대 영어 로드맵</span>
+      <h1>AI가 번역하는 시대,<br>왜 <em>영어 1등급</em>은 더 중요할까?</h1>
+      <p class="hero-sub">
+        번역기가 대신하는 건 ‘문장’뿐, 미래의 기회를 여는 건 ‘직접 읽고 판단하는 힘’입니다.<br>
+        고3 수능 실전까지 1등급을 쉽게 맞춰 온 체계적인 로드맵으로 시작하세요.
+      </p>
+      <div class="hero-btns">
+        <a href="#try-listening" class="btn btn-gold">🎧 54초 듣기 바로 체험</a>
+        <a href="tel:01087947809" class="btn btn-outline-w">📞 010-8794-7809 상담</a>
+        <a href="#roadmap" class="btn btn-outline-w">초·중·고 로드맵 보기</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">한 흐름으로 완성하는 대치영어과외방</div>
+      <div class="hero-step">
+        <span class="hs-badge">초등</span>
+        <div class="hs-text">기초 · 감각 완성<small>영어 뇌 근육 · 스스로 읽는 습관</small></div>
+      </div>
+      <div class="hero-step">
+        <span class="hs-badge">중등</span>
+        <div class="hs-text">구조 · 문해력 완성<small>어법·구문 정복 · 내신 A등급</small></div>
+      </div>
+      <div class="hero-step">
+        <span class="hs-badge">고등</span>
+        <div class="hs-text">실전 · 1등급 완성<small>빈칸·순서·삽입 논리 · 고3 수능 1등급</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="try-listening" class="try-section" aria-labelledby="tryListeningTitle">
+  <div class="wrap">
+    <div class="try-card">
+      <div class="try-head">
+        <span class="try-badge">🎧 무료 실전 체험 · 54초</span>
+        <h2 id="tryListeningTitle">고1 영어 듣기 실전</h2>
+        <p class="try-sub">듣기 시작 안내부터 1번(목적) 문제까지 — 재생, 구간 이동, 채점, 영·한 대본까지 한 번에 체험해 보세요.</p>
+      </div>
+      <div class="try-mount" id="tryListeningMount" aria-live="polite">
+        <!-- 정적 fallback: JS가 실행되지 않는 파일 미리보기(카톡 등)에서도 문제가 그대로 보이도록 -->
+        <section class="study-block try-block">
+          <div class="review-top">
+            <span class="review-class">모의고사반</span>
+            <span class="review-type">🎧 실전 듣기 · 목적</span>
+            <span class="review-date">2026-12-30</span>
+          </div>
+          <h3 class="try-static-title">고1 영어 듣기 실전 · 시작 안내 + 1번 (목적)</h3>
+          <p class="study-lead">🎧 듣기 음성 (0:54)</p>
+          <audio class="listen-audio" controls playsinline preload="metadata">
+            <source src="intro_q01.mp3" type="audio/mpeg">
+          </audio>
+          <p class="listen-guide">구간 안내 — 0:00 안내 · 0:18 발문 · 0:25 영어 담화</p>
+          <p class="listen-guide">재생 버튼을 누르면 바로 들을 수 있고, 채점·대본·해설은 이 화면에서 그대로 작동합니다.</p>
+          <p class="quiz-stem">1번. 다음을 듣고, 여자가 한 말의 목적으로 가장 적절한 것을 고르시오.</p>
+          <div class="quiz-options">
+            <button type="button" class="quiz-opt" disabled><span class="opt-mark">①</span><span class="opt-text">여름 독서 프로그램 참가자를 모집하려고</span></button>
+            <button type="button" class="quiz-opt" disabled><span class="opt-mark">②</span><span class="opt-text">자원봉사자 오리엔테이션 일정 변경을 안내하려고</span></button>
+            <button type="button" class="quiz-opt" disabled><span class="opt-mark">③</span><span class="opt-text">도서관 이용 규칙을 안내하려고</span></button>
+            <button type="button" class="quiz-opt" disabled><span class="opt-mark">④</span><span class="opt-text">봉사활동 확인서 발급 방법을 문의하려고</span></button>
+            <button type="button" class="quiz-opt" disabled><span class="opt-mark">⑤</span><span class="opt-text">야외 행사 장소를 예약하려고</span></button>
+          </div>
+        </section>
+      </div>
+      <div id="tryReadingMount"></div>
+      <div class="try-cta">
+        <a href="#archive" class="btn btn-navy" id="tryMoreBtn">다른 반 · 독해 문제 더 보기</a>
+        <a href="#contact" class="btn btn-outline-navy">수업 · 레벨 상담 문의</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-tag">WHY ENGLISH IN THE AI ERA</div>
+      <h2>AI 시대, 영어가 학생의 미래를 바꾸는 3가지 이유</h2>
+      <p>AI 도구가 강력해질수록 ‘무엇을 물어보고, 나온 답이 맞는지 원문으로 검증하는 사람’의 가치는 더 커집니다.</p>
+    </div>
+
+    <div class="grid-3">
+      <div class="pillar">
+        <span class="p-num">01</span>
+        <h3>AI 활용 · 검증력</h3>
+        <p>AI가 내놓은 요약과 번역이 맞는지 원문으로 직접 확인하고, 더 좋은 질문을 설계하는 힘은 탄탄한 영어 독해력에서 시작됩니다.</p>
+      </div>
+      <div class="pillar p2">
+        <span class="p-num">02</span>
+        <h3>글로벌 정보 선점력</h3>
+        <p>AI · 과학 · 경제의 최신 자료와 논문, 강의는 대부분 영어 원문이 먼저 공개됩니다. 직접 읽는 학생은 한 발 먼저 세상을 봅니다.</p>
+      </div>
+      <div class="pillar p3">
+        <span class="p-num">03</span>
+        <h3>입시 · 시간 전략</h3>
+        <p>수능 영어 절대평가 1등급을 안정적으로 확보하면 국어·수학·탐구에 투자할 시간 여유가 생기고, 대학 전공 원서 경쟁력까지 이어집니다.</p>
+      </div>
+    </div>
+
+    <div class="cmp-grid">
+      <div class="cmp-box">
+        <h4>✕ AI가 대신하는 영역</h4>
+        <p>단순 번역 · 표면적 요약 · 정형화된 문장 나열</p>
+      </div>
+      <div class="cmp-box good">
+        <h4>✓ 끝까지 남는 학생의 실력</h4>
+        <p>원문 맥락 파악 · 비판적 추론 · 수능 1등급 판단력</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-alt" id="roadmap">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-tag">STAGE-BY-STAGE ROADMAP</div>
+      <h2>초 · 중 · 고 단계별 영어 필요성 &amp; 학습 도표</h2>
+      <p>학년이 올라갈수록 단절 없이 ‘감각 → 문해력 → 실전 1등급’으로 이어지도록 설계했습니다.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="roadmap">
+        <thead>
+          <tr>
+            <th>구분</th>
+            <th>AI 시대에 필요한 이유</th>
+            <th>대치영어과외방 학습 전략</th>
+            <th>미래 · 입시 연결 효과</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="stage-cell">
+              <span class="stage-pill st-el">초등</span>
+              <span class="stage-sub">기초 · 감각</span>
+            </td>
+            <td>
+              <span class="cell-title">번역기보다 먼저 감각 쌓기</span>
+              문장을 외우기보다 영어 소리·어순·문맥을 자연스럽게 익혀 스스로 읽는 습관을 만들 시기
+            </td>
+            <td>
+              <span class="cell-title">영어 뇌 근육 형성</span>
+              파닉스 · 다독 · 핵심 동사 중심으로 짧은 문장 읽기·말하기를 훈련해 거부감 없이 기초 완성
+            </td>
+            <td>
+              <span class="cell-title">중·고등 독해의 토대</span>
+              독해 속도와 어휘 흡수력을 미리 확보해 상급 학년 전환 시 실력 격차를 예방
+            </td>
+          </tr>
+          <tr>
+            <td class="stage-cell">
+              <span class="stage-pill st-md">중등</span>
+              <span class="stage-sub">구조 · 문해</span>
+            </td>
+            <td>
+              <span class="cell-title">AI 요약 너머의 원문 해석력</span>
+              복잡한 정보와 지문을 AI에만 기대지 않고 직접 문장 구조와 논리 흐름을 파악하는 시기
+            </td>
+            <td>
+              <span class="cell-title">문법 · 구문 · 어휘 정복</span>
+              핵심 어법·구문 독해를 체계화하고 뉴스·교양 지문으로 어휘를 확장, 서술형까지 대비
+            </td>
+            <td>
+              <span class="cell-title">내신 A등급 &amp; 실전 준비</span>
+              중학 내신을 안정적으로 다지고 고1 모의고사부터 흔들리지 않는 기본기 완성
+            </td>
+          </tr>
+          <tr>
+            <td class="stage-cell">
+              <span class="stage-pill st-hi">고등</span>
+              <span class="stage-sub">실전 · 1등급</span>
+            </td>
+            <td>
+              <span class="cell-title">고난도 추론 · 정보 선별력</span>
+              단순 해석을 넘어 필자 의도, 논리 비약, 핵심 근거를 빠르게 가려내는 진짜 문해력
+            </td>
+            <td>
+              <span class="cell-title">고3 수능 1등급 직결</span>
+              유형별 논리 풀이 전략 완성 + 빈칸 · 순서 · 삽입 집중 훈련으로 고3 실전까지 관리
+            </td>
+            <td>
+              <span class="cell-title">수능 1등급 &amp; 미래 경쟁력</span>
+              절대평가 1등급으로 타 과목 여유 확보 → 대학 전공 원서·글로벌 진로 기회 확장
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="curriculum">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-tag">CURRICULUM</div>
+      <h2>과정별 상세 안내</h2>
+      <p>아래 탭을 눌러 초등·중등·고등 각 단계의 수업 구성을 확인해 보세요.</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="el">초등 과정</button>
+      <button class="tab-btn" data-tab="md">중등 과정</button>
+      <button class="tab-btn" data-tab="hi">고등 · 고3 수능 실전</button>
+    </div>
+
+    <div class="tab-panel active" id="tab-el">
+      <div>
+        <h3>초등: 영어가 편해지는 감각과 읽기 습관</h3>
+        <p style="color:var(--body); margin:0;">억지 암기 대신 소리·어순·문맥을 자연스럽게 익혀, 스스로 영어 문장을 읽는 힘을 길러 줍니다.</p>
+        <ul>
+          <li>파닉스 완성 및 핵심 동사·기본 표현 집중 훈련</li>
+          <li>수준별 짧은 글 다독으로 직독직해 감각 형성</li>
+          <li>소리 내어 읽기·간단한 말하기로 흥미 유지</li>
+          <li>중등 문법으로 매끄럽게 이어지는 기초 어휘 다지기</li>
+        </ul>
+      </div>
+      <div class="tab-meta">
+        <div class="meta-row"><span>대상</span><span>초등학생 (수준별 맞춤)</span></div>
+        <div class="meta-row"><span>핵심 목표</span><span>영어 거부감 제거 · 읽기 습관</span></div>
+        <div class="meta-row"><span>수업 시간</span><span>상담 시 안내</span></div>
+        <div class="meta-row"><span>위치 · 수강료</span><span>상담 시 안내</span></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-md">
+      <div>
+        <h3>중등: 문장 구조 · 내신 · 모의고사 기초 동시 완성</h3>
+        <p style="color:var(--body); margin:0;">긴 문장을 직접 끊어 읽고 핵심 논리를 파악하는 훈련으로 내신과 고등 입문 격차를 줄입니다.</p>
+        <ul>
+          <li>핵심 어법 정리 + 구문 독해(주어·동사·수식어 구조 파악)</li>
+          <li>학교별 내신 지문 분석 및 서술형 영작 훈련</li>
+          <li>시사·교양 필수 어휘 확장으로 독해 속도 향상</li>
+          <li>중3부터 고1 모의고사 유형 맛보기 연계</li>
+        </ul>
+      </div>
+      <div class="tab-meta">
+        <div class="meta-row"><span>대상</span><span>중학교 1~3학년</span></div>
+        <div class="meta-row"><span>핵심 목표</span><span>내신 최상위 · 고등 문해력</span></div>
+        <div class="meta-row"><span>수업 시간</span><span>상담 시 안내</span></div>
+        <div class="meta-row"><span>위치 · 수강료</span><span>상담 시 안내</span></div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab-hi">
+      <div>
+        <h3>고등 · 고3: 실전 수능 1등급 직결 논리 독해</h3>
+        <p style="color:var(--body); margin:0;">고3 수능 실전까지 1등급을 안정적으로 맞도록 유형별 근거 찾기와 실전 감각을 집중 훈련합니다.</p>
+        <ul>
+          <li>빈칸 추론 · 순서 배열 · 문장 삽입 고난도 킬러 유형 집중</li>
+          <li>듣기 실수 방지 + 구간반복 받아쓰기 훈련</li>
+          <li>고1·2·3 학력평가 · 수능 실전 모의고사 시간 관리</li>
+          <li>학생별 오답 패턴 진단 및 약점 보완 맞춤 피드백</li>
+        </ul>
+      </div>
+      <div class="tab-meta">
+        <div class="meta-row"><span>대상</span><span>고등학교 1~3학년 / 수능 준비</span></div>
+        <div class="meta-row"><span>핵심 목표</span><span>고3 수능 영어 1등급 확보</span></div>
+        <div class="meta-row"><span>수업 시간</span><span>상담 시 안내</span></div>
+        <div class="meta-row"><span>위치 · 수강료</span><span>상담 시 안내</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec-alt" id="classes">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-tag">CLASSES</div>
+      <h2>5개 반 수업 안내</h2>
+      <p>학생의 현재 수준과 목표에 맞춰 <strong>기초문법 · 기본문법 · 기초독해 · 기본독해 · 모의고사반</strong> 5개 반으로 나누어 진행합니다. 각 반의 복습 자료는 아래 복습 자료실에서 바로 확인할 수 있어요.</p>
+    </div>
+
+    <div class="class-grid">
+      <article class="class-card cc1" data-class="기초문법">
+        <span class="class-badge">문법 · 기초</span>
+        <h3>기초문법</h3>
+        <dl class="class-meta">
+          <div><dt>대상</dt><dd>문법을 처음 시작했거나 기본 용어가 낯선 학생</dd></div>
+          <div><dt>목표</dt><dd>문장의 뼈대를 이해하고 짧은 문장을 스스로 해석</dd></div>
+        </dl>
+        <ul class="class-points">
+          <li>8품사와 문장 성분(주어·동사·목적어·보어) 기본기</li>
+          <li>시제 · 부정문 · 의문문 등 기본 문장 틀 반복 연습</li>
+          <li>짧은 문장 직독직해로 문법 개념을 독해와 연결</li>
+        </ul>
+        <button type="button" class="go-archive" data-class="기초문법">이 반 복습 자료 보기 →</button>
+      </article>
+
+      <article class="class-card cc2" data-class="기본문법">
+        <span class="class-badge">문법 · 기본</span>
+        <h3>기본문법</h3>
+        <dl class="class-meta">
+          <div><dt>대상</dt><dd>기초 문법을 마쳤거나 중등 내신·고등 문법 진입이 필요한 학생</dd></div>
+          <div><dt>목표</dt><dd>핵심 어법 원리를 정리하고 문법 선택·서술형 영작의 기본을 다짐</dd></div>
+        </dl>
+        <ul class="class-points">
+          <li>관계사 · 분사 · 수동태 · 가정법 등 핵심 어법 단원 정리</li>
+          <li>어법 선택 문제와 서술형 영작으로 정확성 훈련</li>
+          <li>구와 절 단위 문장 구조 분석으로 구문 독해 기초 다지기</li>
+        </ul>
+        <button type="button" class="go-archive" data-class="기본문법">이 반 복습 자료 보기 →</button>
+      </article>
+
+      <article class="class-card cc3" data-class="기초독해">
+        <span class="class-badge">독해 · 기초</span>
+        <h3>기초독해</h3>
+        <dl class="class-meta">
+          <div><dt>대상</dt><dd>단어는 알아도 문장·지문 해석이 느린 학생</dd></div>
+          <div><dt>목표</dt><dd>직독직해와 핵심어 찾기로 짧은 지문을 스스로 읽는 힘 기르기</dd></div>
+        </dl>
+        <ul class="class-points">
+          <li>문장 단위 끊어 읽기와 직독직해 훈련</li>
+          <li>글의 주제 · 요지 · 핵심어 파악 연습</li>
+          <li>수준별 짧은 지문 다독과 어휘 정리</li>
+        </ul>
+        <button type="button" class="go-archive" data-class="기초독해">이 반 복습 자료 보기 →</button>
+      </article>
+
+      <article class="class-card cc4" data-class="기본독해">
+        <span class="class-badge">독해 · 기본</span>
+        <h3>기본독해</h3>
+        <dl class="class-meta">
+          <div><dt>대상</dt><dd>지문 해석은 되지만 문제 유형·논리 풀이가 약한 학생</dd></div>
+          <div><dt>목표</dt><dd>유형별 근거 찾기와 논리 구조 파악으로 내신·모의고사 독해 완성</dd></div>
+        </dl>
+        <ul class="class-points">
+          <li>주제 · 제목 · 요지 · 빈칸 · 순서 · 삽입 등 유형별 풀이 전략</li>
+          <li>대조 · 인과 · 예시 등 글의 전개 구조 파악 훈련</li>
+          <li>오답 패턴 점검과 시간 관리 실전 연습</li>
+        </ul>
+        <button type="button" class="go-archive" data-class="기본독해">이 반 복습 자료 보기 →</button>
+      </article>
+
+      <article class="class-card cc5" data-class="모의고사반">
+        <span class="class-badge">실전 · 모의고사</span>
+        <h3>모의고사반</h3>
+        <dl class="class-meta">
+          <div><dt>대상</dt><dd>기본독해를 마쳤거나 고1 모의고사 · 수능 실전 감각을 쌓고 싶은 학생</dd></div>
+          <div><dt>목표</dt><dd>실전 듣기 · 독해 문항을 실제 시험 감각으로 풀고, 오답 근거를 정리해 실전 1등급을 완성</dd></div>
+        </dl>
+        <ul class="class-points">
+          <li>실전 듣기 · 독해 문항 풀이 — 실제 듣기 음성으로 듣고 웹에서 바로 채점</li>
+          <li>대본(영·한) · 핵심 어휘 · 오답 근거 복습으로 혼자서도 꼼꼼하게</li>
+          <li>시간 배분 · 유형별 전략 점검으로 실전 감각 유지</li>
+        </ul>
+        <button type="button" class="go-archive" data-class="모의고사반">이 반 복습 자료 보기 →</button>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="archive">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-tag">REVIEW ARCHIVE</div>
+      <h2>반별 영상 · 음성 복습 자료실</h2>
+      <p>반을 선택하면 해당 반의 복습 자료만 모아 볼 수 있어요. 강의 영상은 페이지 안에서 바로 재생되고, 음성 · PDF 자료는 새 창에서 열립니다. 모의고사반의 실전 문제는 카드에서 바로 듣고 웹에서 풀어 채점할 수 있어요.</p>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="반별 복습 자료 필터">
+      <button type="button" class="filter-btn active" data-filter="전체" role="tab" aria-selected="true">전체</button>
+      <button type="button" class="filter-btn" data-filter="기초문법" role="tab" aria-selected="false">기초문법</button>
+      <button type="button" class="filter-btn" data-filter="기본문법" role="tab" aria-selected="false">기본문법</button>
+      <button type="button" class="filter-btn" data-filter="기초독해" role="tab" aria-selected="false">기초독해</button>
+      <button type="button" class="filter-btn" data-filter="기본독해" role="tab" aria-selected="false">기본독해</button>
+      <button type="button" class="filter-btn" data-filter="모의고사반" role="tab" aria-selected="false">모의고사반</button>
+    </div>
+
+    <div class="archive-grid" id="reviewGrid" aria-live="polite"></div>
+    <p class="archive-empty" id="archiveEmpty" hidden>아직 준비된 복습 자료가 없어요. 곧 올려드릴게요.</p>
+
+    <div class="archive-callout">
+      <strong>안내</strong>
+      <p>※ 공개 웹페이지에는 맛보기 영상·공개 학습자료만 올리시는 것을 권장해요. 수강생 전용 비공개 강의와 복습 완료 체크는 <strong>대치영어과외방</strong> 복습방(로그인 기반)에서 운영하실 수 있어요.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec-alt" id="system">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-tag">LEARNING SYSTEM</div>
+      <h2>대치영어과외방 학습 · 복습 시스템</h2>
+      <p>수업 시간에만 끝나지 않도록 매일 어휘·독해·듣기를 복습할 수 있는 자료와 도구를 함께 활용합니다.</p>
+    </div>
+
+    <div class="grid-4">
+      <div class="sys-card">
+        <div class="sys-icon">📰</div>
+        <h4>매일 필수 뉴스 영단어</h4>
+        <p>경제·국제·기술 시사 핵심 어휘 20개와 예문을 꾸준히 익혀 독해 배경지식까지 확장합니다.</p>
+      </div>
+      <div class="sys-card">
+        <div class="sys-icon">📖</div>
+        <h4>실전 독해 1문제 루틴</h4>
+        <p>학평 유형별 독해 지문과 핵심 어휘·해설을 매일 가볍게 풀며 실전 감각을 유지합니다.</p>
+      </div>
+      <div class="sys-card">
+        <div class="sys-icon">🎧</div>
+        <h4>구간반복 받아쓰기</h4>
+        <p>마우스로 파형 A~B 구간을 잡아 반복·배속 조절·자동 채점하며 듣기 정확도를 끌어올립니다.</p>
+      </div>
+      <div class="sys-card">
+        <div class="sys-icon">💬</div>
+        <h4>학습자료 · 복습 질문방</h4>
+        <p>수업 자료와 복습 단어, 과제, 질문을 한곳에서 관리해 학생별 밀착 피드백으로 연결합니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-tag">REVIEWS</div>
+      <h2>수강 후기</h2>
+      <p>실제 학생과 학부모님의 수강 후기가 담기는 공간입니다.</p>
+    </div>
+
+    <div class="review-grid" id="testimonialGrid" aria-live="polite"></div>
+    <p class="reviews-note">※ 실제 수강생·학부모님의 동의를 받은 후기만 게시하는 것을 권장해요.</p>
+  </div>
+</section>
+
+<section class="sec-alt" id="faq">
+  <div class="wrap">
+    <div class="sec-header">
+      <div class="sec-tag">FAQ</div>
+      <h2>자주 묻는 질문</h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq" open>
+        <summary>영어를 어려워하는 학생도 따라갈 수 있나요?</summary>
+        <p>네. 첫 상담에서 현재 어휘·독해·듣기 수준을 먼저 파악해 기초가 빈 부분부터 단계별로 맞춤 진행합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>고3 수능 영어 1등급까지 어떤 흐름으로 대비하나요?</summary>
+        <p>단순 해석 연습을 넘어 지문의 논리 구조와 정답 근거를 찾는 훈련을 반복하고, 빈칸·순서·삽입과 실전 모의고사 시간 배분까지 단계적으로 완성합니다.</p>
+      </details>
+      <details class="faq">
+        <summary>수업 시간표와 수강료는 어떻게 되나요?</summary>
+        <p>학년과 수업 구성에 따라 달라지므로 010-8794-7809로 전화 또는 문자 주시면 가장 빠르게 안내해 드립니다.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:20px;">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>수업 · 레벨 상담 문의</h2>
+        <p>학생 학년과 현재 고민(기초, 내신, 수능 1등급 등)을 편하게 알려 주세요. 확인 후 바로 회신드립니다.</p>
+        <a href="tel:01087947809" class="phone-big">📞 010-8794-7809</a>
+        <div class="contact-note">
+          대치영어과외방 · 초등 / 중등 / 고등 / 수능 실전 대비<br>
+          수업 중에는 통화가 어려울 수 있으니 문자 남겨 주시면 연락드리겠습니다.
+        </div>
+      </div>
+
+      <form class="inquiry" id="inquiryForm">
+        <div>
+          <label for="fGrade">학생 학년</label>
+          <select id="fGrade">
+            <option>초등학생</option>
+            <option>중학생</option>
+            <option selected>고등학생 (고1~고3)</option>
+          </select>
+        </div>
+        <div>
+          <label for="fClass">희망 반</label>
+          <select id="fClass">
+            <option selected>상담 후 결정</option>
+            <option>기초문법</option>
+            <option>기본문법</option>
+            <option>기초독해</option>
+            <option>기본독해</option>
+            <option>모의고사반</option>
+          </select>
+        </div>
+        <div>
+          <label for="fName">학생 / 학부모 성함</label>
+          <input type="text" id="fName" placeholder="예: 김민서 학부모님">
+        </div>
+        <div>
+          <label for="fMsg">문의 내용</label>
+          <textarea id="fMsg" rows="3" placeholder="예: 고1 모의고사 독해와 수능 대비 상담 원합니다."></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;">📩 문자 문의 내용 만들기 · 보내기</button>
+        <div class="form-status" id="formStatus"></div>
+        <p class="form-note">※ 서버 전송 없이 휴대폰 문자 앱(010-8794-7809)으로 바로 연결되며, PC에서는 문의 문구를 클립보드에 복사해 드립니다.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <strong>대치영어과외방</strong> &nbsp;·&nbsp; 초등 / 중등 / 고등 / 고3 수능 실전 대비 &nbsp;·&nbsp; 기초문법 · 기본문법 · 기초독해 · 기본독해 · 모의고사반 &nbsp;·&nbsp; 상담 문의 010-8794-7809<br>
+    © 2026 대치영어과외방. All rights reserved.
+  </div>
+</footer>
+
+<div class="video-modal" id="videoModal" hidden role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+  <div class="video-dialog" role="document">
+    <div class="video-head">
+      <strong id="videoModalTitle">강의 영상</strong>
+      <button type="button" class="video-close" id="videoClose" aria-label="영상 닫기">✕</button>
+    </div>
+    <div class="video-frame" id="videoFrame"></div>
+    <div class="video-foot">
+      <a id="videoOpenLink" href="#" target="_blank" rel="noopener noreferrer">유튜브에서 새 창으로 열기 ↗</a>
+    </div>
+  </div>
+</div>
+
+<div class="video-modal" id="studyModal" hidden role="dialog" aria-modal="true" aria-labelledby="studyModalTitle">
+  <div class="study-dialog" id="studyDialog" role="document">
+    <div class="study-head">
+      <strong id="studyModalTitle">실전 문제</strong>
+      <button type="button" class="video-close" id="studyClose" aria-label="닫기">✕</button>
+    </div>
+    <div class="study-body" id="studyBody"></div>
+  </div>
+</div>
+
+<div class="mobile-bar">
+  <a href="tel:01087947809" class="mb-call">📞 전화 상담</a>
+  <a href="sms:01087947809" class="mb-sms">💬 문자 문의</a>
+</div>
+
+<script>
+  /* =====================================================================
+     [ 복습 자료실 편집 가이드 ]
+     아래 REVIEW_ITEMS 배열에 한 줄(객체 하나)씩 추가·수정하면
+     페이지의 복습 자료실 카드가 자동으로 다시 그려집니다.
+     (별도 서버 · 빌드 없이 이 파일만 수정하면 됩니다)
+
+     각 항목 필드
+       class   : "기초문법" | "기본문법" | "기초독해" | "기본독해" | "모의고사반"  (필터 탭과 연결)
+       type    : "video" (유튜브 강의 영상) | "audio" (음성 파일) | "doc" (PDF · 자료)
+                 | "listening" (실전 듣기 → 내장 MP3 재생 + 바로 풀기 모달) | "quiz" (실전 독해 → 웹에서 바로 풀기 모달)
+       title   : 카드 제목
+       summary : 핵심 요약 (선택 · 한두 줄)
+       url     : 실제 주소를 붙여넣기
+                   · 유튜브   : 일반 시청 주소(.../watch 주소) 또는 공유 주소(youtu.be/영상ID)
+                   · 음성·PDF : 구글 드라이브 · 네이버 MYBOX 등 공유 링크(주소 앞부분이 http:// 또는 https://)
+                   · 비워 두면 "링크 연결 대기" 상태로 표시됩니다.
+       date    : 날짜 표시 (선택 · 예: "2026-12-30")
+       isSample: true 이면 "예시" 배지가 붙습니다.
+                 실제 자료를 넣을 때는 url을 채우고 isSample을 false로 바꾸거나 이 줄을 지우세요.
+       listeningId : type이 "listening"일 때 LISTENING_ITEMS의 키 (예: "intro_q01")
+       quizId  : type이 "quiz"일 때 QUIZ_ITEMS의 키 (예: "day1", "day2")
+
+     ※ 주소가 http(s)가 아니거나 유튜브 영상ID 형식이 아니면 안전하게 무시합니다.
+     ※ 공개 웹페이지에는 맛보기·공개 자료만 올려 주세요.
+     ===================================================================== */
+  const REVIEW_ITEMS = [
+    {
+      class: "기초문법",
+      type: "video",
+      title: "기초문법 1강 · 문장 성분 이해하기 (예시)",
+      summary: "주어·동사·목적어·보어가 문장에서 어떤 역할을 하는지 정리한 예시 카드입니다. 실제 유튜브 주소를 url에 넣으면 바로 재생됩니다.",
+      url: "",
+      date: "2026-12-30",
+      isSample: true
+    },
+    {
+      class: "기본문법",
+      type: "audio",
+      title: "기본문법 핵심 어법 음성 정리 (예시)",
+      summary: "관계사·분사·수동태 등 헷갈리기 쉬운 어법을 짧게 듣고 정리하는 음성 자료의 예시 카드입니다.",
+      url: "",
+      date: "2026-12-30",
+      isSample: true
+    },
+    {
+      class: "기초독해",
+      type: "video",
+      title: "기초독해 · 직독직해 맛보기 (예시)",
+      summary: "문장을 의미 단위로 끊어 읽는 방법을 보여 주는 강의 영상 예시 카드입니다.",
+      url: "",
+      date: "2026-12-30",
+      isSample: true
+    },
+    {
+      class: "기본독해",
+      type: "doc",
+      title: "기본독해 유형별 핵심 정리 PDF (예시)",
+      summary: "주제·빈칸·순서·삽입 등 유형별 풀이 전략을 한 장으로 정리한 PDF 예시 카드입니다.",
+      url: "",
+      date: "2026-12-30",
+      isSample: true
+    },
+    {
+      class: "모의고사반",
+      type: "listening",
+      title: "고1 영어 듣기 실전 · 시작 안내 + 1번 (목적)",
+      summary: "실제 듣기 평가 시작 안내부터 1번 문제까지 MP3 음성으로 듣고, 여자가 한 말의 목적을 골라 바로 채점·대본(영/한)·핵심 어휘 4개까지 확인하세요.",
+      url: "",
+      date: "2026-12-30",
+      isSample: false,
+      listeningId: "intro_q01"
+    },
+    {
+      class: "모의고사반",
+      type: "quiz",
+      title: "고1 모의고사 독해 · Day 1 (빈칸 추론)",
+      summary: "발표·말하기에서 의도적인 침묵(pause)이 청중의 이해와 집중을 돕는 이유. 지문을 읽고 답을 고른 뒤 채점·해설·핵심 어휘 12개까지 바로 확인하세요.",
+      url: "",
+      date: "2026-12-28",
+      isSample: false,
+      quizId: "day1"
+    },
+    {
+      class: "모의고사반",
+      type: "quiz",
+      title: "고1 모의고사 독해 · Day 2 (문맥상 낱말의 쓰임)",
+      summary: "카페 메뉴의 선택지 수(선택 과부하)가 고객의 결정과 만족도에 미치는 영향. 문맥상 낱말의 쓰임이 적절하지 않은 것을 고르고 채점·해설을 확인하세요.",
+      url: "",
+      date: "2026-12-29",
+      isSample: false,
+      quizId: "day2"
+    }
+  ];
+
+  /* =====================================================================
+     [ 학생 · 학부모 수강 후기 편집 가이드 ]
+     아래 TESTIMONIALS 배열의 항목을 수정하면 #reviews 섹션 카드가 자동으로 다시 그려집니다.
+     ※ 지어낸 후기 · 성적 · 이름은 절대 넣지 마세요. 실제 동의를 받은 후기만 입력합니다.
+
+     반 구분 없이 통합 후기! 선택적으로 tag를 비워 두면 배지 없이 표시됩니다.
+
+     각 항목 필드
+       tag           : 선택 배지 (통합 후기는 비워 두면 배지 없이 깔끔하게 표시 · 비워 두는 것을 권장)
+       quote         : 후기 본문 (실제 학생/학부모님이 하신 말씀 그대로)
+       author        : 작성자 표시 (예: "중2 학부모님", "고1 수강생" · 동의 받은 범위 안에서)
+       period        : 수강 기간 (선택 · 예: "2026년 여름학기")
+       isPlaceholder : true이면 "후기 입력 대기" 배지가 붙는 자리 카드,
+                       실제 후기를 넣고 false로 바꾸면 배지가 사라지고 일반 인용 카드로 표시됩니다.
+     ===================================================================== */
+  const TESTIMONIALS = [
+    {
+      tag: "",
+      quote: "[실제 학생/학부모 후기를 입력해 주세요]",
+      author: "실제 수강생 · 동의 후 기재",
+      period: "",
+      isPlaceholder: true
+    },
+    {
+      tag: "",
+      quote: "[실제 학생/학부모 후기를 입력해 주세요]",
+      author: "실제 수강생 · 동의 후 기재",
+      period: "",
+      isPlaceholder: true
+    },
+    {
+      tag: "",
+      quote: "[실제 학생/학부모 후기를 입력해 주세요]",
+      author: "실제 수강생 · 동의 후 기재",
+      period: "",
+      isPlaceholder: true
+    }
+  ];
+
+  // Curriculum Tabs
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      const target = document.getElementById("tab-" + btn.dataset.tab);
+      if (target) target.classList.add("active");
+    });
+  });
+
+  // Zero-server inquiry form -> clipboard + SMS link
+  const form = document.getElementById("inquiryForm");
+  const statusEl = document.getElementById("formStatus");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const grade = document.getElementById("fGrade").value;
+    const wantClass = document.getElementById("fClass").value;
+    const name = document.getElementById("fName").value.trim() || "(미기재)";
+    const msg = document.getElementById("fMsg").value.trim() || "수업 상담 요청합니다.";
+    const body = `[대치영어과외방 상담 문의]\n학년: ${grade}\n희망 반: ${wantClass}\n성함: ${name}\n내용: ${msg}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(body).then(() => {
+        statusEl.textContent = "문의 문구를 복사했어요! 문자 앱(010-8794-7809)으로 연결합니다.";
+      }).catch(() => {
+        statusEl.textContent = "문자 앱(010-8794-7809)으로 연결합니다.";
+      });
+    } else {
+      statusEl.textContent = "문자 앱(010-8794-7809)으로 연결합니다.";
+    }
+    const smsUrl = "sms:01087947809?body=" + encodeURIComponent(body);
+    setTimeout(() => { window.location.href = smsUrl; }, 250);
+  });
+
+  // ===================== 반별 복습 자료실 =====================
+  const CLASS_NAMES = ["기초문법", "기본문법", "기초독해", "기본독해", "모의고사반"];
+  const TYPE_META = {
+    video: { badge: "🎬 강의 영상", action: "▶ 강의 영상 보기" },
+    audio: { badge: "🎧 음성 복습", action: "🎧 음성 파일 듣기" },
+    doc:   { badge: "📄 학습 자료", action: "📄 자료 열기" },
+    listening: { badge: "🎧 듣기 · 바로 풀기", action: "🎧 듣고 문제 풀기" },
+    quiz:  { badge: "✍️ 실전 독해", action: "✍️ 웹에서 바로 풀기" }
+  };
+  const YT_ID_RE = /^[A-Za-z0-9_-]{11}$/;
+
+  // http/https 주소만 허용 (javascript: · data: 등 차단)
+  function isSafeHttpUrl(value) {
+    if (typeof value !== "string") return false;
+    const trimmed = value.trim();
+    if (!/^https?:\/\//i.test(trimmed)) return false;
+    try {
+      const parsed = new URL(trimmed);
+      return parsed.protocol === "http:" || parsed.protocol === "https:";
+    } catch (err) {
+      return false;
+    }
+  }
+
+  // 유튜브 주소에서 11자 영상 ID 추출 (watch · youtu.be · shorts · embed · live)
+  function extractYouTubeId(url) {
+    if (!isSafeHttpUrl(url)) return "";
+    let parsed;
+    try { parsed = new URL(url.trim()); } catch (err) { return ""; }
+    const host = parsed.hostname.replace(/^www\./i, "").toLowerCase();
+    if (host === "youtu.be") {
+      const id = parsed.pathname.split("/").filter(Boolean)[0] || "";
+      return YT_ID_RE.test(id) ? id : "";
+    }
+    if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com" || host === "youtube-nocookie.com") {
+      if (parsed.pathname === "/watch") {
+        const v = parsed.searchParams.get("v") || "";
+        return YT_ID_RE.test(v) ? v : "";
+      }
+      const match = parsed.pathname.match(/^\/(?:embed|shorts|live|v)\/([A-Za-z0-9_-]{11})(?:\/|$)/);
+      return match ? match[1] : "";
+    }
+    return "";
+  }
+
+  const reviewGrid = document.getElementById("reviewGrid");
+  const archiveEmpty = document.getElementById("archiveEmpty");
+  const filterBtns = document.querySelectorAll(".filter-btn");
+  let currentFilter = "전체";
+
+  function makeBadge(text, className) {
+    const span = document.createElement("span");
+    span.className = className;
+    span.textContent = text;
+    return span;
+  }
+
+  function renderReviewItems() {
+    reviewGrid.textContent = "";
+    const items = REVIEW_ITEMS.filter(item => item && (currentFilter === "전체" || item.class === currentFilter));
+    archiveEmpty.hidden = items.length > 0;
+    items.forEach(item => {
+      const meta = TYPE_META[item.type] || TYPE_META.doc;
+      const card = document.createElement("article");
+      card.className = "review-card";
+
+      const top = document.createElement("div");
+      top.className = "review-top";
+      top.appendChild(makeBadge(CLASS_NAMES.indexOf(item.class) >= 0 ? item.class : "공통", "review-class"));
+      top.appendChild(makeBadge(meta.badge, "review-type"));
+      const url = typeof item.url === "string" ? item.url.trim() : "";
+      const safeUrl = isSafeHttpUrl(url);
+      const listening = (item.type === "listening" && item.listeningId && LISTENING_ITEMS[item.listeningId]) || null;
+      const interactive = listening
+        || (item.type === "quiz" && item.quizId && QUIZ_ITEMS[item.quizId]) || null;
+      if (item.isSample && safeUrl) {
+        top.appendChild(makeBadge("예시", "review-pending"));
+      } else if (item.isSample) {
+        top.appendChild(makeBadge("예시 · 링크 연결 대기", "review-pending"));
+      } else if (interactive) {
+        top.appendChild(makeBadge("웹에서 바로 풀기", "review-ready"));
+      } else if (!safeUrl) {
+        top.appendChild(makeBadge("링크 연결 대기", "review-pending"));
+      }
+      card.appendChild(top);
+
+      const h3 = document.createElement("h3");
+      h3.textContent = item.title || "(제목 없음)";
+      card.appendChild(h3);
+
+      if (item.summary) {
+        const p = document.createElement("p");
+        p.className = "review-summary";
+        p.textContent = item.summary;
+        card.appendChild(p);
+      }
+
+      const foot = document.createElement("div");
+      foot.className = "review-foot";
+      if (item.date) {
+        const dateEl = document.createElement("span");
+        dateEl.className = "review-date";
+        dateEl.textContent = item.date;
+        foot.appendChild(dateEl);
+      }
+
+      if (interactive) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "review-btn go";
+        btn.textContent = listening ? meta.action + " (" + listening.durationLabel + ")" : meta.action;
+        if (listening) {
+          btn.addEventListener("click", () => openListeningModal(item.listeningId));
+        } else {
+          btn.addEventListener("click", () => openQuizModal(item.quizId));
+        }
+        foot.appendChild(btn);
+        if (safeUrl) {
+          const link = document.createElement("a");
+          link.className = "review-btn go";
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = "🔗 첨부 링크 열기";
+          foot.appendChild(link);
+        }
+      } else if (safeUrl) {
+        const ytId = item.type === "video" ? extractYouTubeId(url) : "";
+        if (ytId) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "review-btn go";
+          btn.textContent = meta.action;
+          btn.addEventListener("click", () => openVideoModal(ytId, item.title || "강의 영상", url));
+          foot.appendChild(btn);
+        } else {
+          const link = document.createElement("a");
+          link.className = "review-btn go";
+          link.href = url;
+          link.target = "_blank";
+          link.rel = "noopener noreferrer";
+          link.textContent = meta.action;
+          foot.appendChild(link);
+        }
+      } else {
+        const pending = document.createElement("button");
+        pending.type = "button";
+        pending.className = "review-btn pending";
+        pending.disabled = true;
+        pending.textContent = "🔗 링크 연결 대기";
+        foot.appendChild(pending);
+      }
+
+      card.appendChild(foot);
+      reviewGrid.appendChild(card);
+    });
+  }
+
+  function setArchiveFilter(name) {
+    currentFilter = name || "전체";
+    filterBtns.forEach(btn => {
+      const on = btn.dataset.filter === currentFilter;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    renderReviewItems();
+  }
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => setArchiveFilter(btn.dataset.filter));
+  });
+
+  // 반 카드의 "이 반 복습 자료 보기 →" 버튼: 필터 선택 + 자료실로 부드럽게 스크롤
+  document.querySelectorAll(".go-archive").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setArchiveFilter(btn.dataset.class || "전체");
+      const archive = document.getElementById("archive");
+      if (archive) archive.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  // ===================== 영상 임베드 모달 =====================
+  const videoModal = document.getElementById("videoModal");
+  const videoFrame = document.getElementById("videoFrame");
+  const videoModalTitle = document.getElementById("videoModalTitle");
+  const videoOpenLink = document.getElementById("videoOpenLink");
+  const videoClose = document.getElementById("videoClose");
+  let lastFocused = null;
+
+  function openVideoModal(videoId, title, url) {
+    if (!YT_ID_RE.test(videoId)) return;
+    lastFocused = document.activeElement;
+    videoModalTitle.textContent = title;
+    if (isSafeHttpUrl(url)) {
+      videoOpenLink.href = url.trim();
+      videoOpenLink.hidden = false;
+    } else {
+      videoOpenLink.hidden = true;
+    }
+    videoFrame.textContent = "";
+    const iframe = document.createElement("iframe");
+    iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(videoId) + "?autoplay=1&rel=0&modestbranding=1";
+    iframe.title = title;
+    iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
+    videoFrame.appendChild(iframe);
+    pauseInlineListening();
+    videoModal.hidden = false;
+    document.body.classList.add("modal-open");
+    videoClose.focus();
+  }
+
+  function closeVideoModal() {
+    if (videoModal.hidden) return;
+    videoModal.hidden = true;
+    videoFrame.textContent = "";
+    if (studyModal.hidden) document.body.classList.remove("modal-open");
+    if (lastFocused && typeof lastFocused.focus === "function") lastFocused.focus();
+  }
+
+  // ===================== 학생 · 학부모 수강 후기 =====================
+  const testimonialGrid = document.getElementById("testimonialGrid");
+
+  function renderTestimonials() {
+    if (!testimonialGrid) return;
+    testimonialGrid.textContent = "";
+    TESTIMONIALS.forEach(item => {
+      if (!item) return;
+      const isPh = item.isPlaceholder === true;
+      const card = makeEl("article", "testimonial-card" + (isPh ? " is-placeholder" : ""));
+
+      const top = makeEl("div", "testimonial-top");
+      if (item.tag) top.appendChild(makeEl("span", "testimonial-tag", item.tag));
+      if (isPh) top.appendChild(makeEl("span", "testimonial-pending", "후기 입력 대기"));
+      card.appendChild(top);
+
+      card.appendChild(makeEl("p", "testimonial-quote", item.quote || ""));
+
+      const foot = makeEl("div", "testimonial-foot");
+      foot.appendChild(makeEl("span", "testimonial-author", item.author || ""));
+      if (item.period) foot.appendChild(makeEl("span", "testimonial-period", item.period));
+      card.appendChild(foot);
+
+      testimonialGrid.appendChild(card);
+    });
+  }
+
+  // ===================== 실전 듣기 · 독해 퀴즈 데이터 =====================
+  const CIRCLED = ["①", "②", "③", "④", "⑤"];
+
+  // 고1 모의고사 독해 실전 문제 — answer는 0-indexed (0=① … 4=⑤)
+  const QUIZ_ITEMS = {
+    day1: {
+      title: "고1 모의고사 독해 · Day 1 (빈칸 추론)",
+      typeLabel: "빈칸 추론",
+      date: "2026-12-28",
+      stem: "다음 빈칸에 들어갈 말로 가장 적절한 것은?",
+      passage: "When people speak in front of an audience, they often try to fill every second with words. They worry that a brief moment of silence will make them seem unprepared or nervous. However, researchers who study communication have found that carefully placed pauses actually make a speaker sound more confident and trustworthy. When you stop speaking for just two or three seconds after making an important point, listeners gain a rare opportunity to digest what they just heard. Without that pause, new information immediately pushes the previous idea out of their short-term memory. Furthermore, silence naturally draws attention back to the room. People who were glancing at their phones or drifting off suddenly look up, curious about what comes next. In short, rather than showing a lack of skill, strategic silence is a powerful tool that lets your message ____________.",
+      options: [
+        "travel faster to a larger crowd",
+        "sink in and remain in listeners' minds",
+        "hide gaps in your background knowledge",
+        "avoid questions from skeptical listeners",
+        "sound identical to a written report"
+      ],
+      answer: 1,
+      answerText: "sink in and remain in listeners' minds",
+      interpretation: "사람들은 청중 앞에서 말할 때 모든 순간을 말로 채우려 애쓰며, 잠시라도 침묵하면 준비가 부족하거나 긴장해 보일까 봐 걱정한다. 하지만 의사소통 연구자들에 따르면 적절히 배치된 멈춤은 오히려 화자를 더 자신감 있고 신뢰할 수 있게 들리게 만든다. 중요한 요점을 말한 뒤 2~3초만 멈추면 청중은 방금 들은 내용을 소화할 귀한 기회를 얻는다. 그 멈춤이 없으면 새 정보가 앞선 생각을 단기 기억 밖으로 바로 밀어내 버린다. 게다가 침묵은 자연스럽게 주의를 다시 발표 공간으로 끌어당긴다. 휴대폰을 힐끗 보거나 멍해지던 사람들도 다음에 무엇이 나올지 궁금해하며 갑자기 고개를 든다. 결국 전략적인 침묵은 실력 부족을 드러내는 것이 아니라, 메시지가 청중의 머리에 스며들어 기억에 남게 해 주는 강력한 도구이다.",
+      rationale: [
+        "정답 ② — '방금 들은 내용을 소화(digest)하고 단기 기억(short-term memory)에서 밀려나지 않게 하며, 주의(attention)를 끌어당긴다'는 두 근거를 가장 정확하게 묶은 표현이다.",
+        "오답 ① — 더 많은 청중에게 더 빨리 전달된다는 내용은 없고, 오히려 '멈춤'의 효과를 말하고 있다.",
+        "오답 ③ — 배경지식의 빈틈을 숨긴다는 내용은 지문에 없다.",
+        "오답 ④ — 회의적인 청중의 질문을 피한다는 언급은 없다.",
+        "오답 ⑤ — 글로 쓴 보고서처럼 들리게 한다는 내용과 무관하다."
+      ],
+      structure: "통념(침묵=불안) → 반박(However: 신뢰·자신감) → 근거 1(이해·단기 기억 유지) → 근거 2(Furthermore: 주의 집중) → 결론(In short: 빈칸)",
+      vocab: [
+        ["audience", "(n.) 청중, 관객"],
+        ["brief", "(adj.) 짧은, 잠깐의"],
+        ["unprepared", "(adj.) 준비되지 않은"],
+        ["confident", "(adj.) 자신감 있는"],
+        ["trustworthy", "(adj.) 신뢰할 수 있는"],
+        ["opportunity", "(n.) 기회"],
+        ["digest", "(v.) (정보를) 이해하다, 소화하다"],
+        ["previous", "(adj.) 이전의, 앞선"],
+        ["glance", "(v.) 힐끗 보다"],
+        ["drift off", "(phr. v.) (주의가) 딴 데로 새다, 멍해지다"],
+        ["strategic", "(adj.) 전략적인, 의도적인"],
+        ["sink in", "(phr. v.) (말·생각이) 머리에 스며들다, 완전히 이해되다"]
+      ]
+    },
+    day2: {
+      title: "고1 모의고사 독해 · Day 2 (문맥상 낱말의 쓰임)",
+      typeLabel: "문맥상 낱말의 쓰임",
+      date: "2026-12-29",
+      stem: "다음 글의 밑줄 친 부분 중, 문맥상 낱말의 쓰임이 적절하지 않은 것은?",
+      passage: "Imagine walking into a small neighborhood cafe and finding forty kinds of coffee on the menu. At first, having so many options sounds ① appealing because you feel free to pick the exact drink you want. However, psychologists have found that too many choices often leave customers ② exhausted. When people face a long list of similar drinks, they spend extra time comparing every detail and worry about picking the wrong one. After finally ordering, they may still ③ doubt their choice, wondering whether another drink would have been better. In contrast, shops that offer a shorter, carefully selected menu tend to earn higher satisfaction. With fewer options to weigh, visitors decide more ④ anxiously and appreciate what they get without second-guessing themselves. Therefore, reducing the number of choices can actually ⑤ improve the overall customer experience by making everyday decisions simpler.",
+      options: ["appealing", "exhausted", "doubt", "anxiously", "improve"],
+      answer: 3,
+      answerText: "anxiously (→ confidently / comfortably / easily)",
+      interpretation: "선택지가 너무 많으면 오히려 결정 피로와 후회가 생기고, 반대로 메뉴를 짧고 엄선하면 고객이 더 편하게 결정하고 만족도가 높아진다. 카페에 수십 가지 커피가 있으면 처음에는 자유롭게 고를 수 있어 매력적으로 느껴지지만, 심리학자들에 따르면 선택지가 너무 많으면 고객은 오히려 지치고 주문 후에도 선택을 의심하게 된다. 반대로 짧고 엄선된 메뉴를 제공하는 가게는 더 높은 만족도를 얻는다. 따져 볼 선택지가 적을수록 방문객은 더 자신 있게 결정하고, 스스로를 두 번 의심하지 않으며 받은 것에 만족한다. 따라서 선택지 수를 줄이는 것은 일상의 결정을 단순하게 만들어 전체 고객 경험을 향상시킬 수 있다.",
+      rationale: [
+        "정답 ④ — 'In contrast'(대조적으로) 뒤에서는 선택지가 적은 가게가 더 높은 만족도를 얻는다는 내용이 이어진다. 따져 볼 항목이 적을수록 방문객은 사후 의심 없이 만족하며 자신 있게(confidently) / 편하게(comfortably) / 수월하게(easily) 결정하므로, anxiously(불안하게)는 문맥과 정반대다.",
+        "① appealing — 처음엔 원하는 음료를 자유롭게 고를 수 있어 매력적으로 들린다. (적절)",
+        "② exhausted — However 역접 뒤이므로 너무 많은 선택지가 고객을 지치게 한다. (적절)",
+        "③ doubt — 주문 후에도 다른 음료가 더 나았을지 궁금해하며 선택을 의심한다. (적절)",
+        "⑤ improve — 결론(Therefore)에서 선택지 수를 줄이는 것이 일상의 결정을 단순하게 해 전체 고객 경험을 향상시킨다. (적절)"
+      ],
+      structure: "도입(선택지 40가지 → ① appealing) → 반박(However: ② exhausted) → 근거(비교·③ doubt) → 대조(In contrast: 적은 메뉴 = 높은 만족) → 결론(Therefore: ⑤ improve)",
+      vocab: [
+        ["appealing", "(adj.) 매력적인, 끌리는"],
+        ["exhausted", "(adj.) 지친, 기진맥진한"],
+        ["face", "(v.) 직면하다, 마주하다"],
+        ["detail", "(n.) 세부 사항"],
+        ["doubt", "(v.) 의심하다, 확신하지 못하다"],
+        ["in contrast", "(phr.) 대조적으로"],
+        ["carefully selected", "(phr.) 엄선된"],
+        ["satisfaction", "(n.) 만족(감)"],
+        ["weigh", "(v.) (선택지·장단점을) 따져 보다, 저울질하다"],
+        ["anxiously", "(adv.) 불안하게, 초조하게"],
+        ["appreciate", "(v.) 감사히 여기다, 진가를 알다"],
+        ["second-guess", "(v.) (자신의 결정을) 사후에 의심하다, 다시 따지다"]
+      ]
+    }
+  };
+
+  // ===================== 듣기 실전 데이터 =====================
+  // 듣기 MP3는 같은 폴더의 실제 파일 intro_q01.mp3 를 그대로 재생합니다 —
+  // 웹 서버(https)에서 Accept-Ranges 스트리밍으로 iOS Safari·카톡 인앱 브라우저까지 바로 재생됩니다.
+  const LISTENING_AUDIO = {
+    intro_q01: "intro_q01.mp3"
+  };
+
+  // 고1 영어 듣기 실전 — answer는 0-indexed (0=① … 4=⑤), segments의 time은 초 단위 점프 지점
+  const LISTENING_ITEMS = {
+    intro_q01: {
+      title: "고1 영어 듣기 실전 · 시작 안내 + 1번 (목적)",
+      typeLabel: "목적",
+      date: "2026-12-30",
+      durationLabel: "0:54",
+      audioKey: "intro_q01",
+      guide: "구간 안내 — 0:00 안내 · 0:18 발문 · 0:25 영어 담화",
+      segments: [
+        { label: "처음부터", time: 0, stamp: "0:00" },
+        { label: "1번 발문", time: 18, stamp: "0:18" },
+        { label: "영어 담화", time: 25, stamp: "0:25" }
+      ],
+      stem: "1번. 다음을 듣고, 여자가 한 말의 목적으로 가장 적절한 것을 고르시오.",
+      options: [
+        "여름 독서 프로그램 참가자를 모집하려고",
+        "자원봉사자 오리엔테이션 일정 변경을 안내하려고",
+        "도서관 이용 규칙을 안내하려고",
+        "봉사활동 확인서 발급 방법을 문의하려고",
+        "야외 행사 장소를 예약하려고"
+      ],
+      answer: 1,
+      answerText: "자원봉사자 오리엔테이션 일정 변경을 안내하려고",
+      scriptEn: "Hello, everyone. This is Ms. Han, the coordinator of the Green Library summer volunteer program. I'm calling to let our volunteers know that the orientation session scheduled for this Saturday has been moved to Sunday, July fifth, because of the heavy rain forecast. The session will still start at ten a.m. in the small auditorium on the second floor. Please bring your volunteer badge if you already have one. New badges will be handed out at the end of the session. If you cannot attend on the new date, please let me know by Thursday. Thank you.",
+      scriptKo: "안녕하세요, 여러분. 그린 도서관 여름 자원봉사 프로그램 담당자 한 선생님입니다. 이번 토요일로 예정되었던 자원봉사자 오리엔테이션이 폭우 예보 때문에 일요일인 7월 5일로 변경되었다는 사실을 자원봉사자 여러분께 알려 드리려고 전화드렸습니다. 세션은 예정대로 2층 소강당에서 오전 10시에 시작합니다. 자원봉사자 배지가 이미 있으면 꼭 가져오세요. 새 배지는 세션이 끝날 때 나누어 드립니다. 변경된 날짜에 참석할 수 없으시면 목요일까지 알려 주세요. 감사합니다.",
+      rationale: [
+        "정답 ② — 여성은 그린 도서관 자원봉사자 오리엔테이션 일정이 폭우 예보 때문에 토요일에서 일요일(7월 5일)로 변경되었음을 알리고 있다. 따라서 ②가 정답이다.",
+        "오답 ① — 여름 독서 프로그램 참가자를 모집한다는 말은 없고, 이미 등록된 자원봉사자들에게 일정 변경을 알리고 있다.",
+        "오답 ③ — 도서관 이용 규칙(대출·열람 등)에 대한 안내는 언급되지 않았다.",
+        "오답 ④ — 봉사활동 확인서 발급 방법을 문의하지 않는다.",
+        "오답 ⑤ — 야외 행사 장소를 예약한다는 내용은 없으며, 폭우 예보로 바뀐 것은 장소가 아니라 일정이다."
+      ],
+      vocab: [
+        ["coordinator", "(n.) 담당자, 조정관"],
+        ["orientation session", "(n.) 오리엔테이션, 사전 교육"],
+        ["forecast", "(n.) 예보"],
+        ["auditorium", "(n.) 강당"]
+      ]
+    }
+  };
+
+  // ===================== 실전 문제 모달 =====================
+  const studyModal = document.getElementById("studyModal");
+  const studyDialog = document.getElementById("studyDialog");
+  const studyModalTitle = document.getElementById("studyModalTitle");
+  const studyBody = document.getElementById("studyBody");
+  const studyClose = document.getElementById("studyClose");
+  let lastFocusedStudy = null;
+
+  function makeEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function openStudyModal() {
+    pauseInlineListening();
+    studyModal.hidden = false;
+    document.body.classList.add("modal-open");
+    studyDialog.scrollTop = 0;
+    studyClose.focus();
+  }
+
+  // 모달을 닫거나 다른 문제로 바꿀 때 듣기 오디오를 즉시 멈추고 처음으로 되돌립니다.
+  function stopStudyAudio() {
+    const audio = studyBody.querySelector("audio");
+    if (!audio) return;
+    try { audio.pause(); } catch (err) {}
+    try { audio.currentTime = 0; } catch (err) {}
+  }
+
+  // 인라인 체험(#try-listening) 오디오가 재생 중이면 모달이 열릴 때 즉시 멈춥니다.
+  function pauseInlineListening() {
+    const mount = document.getElementById("tryListeningMount");
+    if (!mount) return;
+    mount.querySelectorAll("audio").forEach(a => {
+      if (!a.paused) {
+        try { a.pause(); } catch (err) {}
+      }
+    });
+  }
+
+  // 페이지 안의 어느 <audio>든 재생을 시작하면 나머지 오디오는 즉시 일시정지 (모달 ↔ 인라인 중복 재생 방지)
+  document.addEventListener("play", e => {
+    const target = e.target;
+    if (!target || target.tagName !== "AUDIO") return;
+    document.querySelectorAll("audio").forEach(a => {
+      if (a !== target && !a.paused) {
+        try { a.pause(); } catch (err) {}
+      }
+    });
+  }, true);
+
+  function closeStudyModal() {
+    if (studyModal.hidden) return;
+    stopStudyAudio();
+    studyModal.hidden = true;
+    studyBody.textContent = "";
+    if (videoModal.hidden) document.body.classList.remove("modal-open");
+    if (lastFocusedStudy && typeof lastFocusedStudy.focus === "function") lastFocusedStudy.focus();
+  }
+
+  studyClose.addEventListener("click", closeStudyModal);
+  studyModal.addEventListener("click", e => { if (e.target === studyModal) closeStudyModal(); });
+
+  function openQuizModal(quizId) {
+    const quiz = QUIZ_ITEMS[quizId];
+    if (!quiz) return;
+    stopStudyAudio();
+    lastFocusedStudy = document.activeElement;
+    studyModalTitle.textContent = quiz.title;
+    buildQuizModal(quiz);
+    openStudyModal();
+  }
+
+  function buildQuizModal(quiz) {
+    studyBody.textContent = "";
+
+    const block = makeEl("section", "study-block");
+
+    const top = makeEl("div", "review-top");
+    top.appendChild(makeBadge("모의고사반", "review-class"));
+    top.appendChild(makeBadge("✍️ 실전 독해 · " + quiz.typeLabel, "review-type"));
+    if (quiz.date) top.appendChild(makeEl("span", "review-date", quiz.date));
+    block.appendChild(top);
+
+    buildQuestionCard(block, quiz, "🔑 정답 · 해설 · 핵심 어휘(" + quiz.vocab.length + "개) 보기");
+
+    studyBody.appendChild(block);
+  }
+
+  // 듣기 · 독해 공통 문제 영역: 발문 · 선지 · 채점하기 · 다시 풀기 · 해설 펼치기
+  function buildQuestionCard(block, quiz, explainLabel, addExtraExplain) {
+    block.appendChild(makeEl("p", "quiz-stem", quiz.stem));
+    if (quiz.passage) block.appendChild(makeEl("p", "quiz-passage", quiz.passage));
+
+    let selected = -1;
+    let graded = false;
+    const optionBtns = [];
+
+    const optWrap = makeEl("div", "quiz-options");
+    quiz.options.forEach((text, idx) => {
+      const btn = makeEl("button", "quiz-opt");
+      btn.type = "button";
+      btn.appendChild(makeEl("span", "opt-mark", CIRCLED[idx]));
+      btn.appendChild(makeEl("span", "opt-text", text));
+      btn.addEventListener("click", () => {
+        if (graded) return;
+        selected = idx;
+        optionBtns.forEach((b, i) => b.classList.toggle("selected", i === idx));
+        resultEl.className = "quiz-result";
+        resultEl.textContent = "";
+      });
+      optionBtns.push(btn);
+      optWrap.appendChild(btn);
+    });
+    block.appendChild(optWrap);
+
+    const actions = makeEl("div", "quiz-actions");
+    const gradeBtn = makeEl("button", "btn btn-navy quiz-grade", "채점하기");
+    gradeBtn.type = "button";
+    const resetBtn = makeEl("button", "quiz-reset", "다시 풀기");
+    resetBtn.type = "button";
+    resetBtn.hidden = true;
+    actions.appendChild(gradeBtn);
+    actions.appendChild(resetBtn);
+    block.appendChild(actions);
+
+    const resultEl = makeEl("div", "quiz-result");
+    resultEl.setAttribute("aria-live", "polite");
+    block.appendChild(resultEl);
+
+    // 정답 · 해설 · 핵심 어휘 (채점 후 펼치기)
+    const explain = document.createElement("details");
+    explain.className = "quiz-explain";
+    explain.hidden = true;
+    explain.appendChild(makeEl("summary", "", explainLabel));
+    const exBody = makeEl("div", "explain-body");
+    if (typeof addExtraExplain === "function") addExtraExplain(exBody);
+    exBody.appendChild(makeEl("p", "explain-answer", "정답 " + CIRCLED[quiz.answer] + " · " + quiz.answerText));
+    if (quiz.interpretation) {
+      exBody.appendChild(makeEl("h4", "", "핵심 해석"));
+      exBody.appendChild(makeEl("p", "", quiz.interpretation));
+    }
+    exBody.appendChild(makeEl("h4", "", "정답 근거 · 오답 포인트"));
+    const rationaleList = makeEl("ul", "explain-list");
+    quiz.rationale.forEach(line => rationaleList.appendChild(makeEl("li", "", line)));
+    exBody.appendChild(rationaleList);
+    if (quiz.structure) {
+      exBody.appendChild(makeEl("h4", "", "한눈에 보는 글의 구조"));
+      exBody.appendChild(makeEl("p", "", quiz.structure));
+    }
+    exBody.appendChild(makeEl("h4", "", "📚 핵심 어휘 " + quiz.vocab.length + "개"));
+    const vocabList = makeEl("ol", "vocab-list");
+    quiz.vocab.forEach(pair => {
+      const li = document.createElement("li");
+      li.appendChild(makeEl("strong", "", pair[0]));
+      li.appendChild(makeEl("span", "", pair[1]));
+      vocabList.appendChild(li);
+    });
+    exBody.appendChild(vocabList);
+    explain.appendChild(exBody);
+    block.appendChild(explain);
+
+    gradeBtn.addEventListener("click", () => {
+      if (graded) return;
+      if (selected < 0) {
+        resultEl.className = "quiz-result ng";
+        resultEl.textContent = "먼저 선지를 하나 골라 주세요.";
+        return;
+      }
+      graded = true;
+      optionBtns.forEach((b, i) => {
+        b.classList.remove("selected");
+        b.disabled = true;
+        if (i === quiz.answer) b.classList.add("correct");
+        if (i === selected && i !== quiz.answer) b.classList.add("wrong");
+      });
+      const isRight = selected === quiz.answer;
+      resultEl.className = "quiz-result " + (isRight ? "ok" : "ng");
+      resultEl.textContent = isRight
+        ? "정답이에요! 🎉 정답은 " + CIRCLED[quiz.answer] + "번입니다. 아래에서 해설과 핵심 어휘를 펼쳐 확인하세요."
+        : "아쉬워요. 정답은 " + CIRCLED[quiz.answer] + "번입니다. 아래 해설에서 정답 근거를 확인해 보세요.";
+      explain.hidden = false;
+      gradeBtn.disabled = true;
+      resetBtn.hidden = false;
+    });
+
+    resetBtn.addEventListener("click", () => {
+      graded = false;
+      selected = -1;
+      optionBtns.forEach(b => {
+        b.classList.remove("selected", "correct", "wrong");
+        b.disabled = false;
+      });
+      explain.hidden = true;
+      explain.open = false;
+      resultEl.className = "quiz-result";
+      resultEl.textContent = "";
+      gradeBtn.disabled = false;
+      resetBtn.hidden = true;
+    });
+  }
+
+  // ===================== 듣기 실전 모달 =====================
+  function openListeningModal(listeningId) {
+    const listening = LISTENING_ITEMS[listeningId];
+    if (!listening) return;
+    stopStudyAudio();
+    lastFocusedStudy = document.activeElement;
+    studyModalTitle.textContent = listening.title;
+    buildListeningModal(listening);
+    openStudyModal();
+  }
+
+  // ===================== 듣기 오디오 소스 (Blob URL 캐시 · iOS 호환) =====================
+  // base64 data URI(mp3)는 iOS Safari/웹뷰에서 재생·탐색이 불안정할 수 있어
+  // atob → Uint8Array → Blob → URL.createObjectURL 로 한 번만 변환해 캐시한다.
+  // Blob/URL.createObjectURL을 쓸 수 없으면 기존 data URI를 그대로 사용한다.
+  const LISTENING_BLOB_URLS = {};
+  const LISTENING_ERROR_MESSAGE = "이 미리보기 화면에서는 음성이 지원되지 않을 수 있습니다. Safari/Chrome 또는 웹 링크로 열어 주세요.";
+
+  function dataUriToBlobUrl(dataUri) {
+    if (typeof dataUri !== "string" || dataUri.indexOf("data:") !== 0) return "";
+    try {
+      if (typeof atob !== "function" || typeof Blob !== "function" || typeof Uint8Array !== "function") return "";
+      if (typeof URL === "undefined" || !URL || typeof URL.createObjectURL !== "function") return "";
+      const comma = dataUri.indexOf(",");
+      if (comma < 0) return "";
+      const mimeMatch = dataUri.slice(0, comma).match(/^data:([^;,]+)/);
+      const mime = mimeMatch ? mimeMatch[1] : "audio/mpeg";
+      const binary = atob(dataUri.slice(comma + 1));
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const blobUrl = URL.createObjectURL(new Blob([bytes], { type: mime }));
+      return typeof blobUrl === "string" ? blobUrl : "";
+    } catch (err) {
+      return "";
+    }
+  }
+
+  function getListeningAudioSrc(audioKey) {
+    const raw = LISTENING_AUDIO[audioKey] || "";
+    if (!raw) return "";
+    if (raw.indexOf("data:") !== 0) return raw; // 배포판: "intro_q01.mp3" 같은 실제 파일 경로
+    if (Object.prototype.hasOwnProperty.call(LISTENING_BLOB_URLS, audioKey)) {
+      return LISTENING_BLOB_URLS[audioKey] || raw;
+    }
+    const blobUrl = dataUriToBlobUrl(raw);
+    LISTENING_BLOB_URLS[audioKey] = blobUrl;
+    return blobUrl || raw;
+  }
+
+  // 구간 점프: 오디오 메타데이터가 아직 없으면(readyState < 1) loadedmetadata 뒤에 이동한다.
+  function seekListeningAudio(audio, time) {
+    const target = Math.max(0, Number(time) || 0);
+    const applySeek = () => {
+      try { audio.currentTime = target; } catch (err) {}
+      if (typeof audio.play === "function") {
+        try {
+          const playing = audio.play();
+          if (playing && typeof playing.catch === "function") playing.catch(() => {});
+        } catch (err) {}
+      }
+    };
+    if (typeof audio.readyState === "number" && audio.readyState < 1) {
+      let handled = false;
+      const onReady = () => {
+        if (handled) return;
+        handled = true;
+        if (typeof audio.removeEventListener === "function") {
+          audio.removeEventListener("loadedmetadata", onReady);
+          audio.removeEventListener("canplay", onReady);
+        }
+        applySeek();
+      };
+      audio.addEventListener("loadedmetadata", onReady);
+      audio.addEventListener("canplay", onReady);
+      try { if (typeof audio.load === "function") audio.load(); } catch (err) {}
+      return;
+    }
+    applySeek();
+  }
+
+  // 듣기 MP3 플레이어 + 구간 안내 + 원클릭 구간 점프 (모달 · 인라인 체험 공용)
+  function buildListeningAudio(listening) {
+    const audioWrap = makeEl("div", "listen-audio-wrap");
+    audioWrap.appendChild(makeEl("p", "study-lead", "🎧 듣기 음성 (" + listening.durationLabel + ")"));
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.preload = "metadata";
+    audio.className = "listen-audio";
+    audio.setAttribute("playsinline", "");
+    audio.setAttribute("webkit-playsinline", "");
+    audio.setAttribute("aria-label", (listening.title || "듣기 음성") + " 듣기");
+    const audioSrc = getListeningAudioSrc(listening.audioKey);
+    let source = null;
+    if (audioSrc) {
+      source = document.createElement("source");
+      source.src = audioSrc;
+      source.type = "audio/mpeg";
+      audio.appendChild(source);
+      audio.src = audioSrc;
+    }
+    const errorNote = makeEl("p", "listen-guide listen-error", LISTENING_ERROR_MESSAGE);
+    errorNote.hidden = true;
+    errorNote.setAttribute("role", "status");
+    if (source) source.addEventListener("error", showListeningAudioError(errorNote));
+    audio.addEventListener("error", showListeningAudioError(errorNote));
+    audioWrap.appendChild(audio);
+    audioWrap.appendChild(errorNote);
+    audioWrap.appendChild(makeEl("p", "listen-guide", listening.guide || "0:00 안내 · 0:18 발문 · 0:25 영어 담화"));
+    const segRow = makeEl("div", "listen-segs");
+    (listening.segments || []).forEach(seg => {
+      const segBtn = makeEl("button", "listen-seg-btn", seg.label + " " + seg.stamp);
+      segBtn.type = "button";
+      segBtn.addEventListener("click", () => seekListeningAudio(audio, seg.time));
+      segRow.appendChild(segBtn);
+    });
+    audioWrap.appendChild(segRow);
+    return audioWrap;
+  }
+
+  function showListeningAudioError(errorNote) {
+    return () => { errorNote.hidden = false; };
+  }
+
+  // 채점 후 해설에 펼쳐 보여 줄 영어 대본 · 한국어 해석 (모달 · 인라인 체험 공용)
+  function appendListeningScripts(listening) {
+    return exBody => {
+      exBody.appendChild(makeEl("h4", "", "🎙 영어 대본"));
+      exBody.appendChild(makeEl("p", "listen-script-en", listening.scriptEn));
+      exBody.appendChild(makeEl("h4", "", "🇰🇷 한국어 해석"));
+      exBody.appendChild(makeEl("p", "listen-script-ko", listening.scriptKo));
+    };
+  }
+
+  function buildListeningModal(listening) {
+    studyBody.textContent = "";
+
+    const block = makeEl("section", "study-block");
+
+    const top = makeEl("div", "review-top");
+    top.appendChild(makeBadge("모의고사반", "review-class"));
+    top.appendChild(makeBadge("🎧 실전 듣기 · " + listening.typeLabel, "review-type"));
+    if (listening.date) top.appendChild(makeEl("span", "review-date", listening.date));
+    block.appendChild(top);
+
+    // 1) MP3 내장 오디오 플레이어 + 구간 안내 + 원클릭 구간 점프
+    block.appendChild(buildListeningAudio(listening));
+
+    // 2) 1번 문제 + 채점 + 대본(영/한) · 정답 근거 · 핵심 어휘
+    buildQuestionCard(block, listening, "🔑 대본(영/한) · 정답 근거 · 핵심 어휘(" + listening.vocab.length + "개) 보기", appendListeningScripts(listening));
+
+    studyBody.appendChild(block);
+  }
+
+  // ===================== 히어로 직후 인라인 듣기 체험 (#try-listening) =====================
+  function renderInlineListening() {
+    const mount = document.getElementById("tryListeningMount");
+    const listening = LISTENING_ITEMS.intro_q01;
+    if (!mount || !listening) return;
+    mount.textContent = "";
+
+    const block = makeEl("section", "study-block try-block");
+
+    const top = makeEl("div", "review-top");
+    top.appendChild(makeBadge("모의고사반", "review-class"));
+    top.appendChild(makeBadge("🎧 실전 듣기 · " + listening.typeLabel, "review-type"));
+    if (listening.date) top.appendChild(makeEl("span", "review-date", listening.date));
+    block.appendChild(top);
+
+    block.appendChild(buildListeningAudio(listening));
+    buildQuestionCard(block, listening, "🔑 대본(영/한) · 정답 근거 · 핵심 어휘(" + listening.vocab.length + "개) 보기", appendListeningScripts(listening));
+
+    mount.appendChild(block);
+  }
+
+  // 듣기 체험 바로 아래: 복습 자료실(REVIEW_ITEMS)의 독해 퀴즈(day1 · day2)로 바로 연결
+  function renderTryReading() {
+    const mount = document.getElementById("tryReadingMount");
+    if (!mount) return;
+    mount.textContent = "";
+
+    const quizzes = REVIEW_ITEMS.filter(item =>
+      item && item.type === "quiz" && item.quizId && QUIZ_ITEMS[item.quizId]
+    );
+    if (!quizzes.length) return;
+
+    const wrap = makeEl("div", "try-reading");
+    wrap.setAttribute("role", "group");
+    wrap.setAttribute("aria-labelledby", "tryReadingLabel");
+    const label = makeEl("p", "try-reading-label", "독해 문제 바로 풀기");
+    label.id = "tryReadingLabel";
+    wrap.appendChild(label);
+
+    const grid = makeEl("div", "try-reading-grid");
+    quizzes.forEach(item => {
+      const quiz = QUIZ_ITEMS[item.quizId];
+      const dayMatch = (quiz.title || item.title || "").match(/Day\s*\d+/i);
+      const dayLabel = dayMatch ? dayMatch[0] : item.quizId;
+      const btn = makeEl("button", "try-reading-card");
+      btn.type = "button";
+      btn.appendChild(makeEl("span", "try-reading-main", "고1 독해 · " + dayLabel));
+      btn.appendChild(makeEl("span", "try-reading-sub", quiz.typeLabel + " · 바로 풀기 →"));
+      btn.addEventListener("click", () => openQuizModal(item.quizId));
+      grid.appendChild(btn);
+    });
+    wrap.appendChild(grid);
+    mount.appendChild(wrap);
+  }
+
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (!studyModal.hidden) closeStudyModal();
+    if (!videoModal.hidden) closeVideoModal();
+  });
+
+  const tryMoreBtn = document.getElementById("tryMoreBtn");
+  if (tryMoreBtn) {
+    tryMoreBtn.addEventListener("click", () => setArchiveFilter("전체"));
+  }
+
+  renderTestimonials();
+  renderReviewItems();
+  renderInlineListening();
+  renderTryReading();
+</script>
+</body>
+</html>
