@@ -879,6 +879,18 @@
   .vocab-player-label { margin: 0 0 8px; font-size: 13px; font-weight: 800; color: var(--gold-dark); }
   .vocab-audio { width: 100%; display: block; }
   .vocab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
+  .vocab-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; }
+  .vocab-summary .vocab-progress { margin-left: 0; }
+  .vocab-toggle {
+    margin-left: auto; min-height: 44px; padding: 10px 20px; border-radius: 999px;
+    border: 1px solid var(--navy); background: var(--navy); color: #fff;
+    font-family: inherit; font-size: 14px; font-weight: 800; cursor: pointer;
+    transition: background .12s, color .12s, border-color .12s, transform .1s;
+  }
+  .vocab-toggle:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+  .vocab-toggle:active { transform: translateY(1px); }
+  .vocab-toggle:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .vocab-panel[hidden] { display: none; }
   .vocab-ctrl-btn {
     min-height: 44px; padding: 10px 16px; border-radius: 10px;
     border: 1px solid var(--navy); background: var(--surface); color: var(--navy);
@@ -1403,12 +1415,17 @@
       <div class="vocab-day-bar" id="vocabDayBar" role="tablist" aria-label="뉴스 영단어 Day 선택"></div>
       <p class="vocab-meta" id="vocabMeta"></p>
       <div class="vocab-player" id="vocabPlayer" hidden></div>
-      <div class="vocab-controls">
-        <button type="button" class="vocab-ctrl-btn" id="vocabHideAll" aria-pressed="false">🙈 전체 뜻 가리기</button>
-        <button type="button" class="vocab-ctrl-btn" id="vocabShuffle" aria-pressed="false">🔀 순서 섞기</button>
-        <span class="vocab-progress" id="vocabProgress" aria-live="polite">0 / 20 완료</span>
+      <div class="vocab-summary">
+        <span class="vocab-progress" id="vocabProgress" aria-live="polite">✓ 0 / 20 완료</span>
+        <button type="button" class="vocab-toggle" id="vocabToggle" aria-expanded="false" aria-controls="vocabPanel">Day 4 · 단어 20개 보기 ▾</button>
       </div>
-      <div class="vocab-grid" id="vocabGrid" aria-live="polite"></div>
+      <div class="vocab-panel" id="vocabPanel" hidden>
+        <div class="vocab-controls">
+          <button type="button" class="vocab-ctrl-btn" id="vocabHideAll" aria-pressed="false">🙈 전체 뜻 가리기</button>
+          <button type="button" class="vocab-ctrl-btn" id="vocabShuffle" aria-pressed="false">🔀 순서 섞기</button>
+        </div>
+        <div class="vocab-grid" id="vocabGrid" aria-live="polite"></div>
+      </div>
     </div>
   </div>
 </section>
@@ -3034,9 +3051,12 @@
   const vocabHideAllBtn = document.getElementById("vocabHideAll");
   const vocabShuffleBtn = document.getElementById("vocabShuffle");
   const vocabProgress = document.getElementById("vocabProgress");
+  const vocabToggle = document.getElementById("vocabToggle");
+  const vocabPanel = document.getElementById("vocabPanel");
   let vocabCurrentDay = NEWS_VOCAB_DAYS.length ? NEWS_VOCAB_DAYS[0].day : 0;
   let vocabAllHidden = false;
   let vocabShuffled = false;
+  let vocabExpanded = false;
   let vocabRevealed = {};
 
   function loadVocabDone() {
@@ -3115,6 +3135,24 @@
     vocabProgress.textContent = "✓ " + done + " / " + total + " 완료";
   }
 
+  // 단어 20개 목록은 기본 접힘 — 버튼을 눌러 펼치고 접고, Day를 바꿔도 펼침 상태를 유지합니다.
+  function updateVocabToggle(day) {
+    if (!vocabToggle) return;
+    const total = day && day.words ? day.words.length : 0;
+    vocabToggle.setAttribute("aria-expanded", vocabExpanded ? "true" : "false");
+    vocabToggle.textContent = vocabExpanded
+      ? "단어 목록 접기 ▴"
+      : (day ? "Day " + day.day + " · " : "") + "단어 " + total + "개 보기 ▾";
+    if (vocabPanel) vocabPanel.hidden = !vocabExpanded;
+  }
+
+  if (vocabToggle) {
+    vocabToggle.addEventListener("click", () => {
+      vocabExpanded = !vocabExpanded;
+      updateVocabToggle(getVocabDay(vocabCurrentDay));
+    });
+  }
+
   function updateVocabControlLabels() {
     if (vocabHideAllBtn) {
       vocabHideAllBtn.textContent = vocabAllHidden ? "👀 전체 뜻 보기" : "🙈 전체 뜻 가리기";
@@ -3176,6 +3214,7 @@
   function renderVocab() {
     if (!vocabGrid) return;
     const day = getVocabDay(vocabCurrentDay);
+    updateVocabToggle(day);
     if (!day) {
       vocabGrid.textContent = "";
       return;
