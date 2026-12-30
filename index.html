@@ -3058,7 +3058,8 @@
       main.appendChild(answer);
       main.appendChild(makeEl("span", "vocab-hint", "탭해서 뜻 · 해석 보기"));
       main.addEventListener("click", () => {
-        const next = vocabRevealed[idx] !== true;
+        const current = vocabRevealed[idx] !== undefined ? vocabRevealed[idx] === true : !vocabAllHidden;
+        const next = !current;
         vocabRevealed[idx] = next;
         item.classList.toggle("is-hidden", !next);
         main.setAttribute("aria-expanded", next ? "true" : "false");
