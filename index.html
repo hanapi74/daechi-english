@@ -567,6 +567,7 @@
     margin: 0; font-size: 15px; line-height: 1.85; color: var(--ink);
     background: var(--ivory); border: 1px solid var(--border);
     border-radius: 12px; padding: 18px;
+    white-space: pre-line;
   }
   .quiz-options { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
   .quiz-opt {
@@ -764,6 +765,44 @@
   .vocab-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; }
   .vocab-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 14px; }
   .vocab-summary .vocab-progress { margin-left: 0; }
+  /* 뉴스보드: 영어 뉴스 기사 카드 (.vocab-article) */
+  .vocab-article {
+    margin: 0 0 14px; padding: 18px 20px; border-radius: 14px;
+    background: var(--blue-soft); border: 1px solid var(--border); border-left: 4px solid var(--navy);
+  }
+  .vocab-article[hidden] { display: none; }
+  .vocab-article-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 8px; }
+  .vocab-article-tag {
+    display: inline-block; font-size: 12px; font-weight: 800; color: var(--navy);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px;
+  }
+  .vocab-article-date { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .vocab-article-title {
+    margin: 0 0 10px; font-size: 18px; line-height: 1.4; color: var(--navy);
+    font-family: Georgia, "Times New Roman", "Noto Serif KR", serif; letter-spacing: -0.1px;
+  }
+  .vocab-article-body {
+    font-family: Georgia, "Times New Roman", "Noto Serif KR", serif;
+    font-size: 15.5px; line-height: 1.75; color: var(--ink); white-space: pre-line;
+  }
+  .vocab-article-body p { margin: 0 0 10px; }
+  .vocab-article-body p:last-child { margin-bottom: 0; }
+  .vocab-article-ko {
+    margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border);
+    font-size: 14.5px; line-height: 1.75; color: var(--body);
+  }
+  .vocab-article-ko[hidden] { display: none; }
+  .vocab-article-ko p { margin: 0 0 8px; }
+  .vocab-article-ko p:last-child { margin-bottom: 0; }
+  .vocab-article-toggle {
+    margin-top: 12px; min-height: 44px; padding: 10px 18px; border-radius: 999px;
+    border: 1px solid var(--navy); background: var(--surface); color: var(--navy);
+    font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    transition: background .12s, color .12s, transform .1s;
+  }
+  .vocab-article-toggle:hover { background: var(--navy); color: #fff; }
+  .vocab-article-toggle:active { transform: translateY(1px); }
+  .vocab-article-toggle:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
   .vocab-toggle {
     margin-left: auto; min-height: 44px; padding: 10px 20px; border-radius: 999px;
     border: 1px solid var(--navy); background: var(--navy); color: #fff;
@@ -949,6 +988,92 @@
     .nav-links { gap: 10px; font-size: 12px; }
     .nav-links a.nav-admissions::before { display: none; }
   }
+
+  /* 복습 자료실: A4 인쇄 버튼 · 전체 인쇄 툴바 */
+  .class-actions .go-archive-reading { flex: 1 1 100%; background: var(--teal); }
+  .archive-print-toolbar { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .archive-print-toolbar[hidden] { display: none; }
+  .archive-print-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 11px 18px; border-radius: 10px; border: 1px solid var(--navy);
+    background: var(--surface); color: var(--navy);
+    font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+    transition: background .12s, color .12s, transform .1s;
+  }
+  .archive-print-btn:hover { background: var(--navy); color: #fff; }
+  .archive-print-btn:active { transform: translateY(1px); }
+  .review-btn.print { background: var(--surface); color: var(--navy); border: 1px solid var(--navy); }
+  .review-btn.print:hover { background: var(--navy); color: #fff; }
+  .quiz-print-btn {
+    padding: 11px 16px; border-radius: 10px; border: 1px solid var(--navy);
+    background: var(--surface); color: var(--navy);
+    font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
+  }
+  .quiz-print-btn:hover { background: var(--navy); color: #fff; }
+
+  /* ===== A4 흑백 인쇄 전용 시트 (#printSheet) ===== */
+  #printSheet { display: none; }
+  #printSheet .ps-page {
+    color: #111; background: #fff;
+    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
+  }
+  #printSheet .ps-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
+    border-bottom: 1.5pt solid #111; padding-bottom: 3.5mm; margin-bottom: 4.5mm;
+  }
+  #printSheet .ps-title { margin: 0; font-size: 13pt; font-weight: 800; letter-spacing: -0.2pt; }
+  #printSheet .ps-name { flex: 0 0 auto; font-size: 9.5pt; font-weight: 600; color: #333; white-space: nowrap; }
+  #printSheet .ps-stem { margin: 0 0 3mm; font-size: 11pt; font-weight: 800; }
+  #printSheet .ps-passage {
+    margin: 0 0 4mm; padding: 4mm 4.5mm;
+    border: 1pt solid #333; border-radius: 2mm;
+    font-family: Georgia, "Times New Roman", "Noto Serif KR", serif;
+    font-size: 11pt; line-height: 1.75; color: #111;
+    white-space: pre-line;
+  }
+  #printSheet .ps-passage p { margin: 0 0 2.5mm; }
+  #printSheet .ps-passage p:last-child { margin-bottom: 0; }
+  #printSheet .ps-options { list-style: none; margin: 0 0 4.5mm; padding: 0; }
+  #printSheet .ps-options li {
+    display: flex; gap: 2.5mm; align-items: flex-start;
+    font-size: 10.5pt; line-height: 1.55; margin-bottom: 1.6mm;
+  }
+  #printSheet .ps-opt-mark { flex: 0 0 auto; font-weight: 800; }
+  #printSheet .ps-memo { border: 1pt dashed #777; border-radius: 2mm; padding: 3mm 4mm; min-height: 40mm; }
+  #printSheet .ps-memo-label { margin: 0 0 1.5mm; font-size: 9.5pt; font-weight: 800; color: #444; }
+  #printSheet .ps-memo-line { height: 7.5mm; border-bottom: 0.5pt dotted #999; }
+  #printSheet .ps-foot {
+    display: flex; justify-content: space-between; gap: 10mm;
+    margin-top: 4mm; padding-top: 2.5mm; border-top: 0.5pt solid #999;
+    font-size: 8.5pt; color: #555;
+  }
+  #printSheet .ps-h2 { margin: 0 0 4mm; font-size: 13pt; font-weight: 800; }
+  #printSheet .ps-answer {
+    margin: 0 0 4mm; padding: 3mm 4mm; border: 1pt solid #111; border-radius: 2mm;
+    font-size: 11pt; font-weight: 800;
+  }
+  #printSheet .ps-sec { margin: 0 0 4mm; }
+  #printSheet .ps-sec-title { margin: 0 0 1.5mm; font-size: 10pt; font-weight: 800; }
+  #printSheet .ps-sec-body { margin: 0; font-size: 10pt; line-height: 1.65; }
+  #printSheet .ps-list { margin: 0; padding-left: 5mm; font-size: 9.8pt; line-height: 1.6; }
+  #printSheet .ps-list li { margin-bottom: 1mm; }
+  #printSheet .ps-vocab { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  #printSheet .ps-vocab td {
+    width: 50%; padding: 1.6mm 2.5mm; border: 0.5pt solid #999;
+    font-size: 9.5pt; line-height: 1.4; vertical-align: top;
+  }
+  #printSheet .ps-vocab strong { font-weight: 800; }
+  #printSheet .ps-vocab span { color: #333; }
+
+  @media print {
+    @page { size: A4 portrait; margin: 14mm 15mm; }
+    html, body { background: #fff !important; color: #111 !important; padding: 0 !important; margin: 0 !important; }
+    body > *:not(#printSheet) { display: none !important; }
+    #printSheet { display: block !important; }
+    #printSheet, #printSheet * { box-shadow: none !important; text-shadow: none !important; background-image: none !important; background-color: transparent !important; }
+    #printSheet .ps-page + .ps-page { page-break-before: always; break-before: page; }
+    #printSheet .ps-sec, #printSheet .ps-vocab tr { page-break-inside: avoid; break-inside: avoid; }
+  }
 </style>
 </head>
 <body>
@@ -964,7 +1089,7 @@
       <a href="#teacher">강사 소개</a>
       <a href="#classes">반 안내</a>
       <a href="#archive">복습 자료실</a>
-      <a href="#vocab">뉴스 영단어</a>
+      <a href="#vocab">뉴스보드</a>
       <a href="#reviews">후기</a>
     </div>
     <a href="#contact" class="nav-cta">상담 문의</a>
@@ -1183,6 +1308,7 @@
           <div class="class-actions">
             <button type="button" class="go-archive" data-class="기본문법">기본문법 복습 →</button>
             <button type="button" class="go-archive" data-class="기초독해">기초독해 복습 →</button>
+            <button type="button" class="go-archive go-archive-reading" data-class="고등기초반">고등기초반 독해 →</button>
           </div>
         </div>
       </article>
@@ -1221,7 +1347,7 @@
       <p>반에서 배운 문법·독해·모의고사 내용을 영역별로 골라 편하게 복습할 수 있어요.</p>
     </div>
 
-    <button type="button" class="archive-toggle" id="archiveToggle" aria-expanded="false" aria-controls="archivePanel">복습 자료 6개 보기 ▾</button>
+    <button type="button" class="archive-toggle" id="archiveToggle" aria-expanded="false" aria-controls="archivePanel">복습 자료 8개 보기 ▾</button>
 
     <div class="archive-panel" id="archivePanel" hidden>
       <div class="filter-bar" role="tablist" aria-label="영역별 복습 자료 필터">
@@ -1231,6 +1357,11 @@
         <button type="button" class="filter-btn" data-filter="기초독해" role="tab" aria-selected="false">기초독해</button>
         <button type="button" class="filter-btn" data-filter="기본독해" role="tab" aria-selected="false">기본독해</button>
         <button type="button" class="filter-btn" data-filter="모의고사반" role="tab" aria-selected="false">모의고사반</button>
+        <button type="button" class="filter-btn" data-filter="고등기초반" role="tab" aria-selected="false">고등기초반</button>
+      </div>
+
+      <div class="archive-print-toolbar" id="archivePrintToolbar" hidden>
+        <button type="button" class="archive-print-btn" id="archivePrintAllBtn">🖨️ 고등기초반 전체 인쇄 (2회 · A4)</button>
       </div>
 
       <div class="archive-grid" id="reviewGrid" aria-live="polite"></div>
@@ -1239,6 +1370,7 @@
       <div class="archive-callout">
         <strong>안내</strong>
         <p>※ 공개 웹페이지에는 맛보기 영상·공개 학습자료만 올리시는 것을 권장해요. 수강생 전용 비공개 강의와 복습 완료 체크는 <strong>대치영어과외</strong> 복습방(로그인 기반)에서 운영하실 수 있어요.</p>
+        <p>※ 독해 카드는 [🖨️ A4 인쇄] 버튼으로 흑백 복사하기 좋은 문제지·해설지 2쪽으로 바로 출력할 수 있어요.</p>
       </div>
     </div>
   </div>
@@ -1248,16 +1380,17 @@
   <div class="wrap">
     <div class="vocab-card">
       <div class="try-head">
-        <span class="try-badge">📰 NEWS VOCAB · 뜻 가리기 테스트</span>
-        <h2 id="vocabTitle">필수 뉴스 영단어 · 뜻 가리기 테스트</h2>
-        <p class="try-sub">경제 · 국제 · 정치 · 기술 · 비즈니스 · 환경 기사에 자주 나오는 핵심 뉴스 영단어를 Day별 20단어씩 모았어요. Day를 고르고, 카드를 탭해 뜻과 예문 해석을 열었다 닫았다 하며 외워 보세요. 외운 단어는 오른쪽 ✓ 버튼으로 체크할 수 있어요.</p>
+        <span class="try-badge">📰 NEWS BOARD · 뉴스 글 & 핵심 어휘</span>
+        <h2 id="vocabTitle">뉴스보드 · 영어 뉴스 & 핵심 어휘</h2>
+        <p class="try-sub">평일(월~금)마다 짧은 영어 뉴스 1편과 기사 속 핵심 단어 10개를 순차적으로 올립니다. 뉴스 글을 읽고 해석을 열어 본 뒤, 아래 단어 카드를 탭해 뜻 가리기 테스트까지 해 보세요. (기존 Day 1~5는 20단어 묶음으로 함께 보관)</p>
       </div>
-      <div class="vocab-day-bar" id="vocabDayBar" role="tablist" aria-label="뉴스 영단어 Day 선택"></div>
+      <div class="vocab-day-bar" id="vocabDayBar" role="tablist" aria-label="뉴스보드 회차 선택"></div>
       <p class="vocab-meta" id="vocabMeta"></p>
+      <div class="vocab-article" id="vocabArticle" hidden></div>
       <div class="vocab-player" id="vocabPlayer" hidden></div>
       <div class="vocab-summary">
         <span class="vocab-progress" id="vocabProgress" aria-live="polite">✓ 0 / 20 완료</span>
-        <button type="button" class="vocab-toggle" id="vocabToggle" aria-expanded="false" aria-controls="vocabPanel">Day 5 · 단어 20개 보기 ▾</button>
+        <button type="button" class="vocab-toggle" id="vocabToggle" aria-expanded="false" aria-controls="vocabPanel">Day 5 · 핵심 단어 20개 보기 ▾</button>
       </div>
       <div class="vocab-panel" id="vocabPanel" hidden>
         <div class="vocab-controls">
@@ -1366,6 +1499,8 @@
   <a href="sms:01087947809" class="mb-sms">💬 문자 문의</a>
 </div>
 
+<div id="printSheet" aria-hidden="true"></div>
+
 <script>
   /* =====================================================================
      [ 복습 자료실 편집 가이드 ]
@@ -1449,6 +1584,28 @@
       isSample: false,
       quizId: "day1",
       lectureBadge: "🎧 해설 강의 포함"
+    },
+    {
+      class: "고등기초반",
+      type: "quiz",
+      readingDay: 3,
+      title: "고1 모의고사 독해 · Day 3 (글의 순서 배열)",
+      summary: "해충 공격을 받은 토마토 식물의 공기 중 화학 경고 신호와 이웃 식물의 방어. 지문을 읽고 순서를 고른 뒤 채점·해설·핵심 어휘 12개 및 A4 인쇄까지 바로 이용하세요.",
+      url: "",
+      date: "2026-12-30",
+      isSample: false,
+      quizId: "day3"
+    },
+    {
+      class: "고등기초반",
+      type: "quiz",
+      readingDay: 4,
+      title: "고1 모의고사 독해 · Day 4 (글의 요지 추론)",
+      summary: "노트북 타이핑 대신 손글씨 요약이 장기 기억과 이해에 더 효과적인 이유. 지문을 읽고 요지를 고른 뒤 채점·해설·핵심 어휘 12개 및 A4 인쇄까지 바로 이용하세요.",
+      url: "",
+      date: "2026-12-31",
+      isSample: false,
+      quizId: "day4"
     }
   ];
 
@@ -2187,7 +2344,7 @@
   });
 
   // ===================== 반별 복습 자료실 =====================
-  const CLASS_NAMES = ["기초문법", "기본문법", "기초독해", "기본독해", "모의고사반"];
+  const CLASS_NAMES = ["기초문법", "기본문법", "기초독해", "기본독해", "모의고사반", "고등기초반"];
   const TYPE_META = {
     video: { badge: "🎬 강의 영상", action: "▶ 강의 영상 보기" },
     audio: { badge: "🎧 음성 복습", action: "🎧 음성 파일 듣기" },
@@ -2243,9 +2400,48 @@
     return span;
   }
 
+  // 독해(quiz) 항목의 회차 번호: readingDay 우선, 없으면 제목의 Day 숫자 추출
+  function quizReadingDay(item) {
+    if (!item) return 0;
+    if (typeof item.readingDay === "number" && item.readingDay > 0) return item.readingDay;
+    const quiz = item.quizId && QUIZ_ITEMS ? QUIZ_ITEMS[item.quizId] : null;
+    const source = (quiz && quiz.title) || item.title || "";
+    const match = source.match(/Day\s*(\d+)/i);
+    return match ? parseInt(match[1], 10) : 0;
+  }
+
+  // 현재 필터에 보이는 독해(quiz) 항목을 Day 오름차순으로
+  function currentQuizItems() {
+    return REVIEW_ITEMS
+      .filter(item => item && (currentFilter === "전체" || item.class === currentFilter))
+      .filter(item => item.type === "quiz" && item.quizId && QUIZ_ITEMS[item.quizId])
+      .map((item, index) => ({ item: item, index: index, day: quizReadingDay(item) }))
+      .sort((a, b) => (a.day - b.day) || (a.index - b.index))
+      .map(entry => entry.item);
+  }
+
+  // 목록 위의 [🖨️ 전체 인쇄] 툴바: 독해가 2회 이상일 때만 노출
+  function updateArchivePrintToolbar() {
+    const bar = document.getElementById("archivePrintToolbar");
+    const btn = document.getElementById("archivePrintAllBtn");
+    if (!bar || !btn) return;
+    const quizItems = currentQuizItems();
+    if (quizItems.length < 2) { bar.hidden = true; return; }
+    const label = currentFilter === "고등기초반"
+      ? "고등기초반 전체 인쇄"
+      : (currentFilter === "전체" ? "전체 독해 인쇄" : currentFilter + " 독해 인쇄");
+    btn.textContent = "🖨️ " + label + " (" + quizItems.length + "회 · A4)";
+    bar.hidden = false;
+  }
+
   function renderReviewItems() {
     reviewGrid.textContent = "";
-    const items = REVIEW_ITEMS.filter(item => item && (currentFilter === "전체" || item.class === currentFilter));
+    const rawItems = REVIEW_ITEMS.filter(item => item && (currentFilter === "전체" || item.class === currentFilter));
+    // 독해(quiz) 항목은 회차 오름차순(Day 3 → Day 4 → …)으로, 나머지는 원래 순서 유지
+    const items = rawItems
+      .map((item, index) => ({ item: item, index: index, day: item.type === "quiz" ? quizReadingDay(item) : 0 }))
+      .sort((a, b) => (a.day - b.day) || (a.index - b.index))
+      .map(entry => entry.item);
     archiveEmpty.hidden = items.length > 0;
     items.forEach(item => {
       const meta = TYPE_META[item.type] || TYPE_META.doc;
@@ -2306,6 +2502,15 @@
           btn.addEventListener("click", () => openQuizModal(item.quizId));
         }
         foot.appendChild(btn);
+        if (item.type === "quiz") {
+          const printBtn = document.createElement("button");
+          printBtn.type = "button";
+          printBtn.className = "review-btn print";
+          printBtn.textContent = "🖨️ A4 인쇄";
+          printBtn.setAttribute("aria-label", (item.title || "독해 문제") + " A4 인쇄");
+          printBtn.addEventListener("click", () => printQuizIds([item.quizId]));
+          foot.appendChild(printBtn);
+        }
         if (safeUrl) {
           const link = document.createElement("a");
           link.className = "review-btn go";
@@ -2345,6 +2550,7 @@
       card.appendChild(foot);
       reviewGrid.appendChild(card);
     });
+    updateArchivePrintToolbar();
   }
 
   function setArchiveFilter(name) {
@@ -2360,6 +2566,14 @@
   filterBtns.forEach(btn => {
     btn.addEventListener("click", () => setArchiveFilter(btn.dataset.filter));
   });
+
+  const archivePrintAllBtn = document.getElementById("archivePrintAllBtn");
+  if (archivePrintAllBtn) {
+    archivePrintAllBtn.addEventListener("click", () => {
+      const ids = currentQuizItems().map(item => item.quizId);
+      if (ids.length) printQuizIds(ids);
+    });
+  }
 
   // 복습 자료실 기본 접힘 토글: 버튼을 누르면 필터·복습 카드 패널이 펼쳐지고 접힙니다.
   const archiveToggle = document.getElementById("archiveToggle");
@@ -2524,6 +2738,46 @@
         ["strategic", "(adj.) 전략적인, 의도적인"],
         ["sink in", "(phr. v.) (말·생각이) 머리에 스며들다, 완전히 이해되다"]
       ]
+    },
+    day3: {
+      title: "고1 모의고사 독해 · Day 3 (글의 순서 배열)",
+      typeLabel: "글의 순서 배열",
+      date: "2026-12-30",
+      stem: "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
+      passage: "When a caterpillar begins to chew on the leaves of a tomato plant, the plant does not simply stay passive and accept the damage. Instead, it quickly produces special chemical signals and releases them into the air around it.\n\n(A) Specifically, they start making bitter-tasting chemicals that make their leaves unpleasant to insects. As a result, when caterpillars move on to those nearby plants, they often give up and search for food elsewhere.\n\n(B) Soon after these invisible messages float outward, neighboring tomato plants catch them through tiny openings in their leaves. Although they have not been attacked yet, they begin preparing their defenses right away.\n\n(C) Scientists used to think that such communication was unique to animals with voices or complex nervous systems. This quiet warning system, however, shows that even silent plants can actively protect one another.",
+      options: ["(A) - (C) - (B)", "(B) - (C) - (A)", "(B) - (A) - (C)", "(C) - (A) - (B)", "(C) - (B) - (A)"],
+      answer: 2,
+      answerText: "(B) - (A) - (C)",
+      interpretation: "애벌레가 토마토 식물의 잎을 갉아먹기 시작하면, 식물은 그저 수동적으로 피해를 받아들이지 않는다. 대신 빠르게 특수한 화학 신호를 만들어 주변 공기 중으로 방출한다. (B) 이 눈에 보이지 않는 메시지들이 바깥으로 퍼져 나간 직후, 이웃 토마토 식물들은 잎의 작은 구멍(기공)을 통해 이를 감지한다. 아직 공격받지 않았는데도 곧바로 방어 준비를 시작한다. (A) 구체적으로, 곤충에게 잎이 불쾌하게 느껴지도록 쓴맛이 나는 화학 물질을 만들기 시작한다. 그 결과 애벌레들이 주변 식물들로 옮겨 가면 포기하고 다른 곳에서 먹이를 찾는 경우가 많다. (C) 과학자들은 예전에 이런 의사소통이 목소리나 복잡한 신경계를 가진 동물에게만 고유하다고 생각했다. 그러나 이 조용한 경고 체계는 말 없는 식물도 서로를 능동적으로 보호할 수 있음을 보여 준다.",
+      rationale: [
+        "핵심 요약 — 애벌레의 공격을 받은 토마토 식물이 공기 중으로 화학 신호를 내보내면, 이웃 식물들이 이를 감지해 미리 쓴맛 물질을 만들어 방어한다.",
+        "연결 단서 (주어진 글 → B) — 주어진 글의 special chemical signals and releases them into the air를 (B)의 these invisible messages float outward가 바로 받는다.",
+        "연결 단서 (B → A) — (B) 끝의 they begin preparing their defenses right away를 (A)가 Specifically, they start making bitter-tasting chemicals로 구체화하고, neighboring tomato plants를 those nearby plants로 다시 가리킨다.",
+        "연결 단서 (A → C) — (C)의 This quiet warning system은 앞선 경고·방어 과정 전체를 정리하며, 목소리나 신경계를 가진 동물의 전유물로 여겼던 기존 통념을 뒤집어 글을 마무리한다.",
+        "오답 포인트 — (A) 첫 문장의 they는 주어진 글(단수 the plant)에 가리키는 대상이 없어 바로 올 수 없고, (B)-(C)-(A)는 Specifically가 가리킬 방어 설명과 끊어진다."
+      ],
+      structure: "주어진 글(화학 신호 방출) → (B)(이웃 식물의 감지와 방어 준비) → (A)(구체적 쓴맛 물질 방어) → (C)(동물 전유물 통념 반박 및 마무리)",
+      vocab: [["chew", "(v.) 씹다, 갉아먹다"], ["passive", "(a.) 수동적인"], ["release", "(v.) 방출하다, 내보내다"], ["invisible", "(a.) 눈에 보이지 않는"], ["float", "(v.) 떠다니다, 퍼지다"], ["neighboring", "(a.) 이웃의, 인접한"], ["opening", "(n.) 구멍, 틈(잎의 기공)"], ["defense", "(n.) 방어, 방어 수단"], ["bitter-tasting", "(a.) 쓴맛이 나는"], ["unpleasant", "(a.) 불쾌한, 맛없는"], ["unique", "(a.) 고유한, 특유한"], ["nervous system", "(n.) 신경계"]]
+    },
+    day4: {
+      title: "고1 모의고사 독해 · Day 4 (글의 요지 추론)",
+      typeLabel: "글의 요지 추론",
+      date: "2026-12-31",
+      stem: "다음 글의 요지로 가장 적절한 것은?",
+      passage: "When students take notes on a laptop during class, they can type almost every word the teacher says. At first glance, having a complete record looks like a huge advantage when preparing for exams. However, researchers have found that speed often works against deep learning. Because typing is so fast, laptop users tend to copy sentences mechanically without thinking carefully about what they mean. In contrast, students who write by hand cannot keep up with every spoken phrase. As a result, they are forced to listen more closely, select the most essential ideas, and rephrase them in their own words. This extra mental effort strengthens memory and improves comprehension. Therefore, a shorter handwritten summary frequently proves more effective for long-term study than a full typed transcript. Choosing the slower tool can actually help learners process information more actively and recall it later.",
+      options: ["핵심을 자기 말로 정리하게 하는 손글씨 필기가 장기 학습에 더 효과적이다.", "시험 대비를 위해서는 수업 내용을 빠짐없이 노트북으로 기록하는 것이 유리하다.", "디지털 기기의 활용 능력은 학업 성취도를 높이는 가장 중요한 요소이다.", "손글씨로 필기할 때는 속도를 높이는 연습을 반복해야 학습 효율이 올라간다.", "긴 요약본을 여러 번 읽는 것이 스스로 문제를 푸는 것보다 기억에 오래 남는다."],
+      answer: 0,
+      answerText: "핵심을 자기 말로 정리하게 하는 손글씨 필기가 장기 학습에 더 효과적이다.",
+      interpretation: "학생들이 수업 중 노트북으로 필기하면 선생님이 하는 말을 거의 다 받아 적을 수 있다. 언뜻 보기에 빠짐없는 기록은 시험 준비에 큰 장점처럼 보인다. 하지만 연구자들은 속도가 종종 깊은 학습에 불리하게 작용한다는 점을 밝혀냈다. 타이핑은 매우 빠르기 때문에 노트북 사용자는 문장의 의미를 깊이 생각하지 않고 기계적으로 옮겨 적는 경향이 있다. 반면 손으로 쓰는 학생들은 모든 말을 다 따라잡을 수 없다. 그 결과 더 귀 기울여 듣고, 가장 핵심적인 생각을 골라, 자기 말로 바꾸어 적게 된다. 이 추가적인 정신적 노력이 기억력을 강화하고 이해력을 높여 준다. 따라서 더 짧은 손글씨 요약본이 전체를 타이핑한 받아쓰기 기록보다 장기 학습에 더 효과적인 경우가 많다. 더 느린 도구를 선택하는 것이 오히려 학습자가 정보를 더 능동적으로 처리하고 나중에 기억해 내도록 도울 수 있다.",
+      rationale: [
+        "정답 ① — 후반부 Therefore, a shorter handwritten summary frequently proves more effective for long-term study than a full typed transcript. 와 rephrase them in their own words 가 ①과 정확히 맞닿아 있다.",
+        "오답 ② — 초반의 통념(At first glance, having a complete record looks like a huge advantage)을 However로 뒤집는 글이다.",
+        "오답 ③ — 디지털 기기 활용 능력과 학업 성취도의 일반적 관계는 지문에 없다.",
+        "오답 ④ — 손글씨의 장점은 속도가 아니라 느리기 때문에 생기는 능동적 정리 노력(extra mental effort)이다.",
+        "오답 ⑤ — 긴 요약본 반복 읽기와 문제 풀이 비교는 지문 밖 내용이다."
+      ],
+      structure: "통념(노트북 전체 기록의 장점) → 반박(However: 속도가 깊은 학습을 방해) → 대조(In contrast: 손글씨의 능동적 요약) → 결론(Therefore: 장기 학습에 더 효과적)",
+      vocab: [["complete", "(adj.) 완전한, 빠짐없는"], ["advantage", "(n.) 장점, 이점"], ["work against", "(phr. v.) ~에 불리하게 작용하다, 방해하다"], ["mechanically", "(adv.) 기계적으로, 생각 없이"], ["keep up with", "(phr. v.) ~을 따라가다, 속도를 맞추다"], ["phrase", "(n.) 구절, 말"], ["essential", "(adj.) 핵심적인, 필수적인"], ["rephrase", "(v.) 다른 말로 바꾸어 표현하다"], ["comprehension", "(n.) 이해(력)"], ["handwritten", "(adj.) 손으로 쓴, 손글씨의"], ["transcript", "(n.) 받아 적은 글, 녹취록(기록)"], ["recall", "(v.) 기억해 내다, 회상하다"]]
     }
   };
 
@@ -2648,28 +2902,30 @@
     stopStudyAudio();
     lastFocusedStudy = document.activeElement;
     studyModalTitle.textContent = quiz.title;
-    buildQuizModal(quiz);
+    buildQuizModal(quiz, quizId);
     openStudyModal();
   }
 
-  function buildQuizModal(quiz) {
+  function buildQuizModal(quiz, quizId) {
     studyBody.textContent = "";
 
     const block = makeEl("section", "study-block");
 
     const top = makeEl("div", "review-top");
-    top.appendChild(makeBadge("모의고사반", "review-class"));
+    const reviewItem = findReviewItemByQuizId(quizId);
+    const classLabel = reviewItem && CLASS_NAMES.indexOf(reviewItem.class) >= 0 ? reviewItem.class : "모의고사반";
+    top.appendChild(makeBadge(classLabel, "review-class"));
     top.appendChild(makeBadge("✍️ 실전 독해 · " + quiz.typeLabel, "review-type"));
     if (quiz.date) top.appendChild(makeEl("span", "review-date", quiz.date));
     block.appendChild(top);
 
-    buildQuestionCard(block, quiz, "🔑 정답 · 해설 · 핵심 어휘(" + quiz.vocab.length + "개) 보기");
+    buildQuestionCard(block, quiz, "🔑 정답 · 해설 · 핵심 어휘(" + quiz.vocab.length + "개) 보기", undefined, quizId);
 
     studyBody.appendChild(block);
   }
 
   // 듣기 · 독해 공통 문제 영역: 발문 · 선지 · 채점하기 · 다시 풀기 · 해설 펼치기
-  function buildQuestionCard(block, quiz, explainLabel, addExtraExplain) {
+  function buildQuestionCard(block, quiz, explainLabel, addExtraExplain, printId) {
     block.appendChild(makeEl("p", "quiz-stem", quiz.stem));
     if (quiz.passage) block.appendChild(makeEl("p", "quiz-passage", quiz.passage));
 
@@ -2731,6 +2987,12 @@
     resetBtn.hidden = true;
     actions.appendChild(gradeBtn);
     actions.appendChild(resetBtn);
+    if (printId) {
+      const printBtn = makeEl("button", "quiz-print-btn", "🖨️ 이 문제 인쇄");
+      printBtn.type = "button";
+      printBtn.addEventListener("click", () => printQuizIds([printId]));
+      actions.appendChild(printBtn);
+    }
     block.appendChild(actions);
 
     const resultEl = makeEl("div", "quiz-result");
@@ -2962,6 +3224,160 @@
     studyBody.appendChild(block);
   }
 
+  // ===================== A4 흑백 인쇄 전용 시트 (#printSheet) =====================
+  // 화면에서는 숨겨 두고, @media print 에서 #printSheet만 보여 A4 2쪽(문제지 → 정답·해설·어휘)으로 출력합니다.
+  const printSheet = document.getElementById("printSheet");
+
+  function findReviewItemByQuizId(quizId) {
+    for (let i = 0; i < REVIEW_ITEMS.length; i++) {
+      const it = REVIEW_ITEMS[i];
+      if (it && it.type === "quiz" && it.quizId === quizId) return it;
+    }
+    return null;
+  }
+
+  function clearPrintSheet() {
+    if (printSheet) printSheet.textContent = "";
+  }
+
+  function psEl(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  }
+
+  function buildPrintHead(titleText, withNameLine) {
+    const head = psEl("div", "ps-head");
+    head.appendChild(psEl("h1", "ps-title", titleText));
+    if (withNameLine) head.appendChild(psEl("span", "ps-name", "이름: ________  날짜: ____.__.__"));
+    return head;
+  }
+
+  function buildPrintFoot(day, pageNo) {
+    const foot = psEl("div", "ps-foot");
+    foot.appendChild(psEl("span", "", "대치영어과외 · 010-8794-7809"));
+    foot.appendChild(psEl("span", "", "Day " + day + " · " + pageNo + " / 2"));
+    return foot;
+  }
+
+  // 1쪽: 문제지 (헤더·이름칸·발문·지문 박스·선지·메모/구문 분석 여백)
+  function buildPrintPage1(quiz, day) {
+    const page = psEl("section", "ps-page ps-p1");
+    page.appendChild(buildPrintHead("대치영어과외 · 고1 모의고사 독해 Day " + day + " (" + (quiz.typeLabel || "") + ")", true));
+
+    page.appendChild(psEl("p", "ps-stem", quiz.stem || ""));
+
+    const box = psEl("div", "ps-passage");
+    String(quiz.passage || "").split(/\n{2,}/).forEach(part => {
+      const text = part.trim();
+      if (text) box.appendChild(psEl("p", "", text));
+    });
+    page.appendChild(box);
+
+    const options = psEl("ol", "ps-options");
+    (quiz.options || []).forEach((text, idx) => {
+      const li = psEl("li");
+      li.appendChild(psEl("span", "ps-opt-mark", CIRCLED[idx] || ""));
+      li.appendChild(psEl("span", "ps-opt-text", text));
+      options.appendChild(li);
+    });
+    page.appendChild(options);
+
+    const memo = psEl("div", "ps-memo");
+    memo.appendChild(psEl("p", "ps-memo-label", "메모 / 구문 분석"));
+    for (let i = 0; i < 5; i++) memo.appendChild(psEl("div", "ps-memo-line"));
+    page.appendChild(memo);
+
+    page.appendChild(buildPrintFoot(day, 1));
+    return page;
+  }
+
+  // 2쪽: 정답 · 핵심 구조 · 전문 해석 · 정답 근거/오답 포인트 · 핵심 어휘 2열 표
+  function buildPrintPage2(quiz, day) {
+    const page = psEl("section", "ps-page ps-p2");
+    page.appendChild(buildPrintHead("Day " + day + " 정답 · 해설 · 핵심 어휘", false));
+
+    page.appendChild(psEl("p", "ps-answer", "정답 " + (CIRCLED[quiz.answer] || "") + " · " + (quiz.answerText || "")));
+
+    if (quiz.structure) {
+      const sec = psEl("div", "ps-sec");
+      sec.appendChild(psEl("h2", "ps-sec-title", "한눈에 보는 글의 구조"));
+      sec.appendChild(psEl("p", "ps-sec-body", quiz.structure));
+      page.appendChild(sec);
+    }
+
+    if (quiz.interpretation) {
+      const sec = psEl("div", "ps-sec");
+      sec.appendChild(psEl("h2", "ps-sec-title", "전문 해석"));
+      sec.appendChild(psEl("p", "ps-sec-body", quiz.interpretation));
+      page.appendChild(sec);
+    }
+
+    if (Array.isArray(quiz.rationale) && quiz.rationale.length) {
+      const sec = psEl("div", "ps-sec");
+      sec.appendChild(psEl("h2", "ps-sec-title", "정답 근거 · 오답 포인트"));
+      const list = psEl("ul", "ps-list");
+      quiz.rationale.forEach(line => list.appendChild(psEl("li", "", line)));
+      sec.appendChild(list);
+      page.appendChild(sec);
+    }
+
+    if (Array.isArray(quiz.vocab) && quiz.vocab.length) {
+      const sec = psEl("div", "ps-sec");
+      sec.appendChild(psEl("h2", "ps-sec-title", "핵심 어휘 " + quiz.vocab.length + "개"));
+      const table = psEl("table", "ps-vocab");
+      const tbody = document.createElement("tbody");
+      const half = Math.ceil(quiz.vocab.length / 2);
+      for (let r = 0; r < half; r++) {
+        const tr = document.createElement("tr");
+        [r, r + half].forEach(i => {
+          const td = document.createElement("td");
+          const pair = quiz.vocab[i];
+          if (pair) {
+            td.appendChild(psEl("strong", "", pair[0]));
+            td.appendChild(psEl("span", "", " " + (pair[1] || "")));
+          }
+          tr.appendChild(td);
+        });
+        tbody.appendChild(tr);
+      }
+      table.appendChild(tbody);
+      sec.appendChild(table);
+      page.appendChild(sec);
+    }
+
+    page.appendChild(buildPrintFoot(day, 2));
+    return page;
+  }
+
+  // 회차 순서대로 2쪽씩 채워 넣고, 실제로 채운 쪽 수를 돌려줍니다.
+  function buildPrintSheet(quizIds) {
+    if (!printSheet) return 0;
+    clearPrintSheet();
+    const ids = Array.isArray(quizIds) ? quizIds : [];
+    let pages = 0;
+    ids.forEach(quizId => {
+      const quiz = QUIZ_ITEMS[quizId];
+      if (!quiz) return;
+      const item = findReviewItemByQuizId(quizId);
+      const day = quizReadingDay(item) || quizReadingDay({ quizId: quizId, title: quiz.title });
+      printSheet.appendChild(buildPrintPage1(quiz, day));
+      printSheet.appendChild(buildPrintPage2(quiz, day));
+      pages += 2;
+    });
+    return pages;
+  }
+
+  function printQuizIds(quizIds) {
+    const pages = buildPrintSheet(quizIds);
+    if (!pages) return;
+    if (typeof window.print === "function") window.print();
+  }
+
+  // 인쇄 창을 닫으면(인쇄·취소 모두) 시트를 비워 화면을 원래대로 되돌립니다.
+  window.addEventListener("afterprint", clearPrintSheet);
+
   // ===================== 히어로 직후 인라인 듣기 체험 (#try-listening) =====================
   function renderInlineListening() {
     const mount = document.getElementById("tryListeningMount");
@@ -2989,8 +3405,9 @@
     if (!mount) return;
     mount.textContent = "";
 
+    // #try-listening 바로 아래에는 Day 1 독해만 단독 노출 (고등기초반 Day 3·4는 복습 자료실에서)
     const quizzes = REVIEW_ITEMS.filter(item =>
-      item && item.type === "quiz" && item.quizId && QUIZ_ITEMS[item.quizId]
+      item && item.type === "quiz" && item.quizId === "day1" && QUIZ_ITEMS[item.quizId]
     );
     if (!quizzes.length) return;
 
@@ -3021,6 +3438,7 @@
   const VOCAB_STORAGE_KEY = "daechi_news_vocab_v1";
   const vocabDayBar = document.getElementById("vocabDayBar");
   const vocabMeta = document.getElementById("vocabMeta");
+  const vocabArticle = document.getElementById("vocabArticle");
   const vocabPlayer = document.getElementById("vocabPlayer");
   const vocabGrid = document.getElementById("vocabGrid");
   const vocabHideAllBtn = document.getElementById("vocabHideAll");
@@ -3028,11 +3446,18 @@
   const vocabProgress = document.getElementById("vocabProgress");
   const vocabToggle = document.getElementById("vocabToggle");
   const vocabPanel = document.getElementById("vocabPanel");
-  let vocabCurrentDay = NEWS_VOCAB_DAYS.length ? NEWS_VOCAB_DAYS[0].day : 0;
+  // 가장 최근 회차(가장 큰 Day 번호)를 기본 선택으로 — 탭은 Day 1 → 2 → … 오름차순으로 보여 줍니다.
+  function getLatestVocabDay() {
+    let latest = 0;
+    NEWS_VOCAB_DAYS.forEach(d => { if (d && typeof d.day === "number" && d.day > latest) latest = d.day; });
+    return latest;
+  }
+  let vocabCurrentDay = getLatestVocabDay();
   let vocabAllHidden = false;
   let vocabShuffled = false;
   let vocabExpanded = false;
   let vocabRevealed = {};
+  let vocabArticleKoOpen = false;
 
   function loadVocabDone() {
     try {
@@ -3116,8 +3541,8 @@
     const total = day && day.words ? day.words.length : 0;
     vocabToggle.setAttribute("aria-expanded", vocabExpanded ? "true" : "false");
     vocabToggle.textContent = vocabExpanded
-      ? "단어 목록 접기 ▴"
-      : (day ? "Day " + day.day + " · " : "") + "단어 " + total + "개 보기 ▾";
+      ? (day ? "Day " + day.day + " · " : "") + "핵심 단어 " + total + "개 접기 ▴"
+      : (day ? "Day " + day.day + " · " : "") + "핵심 단어 " + total + "개 보기 ▾";
     if (vocabPanel) vocabPanel.hidden = !vocabExpanded;
   }
 
@@ -3142,8 +3567,10 @@
   function renderVocabDayBar() {
     if (!vocabDayBar) return;
     vocabDayBar.textContent = "";
-    const latestDay = NEWS_VOCAB_DAYS.length ? NEWS_VOCAB_DAYS[0].day : 0;
-    NEWS_VOCAB_DAYS.forEach(d => {
+    const latestDay = getLatestVocabDay();
+    // 순차 표시: Day 1부터 최신 회차까지 오름차순 (기본 선택은 최신 Day)
+    const daysAsc = NEWS_VOCAB_DAYS.slice().sort((a, b) => a.day - b.day);
+    daysAsc.forEach(d => {
       const btn = makeEl("button", "vocab-day-btn" + (d.day === vocabCurrentDay ? " active" : ""),
         "Day " + d.day + (d.day === latestDay ? " (최신)" : ""));
       btn.type = "button";
@@ -3155,12 +3582,65 @@
         vocabShuffled = false;
         vocabAllHidden = false;
         vocabRevealed = {};
+        vocabArticleKoOpen = false;
         pauseVocabAudio();
         renderVocabDayBar();
         renderVocab();
       });
       vocabDayBar.appendChild(btn);
     });
+  }
+
+  // 뉴스보드: articleTitle / articleEn / articleKo 가 있는 회차만 기사 카드를 렌더합니다.
+  // 기사가 없는 기존 Day 1~5 에서는 .vocab-article 이 자동으로 숨겨집니다.
+  function renderVocabArticle(day) {
+    if (!vocabArticle) return;
+    vocabArticle.textContent = "";
+    const hasArticle = !!(day && (day.articleEn || day.articleTitle));
+    if (!hasArticle) {
+      vocabArticle.hidden = true;
+      return;
+    }
+    vocabArticle.hidden = false;
+
+    const top = makeEl("div", "vocab-article-top");
+    top.appendChild(makeEl("span", "vocab-article-tag", "Day " + day.day + " · " + (day.theme || "뉴스")));
+    if (day.date) top.appendChild(makeEl("span", "vocab-article-date", day.date));
+    vocabArticle.appendChild(top);
+
+    if (day.articleTitle) {
+      vocabArticle.appendChild(makeEl("h3", "vocab-article-title", day.articleTitle));
+    }
+
+    const body = makeEl("div", "vocab-article-body");
+    String(day.articleEn || "").split(/\n{2,}/).forEach(part => {
+      const text = part.trim();
+      if (text) body.appendChild(makeEl("p", "", text));
+    });
+    vocabArticle.appendChild(body);
+
+    if (day.articleKo) {
+      const koBox = makeEl("div", "vocab-article-ko");
+      koBox.id = "vocabArticleKo";
+      String(day.articleKo).split(/\n{2,}/).forEach(part => {
+        const text = part.trim();
+        if (text) koBox.appendChild(makeEl("p", "", text));
+      });
+      koBox.hidden = !vocabArticleKoOpen;
+      vocabArticle.appendChild(koBox);
+
+      const koBtn = makeEl("button", "vocab-article-toggle", vocabArticleKoOpen ? "해석 접기 ▴" : "🇰🇷 해석 보기 ▾");
+      koBtn.type = "button";
+      koBtn.setAttribute("aria-expanded", vocabArticleKoOpen ? "true" : "false");
+      koBtn.setAttribute("aria-controls", "vocabArticleKo");
+      koBtn.addEventListener("click", () => {
+        vocabArticleKoOpen = !vocabArticleKoOpen;
+        koBox.hidden = !vocabArticleKoOpen;
+        koBtn.textContent = vocabArticleKoOpen ? "해석 접기 ▴" : "🇰🇷 해석 보기 ▾";
+        koBtn.setAttribute("aria-expanded", vocabArticleKoOpen ? "true" : "false");
+      });
+      vocabArticle.appendChild(koBtn);
+    }
   }
 
   function renderVocabPlayer(day) {
@@ -3199,6 +3679,7 @@
       vocabMeta.appendChild(makeEl("span", "vocab-meta-main", "Day " + day.day + " · " + day.theme));
       vocabMeta.appendChild(makeEl("span", "vocab-date", day.date));
     }
+    renderVocabArticle(day);
     renderVocabPlayer(day);
     updateVocabControlLabels();
     updateVocabProgress(day);
