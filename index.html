@@ -3305,12 +3305,20 @@
   const navAdmissionsLink = document.getElementById("navAdmissionsLink");
   if (navAdmissionsLink) {
     // 상단 메뉴 '입시소식'을 누르면 #admissions로 이동하면서 접힌 패널을 자동으로 펼칩니다(이미 열려 있으면 그대로 유지).
-    navAdmissionsLink.addEventListener("click", () => {
+    navAdmissionsLink.addEventListener("click", (e) => {
       if (!admissionsExpanded) {
         admissionsExpanded = true;
         updateAdmissionsToggle();
       }
-      if (admissionsToggle) admissionsToggle.focus({ preventScroll: true });
+      const admissionsSection = document.getElementById("admissions");
+      if (admissionsSection && typeof admissionsSection.scrollIntoView === "function") {
+        if (e && typeof e.preventDefault === "function") e.preventDefault();
+        admissionsSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (typeof history !== "undefined" && history && typeof history.replaceState === "function") {
+          try { history.replaceState(null, "", "#admissions"); } catch (err) {}
+        }
+        if (admissionsToggle) admissionsToggle.focus({ preventScroll: true });
+      }
     });
   }
 
