@@ -1390,8 +1390,8 @@
       <div class="vocab-article" id="vocabArticle" hidden></div>
       <div class="vocab-player" id="vocabPlayer" hidden></div>
       <div class="vocab-summary">
-        <span class="vocab-progress" id="vocabProgress" aria-live="polite">✓ 0 / 20 완료</span>
-        <button type="button" class="vocab-toggle" id="vocabToggle" aria-expanded="false" aria-controls="vocabPanel">Day 5 · 핵심 단어 20개 보기 ▾</button>
+        <span class="vocab-progress" id="vocabProgress" aria-live="polite">✓ 0 / 10 완료</span>
+        <button type="button" class="vocab-toggle" id="vocabToggle" aria-expanded="false" aria-controls="vocabPanel">Day 6 · 핵심 단어 10개 보기 ▾</button>
       </div>
       <div class="vocab-panel" id="vocabPanel" hidden>
         <div class="vocab-controls">
@@ -1687,10 +1687,83 @@
     }
   ];
 
-  // ===================== 필수 뉴스 영단어 데이터 (Day 1~5 · 100단어) =====================
+  // ===================== 필수 뉴스 영단어 데이터 (Day 1~6 · 110단어) =====================
   // day: Day 번호 · theme: 테마 · date: 수업 날짜 · audio: 같은 폴더의 낭독 MP3 파일명(없으면 빈 문자열 → 플레이어 자동 숨김)
   // words: word(단어) · meaning(뜻·품사) · example(영어 예문) · translation(예문 한국어 해석)
+  // articleTitle / articleEn / articleKo: 뉴스보드 기사 카드(기사형 회차 Day 6부터) · articleEn·articleKo는 빈 줄 2개로 문단 구분
   const NEWS_VOCAB_DAYS = [
+  {
+    "day": 6,
+    "label": "Day 6",
+    "theme": "사회·보건·디지털 생활",
+    "date": "2027-01-01",
+    "audio": "news_vocab_day6_en.mp3",
+    "articleTitle": "More Cities Test Phone-Free Schools to Boost Student Focus",
+    "articleEn": "A growing number of public school districts around the world are adopting strict limits on smartphones during the school day. Officials say the shift reflects rising concern over classroom distraction, sleep loss, and anxiety among teenagers.\n\nUnder the new guidelines, students must store their phones in locked pouches or lockers from the morning bell until dismissal. Several schools that piloted the policy last year reported sharper concentration during lessons and more face-to-face conversation at lunch.\n\nCritics, however, argue that an outright ban may leave parents uneasy during emergencies and fail to teach healthy digital habits. Education experts suggest that lasting progress will depend on pairing clear rules with open dialogue between schools and families, helping young people build self-control both inside and outside the classroom.",
+    "articleKo": "전 세계적으로 점점 더 많은 공립 교육청이 수업 시간 중 스마트폰 사용을 엄격히 제한하는 제도를 도입하고 있다. 관계자들은 이번 변화가 청소년들의 수업 집중 방해, 수면 부족, 불안감에 대한 우려가 커지고 있음을 반영한다고 말한다.\n\n새 지침에 따라 학생들은 아침 종이 울릴 때부터 하교할 때까지 휴대전화를 잠금 파우치나 사물함에 보관해야 한다. 지난해 이 정책을 시범 운영한 여러 학교는 수업 중 집중력이 더 높아졌고, 점심시간에 직접 마주 보고 대화하는 모습이 늘었다고 보고했다.\n\n그러나 비판론자들은 전면 금지가 비상 상황에서 학부모들을 불안하게 만들고, 건강한 디지털 습관을 가르치는 데에는 실패할 수 있다고 주장한다. 교육 전문가들은 지속적인 성과가 명확한 규칙과 학교·가정 간의 열린 대화를 함께 결합해, 청소년들이 교실 안팎에서 스스로 조절하는 힘을 기르도록 돕는 데 달려 있다고 제안한다.",
+    "words": [
+      {
+        "word": "adopt",
+        "meaning": "(v.) 채택하다, 도입하다",
+        "example": "More school districts are adopting strict limits on smartphones during class.",
+        "translation": "더 많은 교육청이 수업 시간 중 스마트폰 사용을 엄격히 제한하는 제도를 도입하고 있다."
+      },
+      {
+        "word": "distraction",
+        "meaning": "(n.) 주의 산만, 집중을 방해하는 것",
+        "example": "Teachers say classroom distraction drops when phones stay out of sight.",
+        "translation": "교사들은 휴대전화가 보이지 않으면 수업 중 주의 산만이 줄어든다고 말한다."
+      },
+      {
+        "word": "anxiety",
+        "meaning": "(n.) 불안, 불안감",
+        "example": "Parents expressed growing concern over sleep loss and anxiety among teens.",
+        "translation": "학부모들은 청소년들의 수면 부족과 불안감이 커지는 데 대해 우려를 표했다."
+      },
+      {
+        "word": "guideline",
+        "meaning": "(n.) 지침, 가이드라인",
+        "example": "Under the new guidelines, students store phones in lockers all day.",
+        "translation": "새 지침에 따라 학생들은 하루 종일 휴대전화를 사물함에 보관한다."
+      },
+      {
+        "word": "dismissal",
+        "meaning": "(n.) 하교, 해산",
+        "example": "Phones remain locked away from the morning bell until dismissal.",
+        "translation": "휴대전화는 아침 종이 울릴 때부터 하교할 때까지 잠겨 보관된다."
+      },
+      {
+        "word": "pilot",
+        "meaning": "(v.) 시범 운영하다",
+        "example": "Several schools piloted the policy last year before expanding it.",
+        "translation": "여러 학교가 확대 시행에 앞서 지난해 이 정책을 시범 운영했다."
+      },
+      {
+        "word": "concentration",
+        "meaning": "(n.) 집중, 집중력",
+        "example": "Students showed sharper concentration during reading lessons.",
+        "translation": "학생들은 독해 수업 시간에 더 높은 집중력을 보였다."
+      },
+      {
+        "word": "outright",
+        "meaning": "(adj.) 전면적인, 노골적인",
+        "example": "Critics argue that an outright ban may not teach lasting habits.",
+        "translation": "비판론자들은 전면 금지가 오래가는 습관을 길러 주지 못할 수 있다고 주장한다."
+      },
+      {
+        "word": "uneasy",
+        "meaning": "(adj.) 불안한, 불편한",
+        "example": "Some families feel uneasy about not reaching their children in emergencies.",
+        "translation": "일부 가정은 비상 상황에 자녀와 연락하지 못하는 것을 불안해한다."
+      },
+      {
+        "word": "dialogue",
+        "meaning": "(n.) 대화, 소통",
+        "example": "Experts recommend pairing clear rules with open dialogue at home.",
+        "translation": "전문가들은 명확한 규칙과 가정에서의 열린 대화를 함께 결합하라고 권한다."
+      }
+    ]
+  },
   {
     "day": 5,
     "label": "Day 5",
