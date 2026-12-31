@@ -945,6 +945,10 @@
     .admissions-detail { flex-direction: column; gap: 2px; }
     .admissions-detail-label { flex: 0 0 auto; }
   }
+  @media (max-width: 480px) {
+    .nav-links { gap: 10px; font-size: 12px; }
+    .nav-links a.nav-admissions::before { display: none; }
+  }
 </style>
 </head>
 <body>
