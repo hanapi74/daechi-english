@@ -87,6 +87,8 @@
   .nav-links { display: flex; align-items: center; gap: 13px; font-size: 13.5px; font-weight: 500; color: #d6e1ee; margin-left: auto; }
   .nav-links a { white-space: nowrap; }
   .nav-links a:hover { color: var(--gold-light); }
+  .nav-links a.nav-admissions { color: var(--gold-light); font-weight: 800; }
+  .nav-links a.nav-admissions::before { content: "●"; font-size: 6px; margin-right: 4px; vertical-align: 2px; color: var(--gold); }
   .nav-cta {
     background: var(--gold); color: var(--navy) !important;
     font-weight: 800; padding: 8px 14px; border-radius: 999px; font-size: 13px;
@@ -838,6 +840,111 @@
   .mb-call { background: var(--gold); color: var(--navy); }
   .mb-sms { background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.25); }
   @media (max-width: 768px) { .mobile-bar { display: flex; } }
+
+  /* 입시소식 상단 바 (#admissions) */
+  #admissions { padding: 14px 0; scroll-margin-top: 72px; }
+  .admissions-bar {
+    display: flex; align-items: center; gap: 12px;
+    min-height: 56px; padding: 6px 10px 6px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--gold);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(14, 34, 61, 0.06);
+  }
+  .admissions-badge {
+    flex: 0 0 auto; display: inline-flex; align-items: center;
+    padding: 5px 11px; border-radius: 999px;
+    background: var(--gold-soft); color: var(--gold-dark);
+    border: 1px solid var(--gold);
+    font-size: 12px; font-weight: 800; white-space: nowrap;
+  }
+  .admissions-headline {
+    flex: 1 1 auto; min-width: 0;
+    font-size: 14.5px; font-weight: 800; color: var(--navy);
+    letter-spacing: -0.2px; line-height: 1.45;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .admissions-date { flex: 0 0 auto; font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+  .admissions-toggle {
+    flex: 0 0 auto; min-height: 44px; padding: 10px 16px; border-radius: 10px;
+    border: 1px solid var(--navy); background: var(--navy); color: #fff;
+    font-family: inherit; font-size: 13.5px; font-weight: 800; white-space: nowrap;
+    cursor: pointer; transition: background .12s, color .12s, border-color .12s, transform .1s;
+  }
+  .admissions-toggle:hover { background: var(--gold); border-color: var(--gold); color: var(--navy); }
+  .admissions-toggle:active { transform: translateY(1px); }
+  .admissions-toggle:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  .admissions-panel { margin-top: 12px; }
+  .admissions-static {
+    padding: 16px 18px; border-radius: 12px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 13.5px; color: var(--body);
+  }
+  .admissions-static p { margin: 0 0 8px; }
+  .admissions-static p:last-child { margin-bottom: 0; }
+  .admissions-static strong { color: var(--navy); }
+  .admissions-static a { color: var(--blue); font-weight: 800; text-decoration: underline; }
+  .admissions-list { display: flex; flex-direction: column; gap: 12px; }
+  .admissions-card {
+    padding: 20px 22px; border-radius: 14px;
+    background: var(--surface); border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .admissions-card-head { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+  .admissions-tag {
+    display: inline-block; padding: 3px 10px; border-radius: 999px;
+    background: var(--navy); color: #fff; font-size: 11.5px; font-weight: 800;
+  }
+  .admissions-card-date { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .admissions-card-title { margin: 0 0 4px; font-size: clamp(17px, 2.4vw, 20px); line-height: 1.4; letter-spacing: -0.3px; color: var(--navy); }
+  .admissions-card-sub { margin: 0 0 10px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+  .admissions-card-summary { margin: 0 0 14px; font-size: 14px; color: var(--body); }
+  .admissions-table-wrap {
+    margin: 0 0 14px; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border); border-radius: 10px;
+  }
+  .admissions-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 13.5px; }
+  .admissions-table th, .admissions-table td {
+    padding: 9px 12px; text-align: left; white-space: nowrap;
+    border-bottom: 1px solid var(--border);
+  }
+  .admissions-table thead th { background: var(--surface-alt); color: var(--navy); font-size: 12.5px; font-weight: 800; }
+  .admissions-table tbody tr:last-child th, .admissions-table tbody tr:last-child td { border-bottom: none; }
+  .admissions-table tbody th { color: var(--navy); font-weight: 800; }
+  .admissions-table td.is-delta { color: var(--teal); font-weight: 800; }
+  .admissions-table tr.is-total th, .admissions-table tr.is-total td { background: var(--gold-soft); color: var(--navy); font-weight: 800; }
+  .admissions-table tr.is-total td.is-delta { color: var(--gold-dark); }
+  .admissions-details { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .admissions-detail {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 9px 12px; border-radius: 10px;
+    background: var(--ivory); border: 1px solid var(--border);
+    font-size: 13.5px; color: var(--body);
+  }
+  .admissions-detail-label { flex: 0 0 150px; font-size: 13px; font-weight: 800; color: var(--navy); }
+  .admissions-detail-text { flex: 1 1 auto; min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
+  .admissions-note { margin: 0 0 14px; font-size: 12px; line-height: 1.6; color: var(--muted); }
+  .admissions-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 10px 18px; border-radius: 10px;
+    background: var(--gold); color: var(--navy); font-size: 14px; font-weight: 800;
+  }
+  .admissions-link::after { content: " ↗"; }
+  .admissions-link:hover { filter: brightness(0.95); }
+  .admissions-link:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+  @media (max-width: 860px) { #admissions { scroll-margin-top: 112px; } }
+  @media (max-width: 768px) {
+    #admissions { padding: 10px 0; }
+    .admissions-bar { flex-wrap: wrap; row-gap: 8px; padding: 10px 10px 10px 12px; gap: 8px 10px; }
+    .admissions-badge { order: 1; }
+    .admissions-date { order: 2; }
+    .admissions-toggle { order: 3; margin-left: auto; }
+    .admissions-headline { order: 4; flex: 1 1 100%; white-space: normal; font-size: 14px; overflow: visible; }
+    .admissions-card { padding: 16px 14px; }
+    .admissions-detail { flex-direction: column; gap: 2px; }
+    .admissions-detail-label { flex: 0 0 auto; }
+  }
 </style>
 </head>
 <body>
@@ -849,6 +956,7 @@
       <span>대치영어과외</span>
     </a>
     <div class="nav-links">
+      <a href="#admissions" id="navAdmissionsLink" class="nav-admissions">입시소식</a>
       <a href="#teacher">강사 소개</a>
       <a href="#classes">반 안내</a>
       <a href="#archive">복습 자료실</a>
@@ -858,6 +966,26 @@
     <a href="#contact" class="nav-cta">상담 문의</a>
   </div>
 </nav>
+
+<section id="admissions" class="admissions" aria-labelledby="admissionsTitle">
+  <div class="wrap">
+    <div class="admissions-bar">
+      <span class="admissions-badge" id="admissionsBadge">입시소식</span>
+      <strong class="admissions-headline" id="admissionsTitle">고려대(서울) 2027 정시 최종 모집인원(이월 +114명) 발표</strong>
+      <span class="admissions-date" id="admissionsDate">2026.12.31</span>
+      <button type="button" class="admissions-toggle" id="admissionsToggle" aria-expanded="false" aria-controls="admissionsPanel">자세히 보기 ▾</button>
+    </div>
+    <div class="admissions-panel" id="admissionsPanel" hidden>
+      <!-- 정적 fallback: JS가 실행되지 않는 파일 미리보기(카톡 등)에서도 최소 내용이 보이도록 -->
+      <div class="admissions-static" id="admissionsStatic">
+        <p><strong>고려대(서울) 2027 정시 최종 모집인원(이월 +114명) 발표</strong> · 2026.12.31</p>
+        <p>수시 이월 반영 (2026.12.30 기준 · 공식 게시 2026.12.31) — 일반전형 1,139명(+109) · 교과우수전형 600명(+5) · 합계 1,739명(+114).</p>
+        <p><a href="https://oku.korea.ac.kr/oku/cms/CMN_CON/MainLink.do?GBN=BA&amp;TEMP_CODE=IPSI_C&amp;BASE_SITE_NO=2&amp;CONFIG_CD=C1435&amp;CONFIG_SEQ=1&amp;SUB_SEQ=1&amp;SITE_NO=2&amp;BOARD_SEQ=5&amp;BBS_SEQ=1806" target="_blank" rel="noopener noreferrer">고려대 공식 공지 열기</a></p>
+      </div>
+      <div class="admissions-list" id="admissionsList" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
 
 <header class="hero" id="top">
   <div class="wrap hero-grid">
@@ -1317,6 +1445,41 @@
       isSample: false,
       quizId: "day1",
       lectureBadge: "🎧 해설 강의 포함"
+    }
+  ];
+
+  // ===================== 입시소식 데이터 (#admissions · 최신순) =====================
+  // 배열 맨 앞에 소식 객체 하나만 추가하면 상단 최신 배너와 펼침 목록 전체에 바로 반영됩니다.
+  // 각 항목 필드
+  //   id : 고유 키 · date : 표시 날짜("YYYY.MM.DD") · tag : 분류 배지 · badge : 상단 바 배지 문구
+  //   headline : 제목 · subtitle : 부제 · summary : 요약 문단
+  //   tableRows : [[전형, 요강 인원, 최종 모집인원, 증감], ...] (마지막 행은 합계 강조)
+  //   details : [{ label, text }, ...] · note : 출처·유의 각주
+  //   linkUrl : 공식 공지 주소(http/https만 허용) · linkLabel : 링크 버튼 문구
+  const ADMISSIONS_NEWS = [
+    {
+      id: "korea-2027-jungsi-final",
+      date: "2026.12.31",
+      tag: "2027 정시",
+      badge: "입시소식",
+      headline: "고려대(서울) 2027 정시 최종 모집인원(이월 +114명) 발표",
+      subtitle: "수시 이월 반영 (2026.12.30 기준 · 공식 게시 2026.12.31)",
+      summary: "일반전형 1,139명(+109) · 교과우수전형 600명(+5) · 합계 1,739명(+114). 전년(요강 기준 167명·진학사 집계 179명)보다 이월 규모가 줄었습니다.",
+      tableRows: [
+        ["일반전형", "1,030명", "1,139명", "+109명"],
+        ["교과우수전형", "595명", "600명", "+5명"],
+        ["합계 (일반+교과)", "1,625명", "1,739명", "+114명"]
+      ],
+      details: [
+        { label: "정원 외 전형", text: "농어촌 120 · 사회배려 69 · 특수교육 36 · 특성화고 25 (변동 없음, 정원 외 포함 총 1,989명)" },
+        { label: "주요 학과 (일반/교과)", text: "전기전자공학부 62/33 · 경영학과 76/46 · 기계공학부 40/19 · 신소재공학부 28/20 · 컴퓨터학과 24/16 · 인공지능학과 28/12 · 의학과 20/19 (농어촌 3·사회배려 2 별도) · 영어영문 24/14 · 영어교육 14/8" },
+        { label: "계약학과·자유전공", text: "반도체 12 · 차세대통신 10 · 사이버국방 20 · 스마트모빌리티 20 · 공과대학(교과) 37 · 학부대학(일반) 20 · 자유전공학부(인문) 21/14" },
+        { label: "원서접수", text: "2027.01.04(월) 10:00 ~ 01.06(수) 18:00 (국내 등기우편 01.07(목)까지)" },
+        { label: "최초합격 발표", text: "2027.02.05(금) 17:00" }
+      ],
+      note: "※ 최초 요강 인원(일반 1,030·교과 595)은 동아일보(12/30)·진학사(12/16) 집계 기준이며, 최종 인원은 2026.12.31 게시 공식 PDF 기준입니다. 원서접수 시 최종 모집인원이 일부 조정될 수 있습니다. 서울대·연세대 공지는 발표 확인 후 이어서 반영할 예정입니다.",
+      linkUrl: "https://oku.korea.ac.kr/oku/cms/CMN_CON/MainLink.do?GBN=BA&TEMP_CODE=IPSI_C&BASE_SITE_NO=2&CONFIG_CD=C1435&CONFIG_SEQ=1&SUB_SEQ=1&SITE_NO=2&BOARD_SEQ=5&BBS_SEQ=1806",
+      linkLabel: "고려대 공식 공지 열기"
     }
   ];
 
@@ -3114,11 +3277,121 @@
     if (!videoModal.hidden) closeVideoModal();
   });
 
+  // ===================== 입시소식 상단 바 (#admissions) =====================
+  const admissionsToggle = document.getElementById("admissionsToggle");
+  const admissionsPanel = document.getElementById("admissionsPanel");
+  const admissionsList = document.getElementById("admissionsList");
+  const admissionsStatic = document.getElementById("admissionsStatic");
+  const admissionsBadge = document.getElementById("admissionsBadge");
+  const admissionsHeadline = document.getElementById("admissionsTitle");
+  const admissionsDate = document.getElementById("admissionsDate");
+  let admissionsExpanded = false;
+
+  function updateAdmissionsToggle() {
+    if (admissionsToggle) {
+      admissionsToggle.setAttribute("aria-expanded", admissionsExpanded ? "true" : "false");
+      admissionsToggle.textContent = admissionsExpanded ? "접기 ▴" : "자세히 보기 ▾";
+    }
+    if (admissionsPanel) admissionsPanel.hidden = !admissionsExpanded;
+  }
+
+  if (admissionsToggle) {
+    admissionsToggle.addEventListener("click", () => {
+      admissionsExpanded = !admissionsExpanded;
+      updateAdmissionsToggle();
+    });
+  }
+
+  const navAdmissionsLink = document.getElementById("navAdmissionsLink");
+  if (navAdmissionsLink) {
+    // 상단 메뉴 '입시소식'을 누르면 #admissions로 이동하면서 접힌 패널을 자동으로 펼칩니다(이미 열려 있으면 그대로 유지).
+    navAdmissionsLink.addEventListener("click", () => {
+      if (!admissionsExpanded) {
+        admissionsExpanded = true;
+        updateAdmissionsToggle();
+      }
+      if (admissionsToggle) admissionsToggle.focus({ preventScroll: true });
+    });
+  }
+
+  // ADMISSIONS_NEWS 배열 순서(최신순)대로 카드를 그리고, [0]을 상단 최신 배너에 표시합니다.
+  function renderAdmissions() {
+    if (!admissionsList) return;
+    admissionsList.textContent = "";
+    if (!ADMISSIONS_NEWS.length) return;
+    const latest = ADMISSIONS_NEWS[0];
+    if (admissionsBadge && latest.badge) admissionsBadge.textContent = latest.badge;
+    if (admissionsHeadline) admissionsHeadline.textContent = latest.headline;
+    if (admissionsDate) admissionsDate.textContent = latest.date;
+    if (admissionsStatic) admissionsStatic.hidden = true;
+
+    ADMISSIONS_NEWS.forEach(item => {
+      const card = makeEl("article", "admissions-card");
+      const head = makeEl("div", "admissions-card-head");
+      if (item.tag) head.appendChild(makeEl("span", "admissions-tag", item.tag));
+      if (item.date) head.appendChild(makeEl("span", "admissions-card-date", item.date));
+      card.appendChild(head);
+      card.appendChild(makeEl("h3", "admissions-card-title", item.headline));
+      if (item.subtitle) card.appendChild(makeEl("p", "admissions-card-sub", item.subtitle));
+      if (item.summary) card.appendChild(makeEl("p", "admissions-card-summary", item.summary));
+
+      if (Array.isArray(item.tableRows) && item.tableRows.length) {
+        const tableWrap = makeEl("div", "admissions-table-wrap");
+        const table = makeEl("table", "admissions-table");
+        const thead = makeEl("thead");
+        const headRow = makeEl("tr");
+        ["전형", "요강 인원", "최종 모집인원 (이월 반영)", "증감"].forEach(label => {
+          const th = makeEl("th", "", label);
+          th.setAttribute("scope", "col");
+          headRow.appendChild(th);
+        });
+        thead.appendChild(headRow);
+        table.appendChild(thead);
+        const tbody = makeEl("tbody");
+        item.tableRows.forEach((row, rowIndex) => {
+          const tr = makeEl("tr", rowIndex === item.tableRows.length - 1 ? "is-total" : "");
+          row.forEach((cell, cellIndex) => {
+            const td = makeEl(cellIndex === 0 ? "th" : "td", cellIndex === 3 ? "is-delta" : "", cell);
+            if (cellIndex === 0) td.setAttribute("scope", "row");
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+        table.appendChild(tbody);
+        tableWrap.appendChild(table);
+        card.appendChild(tableWrap);
+      }
+
+      if (Array.isArray(item.details) && item.details.length) {
+        const list = makeEl("ul", "admissions-details");
+        item.details.forEach(detail => {
+          const li = makeEl("li", "admissions-detail");
+          li.appendChild(makeEl("strong", "admissions-detail-label", detail.label));
+          li.appendChild(makeEl("span", "admissions-detail-text", detail.text));
+          list.appendChild(li);
+        });
+        card.appendChild(list);
+      }
+
+      if (item.note) card.appendChild(makeEl("p", "admissions-note", item.note));
+      if (item.linkUrl && isSafeHttpUrl(item.linkUrl)) {
+        const link = makeEl("a", "admissions-link", item.linkLabel || "공식 공지 열기");
+        link.setAttribute("href", item.linkUrl);
+        link.setAttribute("target", "_blank");
+        link.setAttribute("rel", "noopener noreferrer");
+        card.appendChild(link);
+      }
+      admissionsList.appendChild(card);
+    });
+  }
+
   renderTestimonials();
   renderReviewItems();
   renderNewsVocab();
   renderInlineListening();
   renderTryReading();
+  renderAdmissions();
+  updateAdmissionsToggle();
 </script>
 </body>
 </html>
