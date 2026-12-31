@@ -1348,7 +1348,7 @@
       <p>반에서 배운 문법·독해·모의고사 내용을 영역별로 골라 편하게 복습할 수 있어요.</p>
     </div>
 
-    <button type="button" class="archive-toggle" id="archiveToggle" aria-expanded="false" aria-controls="archivePanel">복습 자료 8개 보기 ▾</button>
+    <button type="button" class="archive-toggle" id="archiveToggle" aria-expanded="false" aria-controls="archivePanel">복습 자료 9개 보기 ▾</button>
 
     <div class="archive-panel" id="archivePanel" hidden>
       <div class="filter-bar" role="tablist" aria-label="영역별 복습 자료 필터">
@@ -1607,6 +1607,17 @@
       date: "2026-12-31",
       isSample: false,
       quizId: "day4"
+    },
+    {
+      class: "고등기초반",
+      type: "quiz",
+      readingDay: 5,
+      title: "고1 모의고사 독해 · Day 5 (문장 삽입)",
+      summary: "도시 가로수와 공원 나무가 여름철 열섬 현상을 완화하는 두 가지 원리(차광·증산). 지문을 읽고 주어진 문장이 들어갈 위치를 고른 뒤 채점·해설·핵심 어휘 12개 및 A4 인쇄까지 바로 이용하세요.",
+      url: "",
+      date: "2027-01-01",
+      isSample: false,
+      quizId: "day5"
     }
   ];
 
@@ -2899,6 +2910,26 @@
       ],
       structure: "통념(노트북 전체 기록의 장점) → 반박(However: 속도가 깊은 학습을 방해) → 대조(In contrast: 손글씨의 능동적 요약) → 결론(Therefore: 장기 학습에 더 효과적)",
       vocab: [["complete", "(adj.) 완전한, 빠짐없는"], ["advantage", "(n.) 장점, 이점"], ["work against", "(phr. v.) ~에 불리하게 작용하다, 방해하다"], ["mechanically", "(adv.) 기계적으로, 생각 없이"], ["keep up with", "(phr. v.) ~을 따라가다, 속도를 맞추다"], ["phrase", "(n.) 구절, 말"], ["essential", "(adj.) 핵심적인, 필수적인"], ["rephrase", "(v.) 다른 말로 바꾸어 표현하다"], ["comprehension", "(n.) 이해(력)"], ["handwritten", "(adj.) 손으로 쓴, 손글씨의"], ["transcript", "(n.) 받아 적은 글, 녹취록(기록)"], ["recall", "(v.) 기억해 내다, 회상하다"]]
+    },
+    day5: {
+      title: "고1 모의고사 독해 · Day 5 (문장 삽입)",
+      typeLabel: "문장 삽입",
+      date: "2027-01-01",
+      stem: "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
+      passage: "[주어진 문장]\nHowever, trees cool city streets in two different ways, not just by offering shade to pedestrians.\n\nSummer afternoons in big cities often feel much hotter than those in nearby countryside areas. Dark roads and concrete buildings absorb heat from the sun all day and slowly release it back into the air after sunset. ( ① ) To reduce this problem, many cities have begun planting more trees along sidewalks and inside small parks. ( ② ) Most people assume that trees are helpful simply because they provide a cool spot to stand in the shade. ( ③ ) First, their wide leaves block direct sunlight from reaching pavement and walls, preventing hard surfaces from storing as much heat. ( ④ ) Second, trees draw water from the soil and release it through their leaves as vapor, cooling the surrounding air like a natural mist. ( ⑤ ) Together, these two processes can noticeably lower street temperatures and make hot summer days far more comfortable for city residents.",
+      options: ["①", "②", "③", "④", "⑤"],
+      answer: 2,
+      answerText: "③",
+      interpretation: "대도시의 여름 오후는 인근 시골 지역보다 훨씬 더 덥게 느껴지는 경우가 많다. 어두운 도로와 콘크리트 건물은 하루 종일 태양열을 흡수했다가 해가 진 뒤 공기 중으로 천천히 다시 방출한다. 이 문제를 줄이기 위해 많은 도시가 인도와 작은 공원 안에 더 많은 나무를 심기 시작했다. 대부분의 사람은 나무가 그저 그늘에서 쉴 수 있는 시원한 자리를 제공하기 때문에 도움이 된다고 생각한다. [그러나 나무는 단순히 보행자에게 그늘을 제공하는 것뿐 아니라 두 가지 다른 방식으로 도시 거리를 식혀 준다.] 첫째, 넓은 잎이 직사광선이 포장도로와 벽에 닿는 것을 막아 단단한 표면이 열을 많이 저장하지 못하게 한다. 둘째, 나무는 흙에서 물을 끌어올려 잎을 통해 수증기로 방출하는데, 이는 천연 안개처럼 주변 공기를 식혀 준다. 이 두 과정이 합쳐져 동네 기온을 눈에 띄게 낮추고 무더운 여름날을 도시 주민들에게 훨씬 더 쾌적하게 만들어 줄 수 있다.",
+      rationale: [
+        "핵심 요약 — 도심 나무는 그늘 제공을 넘어 햇빛 차단(표면 열 저장 감소)과 수증기 방출(주변 공기 냉각)의 두 가지 방식으로 거리를 식혀 준다.",
+        "정답 근거 (통념 → 반박) — ③ 앞 문장 'Most people assume that trees are helpful simply because they provide a cool spot to stand in the shade.'를 주어진 문장의 'However, ... in two different ways, not just by offering shade to pedestrians.'가 정면으로 뒤집는다.",
+        "정답 근거 (연결어) — ③ 바로 뒤 'First, ...'와 'Second, ...'가 주어진 문장의 'in two different ways'를 그대로 받아 구체화한다.",
+        "오답 포인트 — ①은 'this problem'이 앞 문장 열기를 가리키며, ②는 통념 문장이 아직 나오기 전이라 'However'가 올 수 없다.",
+        "오답 포인트 — ④는 'First'와 'Second' 사이를 끊고, ⑤는 'these two processes'가 앞 두 과정을 정리하므로 들어갈 수 없다."
+      ],
+      structure: "통념(나무=그늘만 제공) → [주어진 문장: 반박 및 두 가지 방식 예고] → First(차광으로 열 저장 감소) → Second(수증기 방출로 공기 냉각) → 마무리(거리 온도 하강)",
+      vocab: [["absorb", "(v.) 흡수하다"], ["concrete", "(n./adj.) 콘크리트, 콘크리트의"], ["sunset", "(n.) 해 질 녘, 일몰"], ["sidewalk", "(n.) 인도, 보도"], ["assume", "(v.) 가정하다, 추정하다"], ["pedestrian", "(n.) 보행자"], ["block", "(v.) 막다, 차단하다"], ["pavement", "(n.) 포장도로, 보도"], ["surface", "(n.) 표면"], ["vapor", "(n.) 수증기"], ["noticeably", "(adv.) 눈에 띄게, 현저하게"], ["resident", "(n.) 거주자, 주민"]]
     }
   };
 
