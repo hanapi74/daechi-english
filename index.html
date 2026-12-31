@@ -462,6 +462,7 @@
   .review-card h3 { margin: 0; font-size: 16px; color: var(--navy); line-height: 1.45; }
   .review-summary { margin: 0; font-size: 13.5px; color: var(--body); flex: 1; }
   .review-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+  .review-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
   .review-date { font-size: 12px; color: var(--muted); }
   .review-btn {
     display: inline-flex; align-items: center; justify-content: center;
@@ -1049,18 +1050,18 @@
   }
   #printSheet .ps-h2 { margin: 0 0 4mm; font-size: 13pt; font-weight: 800; }
   #printSheet .ps-answer {
-    margin: 0 0 4mm; padding: 3mm 4mm; border: 1pt solid #111; border-radius: 2mm;
-    font-size: 11pt; font-weight: 800;
+    margin: 0 0 3mm; padding: 2.4mm 4mm; border: 1pt solid #111; border-radius: 2mm;
+    font-size: 10.5pt; font-weight: 800;
   }
-  #printSheet .ps-sec { margin: 0 0 4mm; }
-  #printSheet .ps-sec-title { margin: 0 0 1.5mm; font-size: 10pt; font-weight: 800; }
-  #printSheet .ps-sec-body { margin: 0; font-size: 10pt; line-height: 1.65; }
-  #printSheet .ps-list { margin: 0; padding-left: 5mm; font-size: 9.8pt; line-height: 1.6; }
-  #printSheet .ps-list li { margin-bottom: 1mm; }
+  #printSheet .ps-sec { margin: 0 0 3mm; }
+  #printSheet .ps-sec-title { margin: 0 0 1mm; font-size: 9.8pt; font-weight: 800; }
+  #printSheet .ps-sec-body { margin: 0; font-size: 9.6pt; line-height: 1.58; }
+  #printSheet .ps-list { margin: 0; padding-left: 5mm; font-size: 9.3pt; line-height: 1.5; }
+  #printSheet .ps-list li { margin-bottom: 0.6mm; }
   #printSheet .ps-vocab { width: 100%; border-collapse: collapse; table-layout: fixed; }
   #printSheet .ps-vocab td {
-    width: 50%; padding: 1.6mm 2.5mm; border: 0.5pt solid #999;
-    font-size: 9.5pt; line-height: 1.4; vertical-align: top;
+    width: 50%; padding: 1.2mm 2.4mm; border: 0.5pt solid #999;
+    font-size: 9.2pt; line-height: 1.35; vertical-align: top;
   }
   #printSheet .ps-vocab strong { font-weight: 800; }
   #printSheet .ps-vocab span { color: #333; }
@@ -2491,6 +2492,10 @@
         foot.appendChild(dateEl);
       }
 
+      // 카드 하단 버튼은 한 묶음(.review-actions)으로 정렬해 줄바꿈 때도 깔끔하게 유지
+      const acts = document.createElement("div");
+      acts.className = "review-actions";
+
       if (interactive) {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -2501,7 +2506,7 @@
         } else {
           btn.addEventListener("click", () => openQuizModal(item.quizId));
         }
-        foot.appendChild(btn);
+        acts.appendChild(btn);
         if (item.type === "quiz") {
           const printBtn = document.createElement("button");
           printBtn.type = "button";
@@ -2509,7 +2514,7 @@
           printBtn.textContent = "🖨️ A4 인쇄";
           printBtn.setAttribute("aria-label", (item.title || "독해 문제") + " A4 인쇄");
           printBtn.addEventListener("click", () => printQuizIds([item.quizId]));
-          foot.appendChild(printBtn);
+          acts.appendChild(printBtn);
         }
         if (safeUrl) {
           const link = document.createElement("a");
@@ -2518,7 +2523,7 @@
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           link.textContent = "🔗 첨부 링크 열기";
-          foot.appendChild(link);
+          acts.appendChild(link);
         }
       } else if (safeUrl) {
         const ytId = item.type === "video" ? extractYouTubeId(url) : "";
@@ -2528,7 +2533,7 @@
           btn.className = "review-btn go";
           btn.textContent = meta.action;
           btn.addEventListener("click", () => openVideoModal(ytId, item.title || "강의 영상", url));
-          foot.appendChild(btn);
+          acts.appendChild(btn);
         } else {
           const link = document.createElement("a");
           link.className = "review-btn go";
@@ -2536,7 +2541,7 @@
           link.target = "_blank";
           link.rel = "noopener noreferrer";
           link.textContent = meta.action;
-          foot.appendChild(link);
+          acts.appendChild(link);
         }
       } else {
         const pending = document.createElement("button");
@@ -2544,9 +2549,10 @@
         pending.className = "review-btn pending";
         pending.disabled = true;
         pending.textContent = "🔗 링크 연결 대기";
-        foot.appendChild(pending);
+        acts.appendChild(pending);
       }
 
+      foot.appendChild(acts);
       card.appendChild(foot);
       reviewGrid.appendChild(card);
     });
