@@ -605,91 +605,8 @@
     .nav-links { gap: 10px; font-size: 12px; }
   }
 
-  /* 복습 자료실: A4 인쇄 버튼 · 전체 인쇄 툴바 */
-  .class-actions .go-archive-reading { flex: 1 1 100%; background: var(--teal); }
-  .archive-print-toolbar { margin: 0 0 14px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
-  .archive-print-toolbar[hidden] { display: none; }
-  .archive-print-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-    padding: 11px 18px; border-radius: 10px; border: 1px solid var(--navy);
-    background: var(--surface); color: var(--navy);
-    font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
-    transition: background .12s, color .12s, transform .1s;
-  }
-  .archive-print-btn:hover { background: var(--navy); color: #fff; }
-  .archive-print-btn:active { transform: translateY(1px); }
-  .review-btn.print { background: var(--surface); color: var(--navy); border: 1px solid var(--navy); }
-  .review-btn.print:hover { background: var(--navy); color: #fff; }
-  .quiz-print-btn {
-    padding: 11px 16px; border-radius: 10px; border: 1px solid var(--navy);
-    background: var(--surface); color: var(--navy);
-    font-family: inherit; font-size: 13.5px; font-weight: 700; cursor: pointer;
-  }
-  .quiz-print-btn:hover { background: var(--navy); color: #fff; }
-
-  /* ===== A4 흑백 인쇄 전용 시트 (#printSheet) ===== */
-  #printSheet { display: none; }
-  #printSheet .ps-page {
-    color: #111; background: #fff;
-    font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif;
-  }
-  #printSheet .ps-head {
-    display: flex; align-items: flex-end; justify-content: space-between; gap: 12px;
-    border-bottom: 1.5pt solid #111; padding-bottom: 3.5mm; margin-bottom: 4.5mm;
-  }
-  #printSheet .ps-title { margin: 0; font-size: 13pt; font-weight: 800; letter-spacing: -0.2pt; }
-  #printSheet .ps-name { flex: 0 0 auto; font-size: 9.5pt; font-weight: 600; color: #333; white-space: nowrap; }
-  #printSheet .ps-stem { margin: 0 0 3mm; font-size: 11pt; font-weight: 800; }
-  #printSheet .ps-passage {
-    margin: 0 0 4mm; padding: 4mm 4.5mm;
-    border: 1pt solid #333; border-radius: 2mm;
-    font-family: Georgia, "Times New Roman", "Noto Serif KR", serif;
-    font-size: 11pt; line-height: 1.75; color: #111;
-    white-space: pre-line;
-  }
-  #printSheet .ps-passage p { margin: 0 0 2.5mm; }
-  #printSheet .ps-passage p:last-child { margin-bottom: 0; }
-  #printSheet .ps-options { list-style: none; margin: 0 0 4.5mm; padding: 0; }
-  #printSheet .ps-options li {
-    display: flex; gap: 2.5mm; align-items: flex-start;
-    font-size: 10.5pt; line-height: 1.55; margin-bottom: 1.6mm;
-  }
-  #printSheet .ps-opt-mark { flex: 0 0 auto; font-weight: 800; }
-  #printSheet .ps-memo { border: 1pt dashed #777; border-radius: 2mm; padding: 3mm 4mm; min-height: 40mm; }
-  #printSheet .ps-memo-label { margin: 0 0 1.5mm; font-size: 9.5pt; font-weight: 800; color: #444; }
-  #printSheet .ps-memo-line { height: 7.5mm; border-bottom: 0.5pt dotted #999; }
-  #printSheet .ps-foot {
-    display: flex; justify-content: space-between; gap: 10mm;
-    margin-top: 4mm; padding-top: 2.5mm; border-top: 0.5pt solid #999;
-    font-size: 8.5pt; color: #555;
-  }
-  #printSheet .ps-h2 { margin: 0 0 4mm; font-size: 13pt; font-weight: 800; }
-  #printSheet .ps-answer {
-    margin: 0 0 3mm; padding: 2.4mm 4mm; border: 1pt solid #111; border-radius: 2mm;
-    font-size: 10.5pt; font-weight: 800;
-  }
-  #printSheet .ps-sec { margin: 0 0 3mm; }
-  #printSheet .ps-sec-title { margin: 0 0 1mm; font-size: 9.8pt; font-weight: 800; }
-  #printSheet .ps-sec-body { margin: 0; font-size: 9.6pt; line-height: 1.58; }
-  #printSheet .ps-list { margin: 0; padding-left: 5mm; font-size: 9.3pt; line-height: 1.5; }
-  #printSheet .ps-list li { margin-bottom: 0.6mm; }
-  #printSheet .ps-vocab { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  #printSheet .ps-vocab td {
-    width: 50%; padding: 1.2mm 2.4mm; border: 0.5pt solid #999;
-    font-size: 9.2pt; line-height: 1.35; vertical-align: top;
-  }
-  #printSheet .ps-vocab strong { font-weight: 800; }
-  #printSheet .ps-vocab span { color: #333; }
-
-  @media print {
-    @page { size: A4 portrait; margin: 14mm 15mm; }
-    html, body { background: #fff !important; color: #111 !important; padding: 0 !important; margin: 0 !important; }
-    body > *:not(#printSheet) { display: none !important; }
-    #printSheet { display: block !important; }
-    #printSheet, #printSheet * { box-shadow: none !important; text-shadow: none !important; background-image: none !important; background-color: transparent !important; }
-    #printSheet .ps-page + .ps-page { page-break-before: always; break-before: page; }
-    #printSheet .ps-sec, #printSheet .ps-vocab tr { page-break-inside: avoid; break-inside: avoid; }
-  }
+  /* 반 카드의 PDF 바로가기 버튼 */
+  .class-actions .go-pdf { flex: 1 1 100%; background: var(--teal); }
 </style>
 </head>
 <body>
@@ -754,7 +671,7 @@
         <!-- 정적 fallback: JS가 실행되지 않는 파일 미리보기(카톡 등)에서도 문제가 그대로 보이도록 -->
         <section class="study-block try-block">
           <div class="review-top">
-            <span class="review-class">모의고사반</span>
+            <span class="review-class">고1 실전 체험</span>
             <span class="review-type">🎧 실전 듣기 · 목적</span>
             <span class="review-date">2026-12-30</span>
           </div>
@@ -854,7 +771,7 @@
           <div class="class-actions">
             <button type="button" class="go-archive" data-class="기본문법">기본문법 복습 →</button>
             <button type="button" class="go-archive" data-class="기초독해">기초독해 복습 →</button>
-            <button type="button" class="go-archive go-archive-reading" data-class="고등기초반">고등기초반 독해 →</button>
+            <button type="button" class="go-archive go-pdf" data-class="기본독해">기본독해 PDF →</button>
           </div>
         </div>
       </article>
@@ -877,7 +794,6 @@
           </ul>
           <div class="class-actions">
             <button type="button" class="go-archive" data-class="기본독해">기본독해 복습 →</button>
-            <button type="button" class="go-archive" data-class="모의고사반">모의고사반 복습 →</button>
           </div>
         </div>
       </article>
@@ -890,10 +806,10 @@
     <div class="sec-header">
       <div class="sec-tag">REVIEW ARCHIVE</div>
       <h2>문법 · 독해 복습 자료실</h2>
-      <p>반에서 배운 문법·독해·모의고사 내용을 영역별로 골라 편하게 복습할 수 있어요.</p>
+      <p>반에서 배운 문법·독해 내용을 영역별로 골라 편하게 복습할 수 있어요.</p>
     </div>
 
-    <button type="button" class="archive-toggle" id="archiveToggle" aria-expanded="false" aria-controls="archivePanel">복습 자료 9개 보기 ▾</button>
+    <button type="button" class="archive-toggle" id="archiveToggle" aria-expanded="false" aria-controls="archivePanel">복습 자료 6개 보기 ▾</button>
 
     <div class="archive-panel" id="archivePanel" hidden>
       <div class="filter-bar" role="tablist" aria-label="영역별 복습 자료 필터">
@@ -902,12 +818,6 @@
         <button type="button" class="filter-btn" data-filter="기본문법" role="tab" aria-selected="false">기본문법</button>
         <button type="button" class="filter-btn" data-filter="기초독해" role="tab" aria-selected="false">기초독해</button>
         <button type="button" class="filter-btn" data-filter="기본독해" role="tab" aria-selected="false">기본독해</button>
-        <button type="button" class="filter-btn" data-filter="모의고사반" role="tab" aria-selected="false">모의고사반</button>
-        <button type="button" class="filter-btn" data-filter="고등기초반" role="tab" aria-selected="false">고등기초반</button>
-      </div>
-
-      <div class="archive-print-toolbar" id="archivePrintToolbar" hidden>
-        <button type="button" class="archive-print-btn" id="archivePrintAllBtn">🖨️ 고등기초반 전체 인쇄 (2회 · A4)</button>
       </div>
 
       <div class="archive-grid" id="reviewGrid" aria-live="polite"></div>
@@ -916,7 +826,7 @@
       <div class="archive-callout">
         <strong>안내</strong>
         <p>※ 공개 웹페이지에는 맛보기 영상·공개 학습자료만 올리시는 것을 권장해요. 수강생 전용 비공개 강의와 복습 완료 체크는 <strong>대치영어과외</strong> 복습방(로그인 기반)에서 운영하실 수 있어요.</p>
-        <p>※ 독해 카드는 [🖨️ A4 인쇄] 버튼으로 흑백 복사하기 좋은 문제지·해설지 2쪽으로 바로 출력할 수 있어요.</p>
+        <p>※ 기본독해 카드는 [📄 PDF 열기 · 인쇄] 버튼으로 흑백 인쇄용 A4 2쪽 PDF(문제지 1쪽 + 정답·해설·핵심 어휘 1쪽)를 바로 열 수 있어요.</p>
       </div>
     </div>
   </div>
@@ -970,8 +880,6 @@
   <a href="sms:01087947809" class="mb-sms">💬 문자 문의</a>
 </div>
 
-<div id="printSheet" aria-hidden="true"></div>
-
 <script>
   /* =====================================================================
      [ 복습 자료실 편집 가이드 ]
@@ -980,7 +888,7 @@
      (별도 서버 · 빌드 없이 이 파일만 수정하면 됩니다)
 
      각 항목 필드
-       class   : "기초문법" | "기본문법" | "기초독해" | "기본독해" | "모의고사반"  (복습 자료실 필터 탭과 연결)
+       class   : "기초문법" | "기본문법" | "기초독해" | "기본독해"  (복습 자료실 필터 탭과 연결)
        type    : "video" (유튜브 강의 영상) | "audio" (음성 파일) | "doc" (PDF · 자료)
                  | "listening" (실전 듣기 → 내장 MP3 재생 + 바로 풀기 모달) | "quiz" (실전 독해 → 웹에서 바로 풀기 모달)
        title   : 카드 제목
@@ -988,6 +896,7 @@
        url     : 실제 주소를 붙여넣기
                    · 유튜브   : 일반 시청 주소(.../watch 주소) 또는 공유 주소(youtu.be/영상ID)
                    · 음성·PDF : 구글 드라이브 · 네이버 MYBOX 등 공유 링크(주소 앞부분이 http:// 또는 https://)
+                   · 인쇄용 PDF : 이 사이트와 같은 폴더에 올린 "reading_day3.pdf" 형식의 파일명
                    · 비워 두면 "링크 연결 대기" 상태로 표시됩니다.
        date    : 날짜 표시 (선택 · 예: "2026-12-30")
        isSample: true 이면 "예시" 배지가 붙습니다.
@@ -999,6 +908,33 @@
      ※ 공개 웹페이지에는 맛보기·공개 자료만 올려 주세요.
      ===================================================================== */
   const REVIEW_ITEMS = [
+    {
+      class: "기본독해",
+      type: "doc",
+      title: "고1 모의고사 독해 · Day 3 (글의 순서 배열) · A4 인쇄용 PDF",
+      summary: "해충 공격을 받은 토마토 식물의 공기 중 화학 경고 신호와 이웃 식물의 방어. 문제지 1쪽 + 정답·해설·핵심 어휘 12개 1쪽, A4 흑백 2쪽 PDF로 바로 열어 저장·출력하세요.",
+      url: "reading_day3.pdf",
+      date: "2026-12-30",
+      isSample: false
+    },
+    {
+      class: "기본독해",
+      type: "doc",
+      title: "고1 모의고사 독해 · Day 4 (글의 요지 추론) · A4 인쇄용 PDF",
+      summary: "노트북 타이핑 대신 손글씨 요약이 장기 기억과 이해에 더 효과적인 이유. 문제지 1쪽 + 정답·해설·핵심 어휘 12개 1쪽, A4 흑백 2쪽 PDF로 바로 열어 저장·출력하세요.",
+      url: "reading_day4.pdf",
+      date: "2026-12-31",
+      isSample: false
+    },
+    {
+      class: "기본독해",
+      type: "doc",
+      title: "고1 모의고사 독해 · Day 5 (문장 삽입) · A4 인쇄용 PDF",
+      summary: "도시 가로수와 공원 나무가 여름철 열섬 현상을 완화하는 두 가지 원리(차광·증산). 문제지 1쪽 + 정답·해설·핵심 어휘 12개 1쪽, A4 흑백 2쪽 PDF로 바로 열어 저장·출력하세요.",
+      url: "reading_day5.pdf",
+      date: "2027-01-01",
+      isSample: false
+    },
     {
       class: "기초문법",
       type: "video",
@@ -1025,69 +961,6 @@
       url: "",
       date: "2026-12-30",
       isSample: true
-    },
-    {
-      class: "기본독해",
-      type: "doc",
-      title: "기본독해 유형별 핵심 정리 PDF (예시)",
-      summary: "주제·빈칸·순서·삽입 등 유형별 풀이 전략을 한 장으로 정리한 PDF 예시 카드입니다.",
-      url: "",
-      date: "2026-12-30",
-      isSample: true
-    },
-    {
-      class: "모의고사반",
-      type: "listening",
-      title: "고1 영어 듣기 실전 · 시작 안내 + 1번 (목적)",
-      summary: "실제 듣기 평가 시작 안내부터 1번 문제까지 MP3 음성으로 듣고, 여자가 한 말의 목적을 골라 바로 채점·대본(영/한)·핵심 어휘 4개까지 확인하세요.",
-      url: "",
-      date: "2026-12-30",
-      isSample: false,
-      listeningId: "intro_q01"
-    },
-    {
-      class: "모의고사반",
-      type: "quiz",
-      title: "고1 모의고사 독해 · Day 1 (빈칸 추론)",
-      summary: "발표·말하기에서 의도적인 침묵(pause)이 청중의 이해와 집중을 돕는 이유. 지문을 읽고 답을 고른 뒤 채점·해설·핵심 어휘 12개까지 바로 확인하세요.",
-      url: "",
-      date: "2026-12-28",
-      isSample: false,
-      quizId: "day1",
-      lectureBadge: "🎧 해설 강의 포함"
-    },
-    {
-      class: "고등기초반",
-      type: "quiz",
-      readingDay: 3,
-      title: "고1 모의고사 독해 · Day 3 (글의 순서 배열)",
-      summary: "해충 공격을 받은 토마토 식물의 공기 중 화학 경고 신호와 이웃 식물의 방어. 지문을 읽고 순서를 고른 뒤 채점·해설·핵심 어휘 12개 및 A4 인쇄까지 바로 이용하세요.",
-      url: "",
-      date: "2026-12-30",
-      isSample: false,
-      quizId: "day3"
-    },
-    {
-      class: "고등기초반",
-      type: "quiz",
-      readingDay: 4,
-      title: "고1 모의고사 독해 · Day 4 (글의 요지 추론)",
-      summary: "노트북 타이핑 대신 손글씨 요약이 장기 기억과 이해에 더 효과적인 이유. 지문을 읽고 요지를 고른 뒤 채점·해설·핵심 어휘 12개 및 A4 인쇄까지 바로 이용하세요.",
-      url: "",
-      date: "2026-12-31",
-      isSample: false,
-      quizId: "day4"
-    },
-    {
-      class: "고등기초반",
-      type: "quiz",
-      readingDay: 5,
-      title: "고1 모의고사 독해 · Day 5 (문장 삽입)",
-      summary: "도시 가로수와 공원 나무가 여름철 열섬 현상을 완화하는 두 가지 원리(차광·증산). 지문을 읽고 주어진 문장이 들어갈 위치를 고른 뒤 채점·해설·핵심 어휘 12개 및 A4 인쇄까지 바로 이용하세요.",
-      url: "",
-      date: "2027-01-01",
-      isSample: false,
-      quizId: "day5"
     }
   ];
 
@@ -1117,7 +990,7 @@
   ];
 
   // ===================== 반별 복습 자료실 =====================
-  const CLASS_NAMES = ["기초문법", "기본문법", "기초독해", "기본독해", "모의고사반", "고등기초반"];
+  const CLASS_NAMES = ["기초문법", "기본문법", "기초독해", "기본독해"];
   const TYPE_META = {
     video: { badge: "🎬 강의 영상", action: "▶ 강의 영상 보기" },
     audio: { badge: "🎧 음성 복습", action: "🎧 음성 파일 듣기" },
@@ -1138,6 +1011,11 @@
     } catch (err) {
       return false;
     }
+  }
+
+  // 같은 폴더에 올린 인쇄용 PDF(reading_day3.pdf 등)만 허용
+  function isSafeLocalPdf(value) {
+    return typeof value === "string" && /^reading_day\d+\.pdf$/.test(value.trim());
   }
 
   // 유튜브 주소에서 11자 영상 ID 추출 (watch · youtu.be · shorts · embed · live)
@@ -1183,30 +1061,6 @@
     return match ? parseInt(match[1], 10) : 0;
   }
 
-  // 현재 필터에 보이는 독해(quiz) 항목을 Day 오름차순으로
-  function currentQuizItems() {
-    return REVIEW_ITEMS
-      .filter(item => item && (currentFilter === "전체" || item.class === currentFilter))
-      .filter(item => item.type === "quiz" && item.quizId && QUIZ_ITEMS[item.quizId])
-      .map((item, index) => ({ item: item, index: index, day: quizReadingDay(item) }))
-      .sort((a, b) => (a.day - b.day) || (a.index - b.index))
-      .map(entry => entry.item);
-  }
-
-  // 목록 위의 [🖨️ 전체 인쇄] 툴바: 독해가 2회 이상일 때만 노출
-  function updateArchivePrintToolbar() {
-    const bar = document.getElementById("archivePrintToolbar");
-    const btn = document.getElementById("archivePrintAllBtn");
-    if (!bar || !btn) return;
-    const quizItems = currentQuizItems();
-    if (quizItems.length < 2) { bar.hidden = true; return; }
-    const label = currentFilter === "고등기초반"
-      ? "고등기초반 전체 인쇄"
-      : (currentFilter === "전체" ? "전체 독해 인쇄" : currentFilter + " 독해 인쇄");
-    btn.textContent = "🖨️ " + label + " (" + quizItems.length + "회 · A4)";
-    bar.hidden = false;
-  }
-
   function renderReviewItems() {
     reviewGrid.textContent = "";
     const rawItems = REVIEW_ITEMS.filter(item => item && (currentFilter === "전체" || item.class === currentFilter));
@@ -1223,10 +1077,11 @@
 
       const top = document.createElement("div");
       top.className = "review-top";
-      top.appendChild(makeBadge(CLASS_NAMES.indexOf(item.class) >= 0 ? item.class : "공통", "review-class"));
-      top.appendChild(makeBadge(meta.badge, "review-type"));
       const url = typeof item.url === "string" ? item.url.trim() : "";
-      const safeUrl = isSafeHttpUrl(url);
+      const localPdf = isSafeLocalPdf(url);
+      const safeUrl = isSafeHttpUrl(url) || localPdf;
+      top.appendChild(makeBadge(CLASS_NAMES.indexOf(item.class) >= 0 ? item.class : "공통", "review-class"));
+      top.appendChild(makeBadge(localPdf ? "📄 인쇄용 PDF" : meta.badge, "review-type"));
       const listening = (item.type === "listening" && item.listeningId && LISTENING_ITEMS[item.listeningId]) || null;
       const interactive = listening
         || (item.type === "quiz" && item.quizId && QUIZ_ITEMS[item.quizId]) || null;
@@ -1279,15 +1134,6 @@
           btn.addEventListener("click", () => openQuizModal(item.quizId));
         }
         acts.appendChild(btn);
-        if (item.type === "quiz") {
-          const printBtn = document.createElement("button");
-          printBtn.type = "button";
-          printBtn.className = "review-btn print";
-          printBtn.textContent = "🖨️ A4 인쇄";
-          printBtn.setAttribute("aria-label", (item.title || "독해 문제") + " A4 인쇄");
-          printBtn.addEventListener("click", () => printQuizIds([item.quizId]));
-          acts.appendChild(printBtn);
-        }
         if (safeUrl) {
           const link = document.createElement("a");
           link.className = "review-btn go";
@@ -1312,7 +1158,7 @@
           link.href = url;
           link.target = "_blank";
           link.rel = "noopener noreferrer";
-          link.textContent = meta.action;
+          link.textContent = localPdf ? "📄 PDF 열기 · 인쇄" : meta.action;
           acts.appendChild(link);
         }
       } else {
@@ -1328,7 +1174,6 @@
       card.appendChild(foot);
       reviewGrid.appendChild(card);
     });
-    updateArchivePrintToolbar();
   }
 
   function setArchiveFilter(name) {
@@ -1344,14 +1189,6 @@
   filterBtns.forEach(btn => {
     btn.addEventListener("click", () => setArchiveFilter(btn.dataset.filter));
   });
-
-  const archivePrintAllBtn = document.getElementById("archivePrintAllBtn");
-  if (archivePrintAllBtn) {
-    archivePrintAllBtn.addEventListener("click", () => {
-      const ids = currentQuizItems().map(item => item.quizId);
-      if (ids.length) printQuizIds(ids);
-    });
-  }
 
   // 복습 자료실 기본 접힘 토글: 버튼을 누르면 필터·복습 카드 패널이 펼쳐지고 접힙니다.
   const archiveToggle = document.getElementById("archiveToggle");
@@ -1515,66 +1352,6 @@
         ["strategic", "(adj.) 전략적인, 의도적인"],
         ["sink in", "(phr. v.) (말·생각이) 머리에 스며들다, 완전히 이해되다"]
       ]
-    },
-    day3: {
-      title: "고1 모의고사 독해 · Day 3 (글의 순서 배열)",
-      typeLabel: "글의 순서 배열",
-      date: "2026-12-30",
-      stem: "주어진 글 다음에 이어질 글의 순서로 가장 적절한 것을 고르시오.",
-      passage: "When a caterpillar begins to chew on the leaves of a tomato plant, the plant does not simply stay passive and accept the damage. Instead, it quickly produces special chemical signals and releases them into the air around it.\n\n(A) Specifically, they start making bitter-tasting chemicals that make their leaves unpleasant to insects. As a result, when caterpillars move on to those nearby plants, they often give up and search for food elsewhere.\n\n(B) Soon after these invisible messages float outward, neighboring tomato plants catch them through tiny openings in their leaves. Although they have not been attacked yet, they begin preparing their defenses right away.\n\n(C) Scientists used to think that such communication was unique to animals with voices or complex nervous systems. This quiet warning system, however, shows that even silent plants can actively protect one another.",
-      options: ["(A) - (C) - (B)", "(B) - (C) - (A)", "(B) - (A) - (C)", "(C) - (A) - (B)", "(C) - (B) - (A)"],
-      answer: 2,
-      answerText: "(B) - (A) - (C)",
-      interpretation: "애벌레가 토마토 식물의 잎을 갉아먹기 시작하면, 식물은 그저 수동적으로 피해를 받아들이지 않는다. 대신 빠르게 특수한 화학 신호를 만들어 주변 공기 중으로 방출한다. (B) 이 눈에 보이지 않는 메시지들이 바깥으로 퍼져 나간 직후, 이웃 토마토 식물들은 잎의 작은 구멍(기공)을 통해 이를 감지한다. 아직 공격받지 않았는데도 곧바로 방어 준비를 시작한다. (A) 구체적으로, 곤충에게 잎이 불쾌하게 느껴지도록 쓴맛이 나는 화학 물질을 만들기 시작한다. 그 결과 애벌레들이 주변 식물들로 옮겨 가면 포기하고 다른 곳에서 먹이를 찾는 경우가 많다. (C) 과학자들은 예전에 이런 의사소통이 목소리나 복잡한 신경계를 가진 동물에게만 고유하다고 생각했다. 그러나 이 조용한 경고 체계는 말 없는 식물도 서로를 능동적으로 보호할 수 있음을 보여 준다.",
-      rationale: [
-        "핵심 요약 — 애벌레의 공격을 받은 토마토 식물이 공기 중으로 화학 신호를 내보내면, 이웃 식물들이 이를 감지해 미리 쓴맛 물질을 만들어 방어한다.",
-        "연결 단서 (주어진 글 → B) — 주어진 글의 special chemical signals and releases them into the air를 (B)의 these invisible messages float outward가 바로 받는다.",
-        "연결 단서 (B → A) — (B) 끝의 they begin preparing their defenses right away를 (A)가 Specifically, they start making bitter-tasting chemicals로 구체화하고, neighboring tomato plants를 those nearby plants로 다시 가리킨다.",
-        "연결 단서 (A → C) — (C)의 This quiet warning system은 앞선 경고·방어 과정 전체를 정리하며, 목소리나 신경계를 가진 동물의 전유물로 여겼던 기존 통념을 뒤집어 글을 마무리한다.",
-        "오답 포인트 — (A) 첫 문장의 they는 주어진 글(단수 the plant)에 가리키는 대상이 없어 바로 올 수 없고, (B)-(C)-(A)는 Specifically가 가리킬 방어 설명과 끊어진다."
-      ],
-      structure: "주어진 글(화학 신호 방출) → (B)(이웃 식물의 감지와 방어 준비) → (A)(구체적 쓴맛 물질 방어) → (C)(동물 전유물 통념 반박 및 마무리)",
-      vocab: [["chew", "(v.) 씹다, 갉아먹다"], ["passive", "(a.) 수동적인"], ["release", "(v.) 방출하다, 내보내다"], ["invisible", "(a.) 눈에 보이지 않는"], ["float", "(v.) 떠다니다, 퍼지다"], ["neighboring", "(a.) 이웃의, 인접한"], ["opening", "(n.) 구멍, 틈(잎의 기공)"], ["defense", "(n.) 방어, 방어 수단"], ["bitter-tasting", "(a.) 쓴맛이 나는"], ["unpleasant", "(a.) 불쾌한, 맛없는"], ["unique", "(a.) 고유한, 특유한"], ["nervous system", "(n.) 신경계"]]
-    },
-    day4: {
-      title: "고1 모의고사 독해 · Day 4 (글의 요지 추론)",
-      typeLabel: "글의 요지 추론",
-      date: "2026-12-31",
-      stem: "다음 글의 요지로 가장 적절한 것은?",
-      passage: "When students take notes on a laptop during class, they can type almost every word the teacher says. At first glance, having a complete record looks like a huge advantage when preparing for exams. However, researchers have found that speed often works against deep learning. Because typing is so fast, laptop users tend to copy sentences mechanically without thinking carefully about what they mean. In contrast, students who write by hand cannot keep up with every spoken phrase. As a result, they are forced to listen more closely, select the most essential ideas, and rephrase them in their own words. This extra mental effort strengthens memory and improves comprehension. Therefore, a shorter handwritten summary frequently proves more effective for long-term study than a full typed transcript. Choosing the slower tool can actually help learners process information more actively and recall it later.",
-      options: ["핵심을 자기 말로 정리하게 하는 손글씨 필기가 장기 학습에 더 효과적이다.", "시험 대비를 위해서는 수업 내용을 빠짐없이 노트북으로 기록하는 것이 유리하다.", "디지털 기기의 활용 능력은 학업 성취도를 높이는 가장 중요한 요소이다.", "손글씨로 필기할 때는 속도를 높이는 연습을 반복해야 학습 효율이 올라간다.", "긴 요약본을 여러 번 읽는 것이 스스로 문제를 푸는 것보다 기억에 오래 남는다."],
-      answer: 0,
-      answerText: "핵심을 자기 말로 정리하게 하는 손글씨 필기가 장기 학습에 더 효과적이다.",
-      interpretation: "학생들이 수업 중 노트북으로 필기하면 선생님이 하는 말을 거의 다 받아 적을 수 있다. 언뜻 보기에 빠짐없는 기록은 시험 준비에 큰 장점처럼 보인다. 하지만 연구자들은 속도가 종종 깊은 학습에 불리하게 작용한다는 점을 밝혀냈다. 타이핑은 매우 빠르기 때문에 노트북 사용자는 문장의 의미를 깊이 생각하지 않고 기계적으로 옮겨 적는 경향이 있다. 반면 손으로 쓰는 학생들은 모든 말을 다 따라잡을 수 없다. 그 결과 더 귀 기울여 듣고, 가장 핵심적인 생각을 골라, 자기 말로 바꾸어 적게 된다. 이 추가적인 정신적 노력이 기억력을 강화하고 이해력을 높여 준다. 따라서 더 짧은 손글씨 요약본이 전체를 타이핑한 받아쓰기 기록보다 장기 학습에 더 효과적인 경우가 많다. 더 느린 도구를 선택하는 것이 오히려 학습자가 정보를 더 능동적으로 처리하고 나중에 기억해 내도록 도울 수 있다.",
-      rationale: [
-        "정답 ① — 후반부 Therefore, a shorter handwritten summary frequently proves more effective for long-term study than a full typed transcript. 와 rephrase them in their own words 가 ①과 정확히 맞닿아 있다.",
-        "오답 ② — 초반의 통념(At first glance, having a complete record looks like a huge advantage)을 However로 뒤집는 글이다.",
-        "오답 ③ — 디지털 기기 활용 능력과 학업 성취도의 일반적 관계는 지문에 없다.",
-        "오답 ④ — 손글씨의 장점은 속도가 아니라 느리기 때문에 생기는 능동적 정리 노력(extra mental effort)이다.",
-        "오답 ⑤ — 긴 요약본 반복 읽기와 문제 풀이 비교는 지문 밖 내용이다."
-      ],
-      structure: "통념(노트북 전체 기록의 장점) → 반박(However: 속도가 깊은 학습을 방해) → 대조(In contrast: 손글씨의 능동적 요약) → 결론(Therefore: 장기 학습에 더 효과적)",
-      vocab: [["complete", "(adj.) 완전한, 빠짐없는"], ["advantage", "(n.) 장점, 이점"], ["work against", "(phr. v.) ~에 불리하게 작용하다, 방해하다"], ["mechanically", "(adv.) 기계적으로, 생각 없이"], ["keep up with", "(phr. v.) ~을 따라가다, 속도를 맞추다"], ["phrase", "(n.) 구절, 말"], ["essential", "(adj.) 핵심적인, 필수적인"], ["rephrase", "(v.) 다른 말로 바꾸어 표현하다"], ["comprehension", "(n.) 이해(력)"], ["handwritten", "(adj.) 손으로 쓴, 손글씨의"], ["transcript", "(n.) 받아 적은 글, 녹취록(기록)"], ["recall", "(v.) 기억해 내다, 회상하다"]]
-    },
-    day5: {
-      title: "고1 모의고사 독해 · Day 5 (문장 삽입)",
-      typeLabel: "문장 삽입",
-      date: "2027-01-01",
-      stem: "글의 흐름으로 보아, 주어진 문장이 들어가기에 가장 적절한 곳을 고르시오.",
-      passage: "[주어진 문장]\nHowever, trees cool city streets in two different ways, not just by offering shade to pedestrians.\n\nSummer afternoons in big cities often feel much hotter than those in nearby countryside areas. Dark roads and concrete buildings absorb heat from the sun all day and slowly release it back into the air after sunset. ( ① ) To reduce this problem, many cities have begun planting more trees along sidewalks and inside small parks. ( ② ) Most people assume that trees are helpful simply because they provide a cool spot to stand in the shade. ( ③ ) First, their wide leaves block direct sunlight from reaching pavement and walls, preventing hard surfaces from storing as much heat. ( ④ ) Second, trees draw water from the soil and release it through their leaves as vapor, cooling the surrounding air like a natural mist. ( ⑤ ) Together, these two processes can noticeably lower street temperatures and make hot summer days far more comfortable for city residents.",
-      options: ["①", "②", "③", "④", "⑤"],
-      answer: 2,
-      answerText: "③",
-      interpretation: "대도시의 여름 오후는 인근 시골 지역보다 훨씬 더 덥게 느껴지는 경우가 많다. 어두운 도로와 콘크리트 건물은 하루 종일 태양열을 흡수했다가 해가 진 뒤 공기 중으로 천천히 다시 방출한다. 이 문제를 줄이기 위해 많은 도시가 인도와 작은 공원 안에 더 많은 나무를 심기 시작했다. 대부분의 사람은 나무가 그저 그늘에서 쉴 수 있는 시원한 자리를 제공하기 때문에 도움이 된다고 생각한다. [그러나 나무는 단순히 보행자에게 그늘을 제공하는 것뿐 아니라 두 가지 다른 방식으로 도시 거리를 식혀 준다.] 첫째, 넓은 잎이 직사광선이 포장도로와 벽에 닿는 것을 막아 단단한 표면이 열을 많이 저장하지 못하게 한다. 둘째, 나무는 흙에서 물을 끌어올려 잎을 통해 수증기로 방출하는데, 이는 천연 안개처럼 주변 공기를 식혀 준다. 이 두 과정이 합쳐져 동네 기온을 눈에 띄게 낮추고 무더운 여름날을 도시 주민들에게 훨씬 더 쾌적하게 만들어 줄 수 있다.",
-      rationale: [
-        "핵심 요약 — 도심 나무는 그늘 제공을 넘어 햇빛 차단(표면 열 저장 감소)과 수증기 방출(주변 공기 냉각)의 두 가지 방식으로 거리를 식혀 준다.",
-        "정답 근거 (통념 → 반박) — ③ 앞 문장 'Most people assume that trees are helpful simply because they provide a cool spot to stand in the shade.'를 주어진 문장의 'However, ... in two different ways, not just by offering shade to pedestrians.'가 정면으로 뒤집는다.",
-        "정답 근거 (연결어) — ③ 바로 뒤 'First, ...'와 'Second, ...'가 주어진 문장의 'in two different ways'를 그대로 받아 구체화한다.",
-        "오답 포인트 — ①은 'this problem'이 앞 문장 열기를 가리키며, ②는 통념 문장이 아직 나오기 전이라 'However'가 올 수 없다.",
-        "오답 포인트 — ④는 'First'와 'Second' 사이를 끊고, ⑤는 'these two processes'가 앞 두 과정을 정리하므로 들어갈 수 없다."
-      ],
-      structure: "통념(나무=그늘만 제공) → [주어진 문장: 반박 및 두 가지 방식 예고] → First(차광으로 열 저장 감소) → Second(수증기 방출로 공기 냉각) → 마무리(거리 온도 하강)",
-      vocab: [["absorb", "(v.) 흡수하다"], ["concrete", "(n./adj.) 콘크리트, 콘크리트의"], ["sunset", "(n.) 해 질 녘, 일몰"], ["sidewalk", "(n.) 인도, 보도"], ["assume", "(v.) 가정하다, 추정하다"], ["pedestrian", "(n.) 보행자"], ["block", "(v.) 막다, 차단하다"], ["pavement", "(n.) 포장도로, 보도"], ["surface", "(n.) 표면"], ["vapor", "(n.) 수증기"], ["noticeably", "(adv.) 눈에 띄게, 현저하게"], ["resident", "(n.) 거주자, 주민"]]
     }
   };
 
@@ -1709,19 +1486,19 @@
 
     const top = makeEl("div", "review-top");
     const reviewItem = findReviewItemByQuizId(quizId);
-    const classLabel = reviewItem && CLASS_NAMES.indexOf(reviewItem.class) >= 0 ? reviewItem.class : "모의고사반";
+    const classLabel = reviewItem && CLASS_NAMES.indexOf(reviewItem.class) >= 0 ? reviewItem.class : "기본독해";
     top.appendChild(makeBadge(classLabel, "review-class"));
     top.appendChild(makeBadge("✍️ 실전 독해 · " + quiz.typeLabel, "review-type"));
     if (quiz.date) top.appendChild(makeEl("span", "review-date", quiz.date));
     block.appendChild(top);
 
-    buildQuestionCard(block, quiz, "🔑 정답 · 해설 · 핵심 어휘(" + quiz.vocab.length + "개) 보기", undefined, quizId);
+    buildQuestionCard(block, quiz, "🔑 정답 · 해설 · 핵심 어휘(" + quiz.vocab.length + "개) 보기", undefined);
 
     studyBody.appendChild(block);
   }
 
   // 듣기 · 독해 공통 문제 영역: 발문 · 선지 · 채점하기 · 다시 풀기 · 해설 펼치기
-  function buildQuestionCard(block, quiz, explainLabel, addExtraExplain, printId) {
+  function buildQuestionCard(block, quiz, explainLabel, addExtraExplain) {
     block.appendChild(makeEl("p", "quiz-stem", quiz.stem));
     if (quiz.passage) block.appendChild(makeEl("p", "quiz-passage", quiz.passage));
 
@@ -1783,12 +1560,6 @@
     resetBtn.hidden = true;
     actions.appendChild(gradeBtn);
     actions.appendChild(resetBtn);
-    if (printId) {
-      const printBtn = makeEl("button", "quiz-print-btn", "🖨️ 이 문제 인쇄");
-      printBtn.type = "button";
-      printBtn.addEventListener("click", () => printQuizIds([printId]));
-      actions.appendChild(printBtn);
-    }
     block.appendChild(actions);
 
     const resultEl = makeEl("div", "quiz-result");
@@ -2006,7 +1777,7 @@
     const block = makeEl("section", "study-block");
 
     const top = makeEl("div", "review-top");
-    top.appendChild(makeBadge("모의고사반", "review-class"));
+    top.appendChild(makeBadge("고1 실전 체험", "review-class"));
     top.appendChild(makeBadge("🎧 실전 듣기 · " + listening.typeLabel, "review-type"));
     if (listening.date) top.appendChild(makeEl("span", "review-date", listening.date));
     block.appendChild(top);
@@ -2020,10 +1791,7 @@
     studyBody.appendChild(block);
   }
 
-  // ===================== A4 흑백 인쇄 전용 시트 (#printSheet) =====================
-  // 화면에서는 숨겨 두고, @media print 에서 #printSheet만 보여 A4 2쪽(문제지 → 정답·해설·어휘)으로 출력합니다.
-  const printSheet = document.getElementById("printSheet");
-
+  // ===================== 복습 자료 항목 찾기 =====================
   function findReviewItemByQuizId(quizId) {
     for (let i = 0; i < REVIEW_ITEMS.length; i++) {
       const it = REVIEW_ITEMS[i];
@@ -2031,148 +1799,6 @@
     }
     return null;
   }
-
-  function clearPrintSheet() {
-    if (printSheet) printSheet.textContent = "";
-  }
-
-  function psEl(tag, className, text) {
-    const node = document.createElement(tag);
-    if (className) node.className = className;
-    if (text !== undefined && text !== null) node.textContent = text;
-    return node;
-  }
-
-  function buildPrintHead(titleText, withNameLine) {
-    const head = psEl("div", "ps-head");
-    head.appendChild(psEl("h1", "ps-title", titleText));
-    if (withNameLine) head.appendChild(psEl("span", "ps-name", "이름: ________  날짜: ____.__.__"));
-    return head;
-  }
-
-  function buildPrintFoot(day, pageNo) {
-    const foot = psEl("div", "ps-foot");
-    foot.appendChild(psEl("span", "", "대치영어과외 · 010-8794-7809"));
-    foot.appendChild(psEl("span", "", "Day " + day + " · " + pageNo + " / 2"));
-    return foot;
-  }
-
-  // 1쪽: 문제지 (헤더·이름칸·발문·지문 박스·선지·메모/구문 분석 여백)
-  function buildPrintPage1(quiz, day) {
-    const page = psEl("section", "ps-page ps-p1");
-    page.appendChild(buildPrintHead("대치영어과외 · 고1 모의고사 독해 Day " + day + " (" + (quiz.typeLabel || "") + ")", true));
-
-    page.appendChild(psEl("p", "ps-stem", quiz.stem || ""));
-
-    const box = psEl("div", "ps-passage");
-    String(quiz.passage || "").split(/\n{2,}/).forEach(part => {
-      const text = part.trim();
-      if (text) box.appendChild(psEl("p", "", text));
-    });
-    page.appendChild(box);
-
-    const options = psEl("ol", "ps-options");
-    (quiz.options || []).forEach((text, idx) => {
-      const li = psEl("li");
-      li.appendChild(psEl("span", "ps-opt-mark", CIRCLED[idx] || ""));
-      li.appendChild(psEl("span", "ps-opt-text", text));
-      options.appendChild(li);
-    });
-    page.appendChild(options);
-
-    const memo = psEl("div", "ps-memo");
-    memo.appendChild(psEl("p", "ps-memo-label", "메모 / 구문 분석"));
-    for (let i = 0; i < 5; i++) memo.appendChild(psEl("div", "ps-memo-line"));
-    page.appendChild(memo);
-
-    page.appendChild(buildPrintFoot(day, 1));
-    return page;
-  }
-
-  // 2쪽: 정답 · 핵심 구조 · 전문 해석 · 정답 근거/오답 포인트 · 핵심 어휘 2열 표
-  function buildPrintPage2(quiz, day) {
-    const page = psEl("section", "ps-page ps-p2");
-    page.appendChild(buildPrintHead("Day " + day + " 정답 · 해설 · 핵심 어휘", false));
-
-    page.appendChild(psEl("p", "ps-answer", "정답 " + (CIRCLED[quiz.answer] || "") + " · " + (quiz.answerText || "")));
-
-    if (quiz.structure) {
-      const sec = psEl("div", "ps-sec");
-      sec.appendChild(psEl("h2", "ps-sec-title", "한눈에 보는 글의 구조"));
-      sec.appendChild(psEl("p", "ps-sec-body", quiz.structure));
-      page.appendChild(sec);
-    }
-
-    if (quiz.interpretation) {
-      const sec = psEl("div", "ps-sec");
-      sec.appendChild(psEl("h2", "ps-sec-title", "전문 해석"));
-      sec.appendChild(psEl("p", "ps-sec-body", quiz.interpretation));
-      page.appendChild(sec);
-    }
-
-    if (Array.isArray(quiz.rationale) && quiz.rationale.length) {
-      const sec = psEl("div", "ps-sec");
-      sec.appendChild(psEl("h2", "ps-sec-title", "정답 근거 · 오답 포인트"));
-      const list = psEl("ul", "ps-list");
-      quiz.rationale.forEach(line => list.appendChild(psEl("li", "", line)));
-      sec.appendChild(list);
-      page.appendChild(sec);
-    }
-
-    if (Array.isArray(quiz.vocab) && quiz.vocab.length) {
-      const sec = psEl("div", "ps-sec");
-      sec.appendChild(psEl("h2", "ps-sec-title", "핵심 어휘 " + quiz.vocab.length + "개"));
-      const table = psEl("table", "ps-vocab");
-      const tbody = document.createElement("tbody");
-      const half = Math.ceil(quiz.vocab.length / 2);
-      for (let r = 0; r < half; r++) {
-        const tr = document.createElement("tr");
-        [r, r + half].forEach(i => {
-          const td = document.createElement("td");
-          const pair = quiz.vocab[i];
-          if (pair) {
-            td.appendChild(psEl("strong", "", pair[0]));
-            td.appendChild(psEl("span", "", " " + (pair[1] || "")));
-          }
-          tr.appendChild(td);
-        });
-        tbody.appendChild(tr);
-      }
-      table.appendChild(tbody);
-      sec.appendChild(table);
-      page.appendChild(sec);
-    }
-
-    page.appendChild(buildPrintFoot(day, 2));
-    return page;
-  }
-
-  // 회차 순서대로 2쪽씩 채워 넣고, 실제로 채운 쪽 수를 돌려줍니다.
-  function buildPrintSheet(quizIds) {
-    if (!printSheet) return 0;
-    clearPrintSheet();
-    const ids = Array.isArray(quizIds) ? quizIds : [];
-    let pages = 0;
-    ids.forEach(quizId => {
-      const quiz = QUIZ_ITEMS[quizId];
-      if (!quiz) return;
-      const item = findReviewItemByQuizId(quizId);
-      const day = quizReadingDay(item) || quizReadingDay({ quizId: quizId, title: quiz.title });
-      printSheet.appendChild(buildPrintPage1(quiz, day));
-      printSheet.appendChild(buildPrintPage2(quiz, day));
-      pages += 2;
-    });
-    return pages;
-  }
-
-  function printQuizIds(quizIds) {
-    const pages = buildPrintSheet(quizIds);
-    if (!pages) return;
-    if (typeof window.print === "function") window.print();
-  }
-
-  // 인쇄 창을 닫으면(인쇄·취소 모두) 시트를 비워 화면을 원래대로 되돌립니다.
-  window.addEventListener("afterprint", clearPrintSheet);
 
   // ===================== 히어로 직후 인라인 듣기 체험 (#try-listening) =====================
   function renderInlineListening() {
@@ -2184,7 +1810,7 @@
     const block = makeEl("section", "study-block try-block");
 
     const top = makeEl("div", "review-top");
-    top.appendChild(makeBadge("모의고사반", "review-class"));
+    top.appendChild(makeBadge("고1 실전 체험", "review-class"));
     top.appendChild(makeBadge("🎧 실전 듣기 · " + listening.typeLabel, "review-type"));
     if (listening.date) top.appendChild(makeEl("span", "review-date", listening.date));
     block.appendChild(top);
@@ -2195,17 +1821,14 @@
     mount.appendChild(block);
   }
 
-  // 듣기 체험 바로 아래: 복습 자료실(REVIEW_ITEMS)의 독해 퀴즈(day1)로 바로 연결
+  // 듣기 체험 바로 아래: Day 1 독해 문제 바로 풀기 (QUIZ_ITEMS.day1)
   function renderTryReading() {
     const mount = document.getElementById("tryReadingMount");
     if (!mount) return;
     mount.textContent = "";
 
-    // #try-listening 바로 아래에는 Day 1 독해만 단독 노출 (고등기초반 Day 3·4는 복습 자료실에서)
-    const quizzes = REVIEW_ITEMS.filter(item =>
-      item && item.type === "quiz" && item.quizId === "day1" && QUIZ_ITEMS[item.quizId]
-    );
-    if (!quizzes.length) return;
+    const quiz = QUIZ_ITEMS.day1;
+    if (!quiz) return;
 
     const wrap = makeEl("div", "try-reading");
     wrap.setAttribute("role", "group");
@@ -2215,17 +1838,14 @@
     wrap.appendChild(label);
 
     const grid = makeEl("div", "try-reading-grid");
-    quizzes.forEach(item => {
-      const quiz = QUIZ_ITEMS[item.quizId];
-      const dayMatch = (quiz.title || item.title || "").match(/Day\s*\d+/i);
-      const dayLabel = dayMatch ? dayMatch[0] : item.quizId;
-      const btn = makeEl("button", "try-reading-card");
-      btn.type = "button";
-      btn.appendChild(makeEl("span", "try-reading-main", "고1 독해 · " + dayLabel));
-      btn.appendChild(makeEl("span", "try-reading-sub", quiz.typeLabel + " · 바로 풀기 →"));
-      btn.addEventListener("click", () => openQuizModal(item.quizId));
-      grid.appendChild(btn);
-    });
+    const dayMatch = (quiz.title || "").match(/Day\s*\d+/i);
+    const dayLabel = dayMatch ? dayMatch[0] : "Day 1";
+    const btn = makeEl("button", "try-reading-card");
+    btn.type = "button";
+    btn.appendChild(makeEl("span", "try-reading-main", "고1 독해 · " + dayLabel));
+    btn.appendChild(makeEl("span", "try-reading-sub", quiz.typeLabel + " · 바로 풀기 →"));
+    btn.addEventListener("click", () => openQuizModal("day1"));
+    grid.appendChild(btn);
     wrap.appendChild(grid);
     mount.appendChild(wrap);
   }
