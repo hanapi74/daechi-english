@@ -672,7 +672,7 @@
   /* 반 카드의 PDF 바로가기 버튼 */
   .class-actions .go-pdf { flex: 1 1 100%; background: var(--teal); }
 
-  /* 기본문법: 초간단 한 줄 목록 (단원 배지 · 제목 · PDF · 강의 슬롯) */
+  /* 기초문법 · 기본문법: 초간단 한 줄 목록 (단원 배지 · 제목 · PDF · 강의 슬롯) */
   .basic-grammar-btn { gap: 10px; white-space: normal; align-items: center; }
   .basic-unit-badge {
     flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
@@ -689,7 +689,7 @@
   }
   .basic-grammar-btn:hover .basic-grammar-title { color: var(--gold-dark); }
 
-  /* 기본문법 개념 팝업 (개념 정리 전용 · 퀴즈 UI 없음) */
+  /* 기초문법 · 기본문법 개념 팝업 (개념 정리 전용) */
   .grammar-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
   .grammar-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .grammar-head-info { flex: 1 1 240px; min-width: 0; }
@@ -944,7 +944,7 @@
       <p>반에서 배운 문법·독해 내용을 영역별로 골라 편하게 복습할 수 있어요.</p>
     </div>
 
-    <button type="button" class="archive-toggle" id="archiveToggle" aria-expanded="false" aria-controls="archivePanel">복습 자료 19개 보기 ▾</button>
+    <button type="button" class="archive-toggle" id="archiveToggle" aria-expanded="false" aria-controls="archivePanel">복습 자료 34개 보기 ▾</button>
 
     <div class="archive-panel" id="archivePanel" hidden>
       <div class="filter-bar" role="tablist" aria-label="영역별 복습 자료 필터">
@@ -968,6 +968,7 @@
         <p>※ 공개 웹페이지에는 맛보기 영상·공개 학습자료만 올리시는 것을 권장해요. 수강생 전용 비공개 강의와 복습 완료 체크는 <strong>대치영어과외</strong> 복습방(로그인 기반)에서 운영하실 수 있어요.</p>
         <p>※ 기본독해는 [문제 1]·[문제 2]·[문제 3]을 누르면 웹에서 바로 풀 수 있고, 옆 [PDF] 버튼으로 흑백 인쇄용 A4 2쪽 PDF(문제지 1쪽 + 정답·해설·핵심 어휘 1쪽)를 바로 열 수 있어요. 강의 파일을 올린 문제에는 [🎧 강의] 버튼이 함께 표시돼요.</p>
         <p>※ 기본문법은 단원 이름을 누르면 개념 정리가 팝업으로 열리고, 옆 [PDF] 버튼으로 인쇄용 A4 PDF를 바로 열 수 있어요. 강의 파일을 올린 단원에는 [🎧 강의] 버튼이 함께 표시돼요.</p>
+        <p>※ 기초문법도 단원 이름을 누르면 개념 정리가 팝업으로 열리고, 옆 [PDF] 버튼으로 인쇄용 A4 2쪽 PDF를 바로 열 수 있어요. 강의 파일을 올린 단원에는 [🎧 강의] 버튼이 함께 표시돼요.</p>
       </div>
     </div>
   </div>
@@ -1022,6 +1023,7 @@
 </div>
 
 <script src="grammar_data.js?v=1"></script>
+<script src="foundation_grammar_data.js?v=1"></script>
 <script>
   /* =====================================================================
      [ 복습 자료실 편집 가이드 ]
@@ -1034,13 +1036,13 @@
        type    : "video" (유튜브 강의 영상) | "audio" (음성 파일) | "doc" (PDF · 자료)
                  | "listening" (실전 듣기 → 내장 MP3 재생 + 바로 풀기 모달) | "quiz" (실전 독해 → 웹에서 바로 풀기 모달)
                  | "basicReading" (복습 자료실 초간단 한 줄 목록 → "문제 1" 클릭 시 풀기 모달 · 옆 PDF 버튼 · 강의 슬롯 · class는 "기본독해" 또는 "기초독해")
-                 | "grammarUnit" (기본문법 14단원 한 줄 목록 → "단원 N" 클릭 시 개념 팝업 · 옆 PDF 버튼 · 강의 슬롯 · concepts는 grammar_data.js의 window.GRAMMAR_UNITS)
+                 | "grammarUnit" (문법 단원 한 줄 목록 → "단원 N" 클릭 시 개념 팝업 · 옆 PDF 버튼 · 강의 슬롯 · 기본문법 14단원은 grammar_data.js의 window.GRAMMAR_UNITS, 기초문법 16단원은 foundation_grammar_data.js의 window.FOUNDATION_GRAMMAR_UNITS)
        title   : 카드 제목
        summary : 핵심 요약 (선택 · 한두 줄)
        url     : 실제 주소를 붙여넣기
                    · 유튜브   : 일반 시청 주소(.../watch 주소) 또는 공유 주소(youtu.be/영상ID)
                    · 음성·PDF : 구글 드라이브 · 네이버 MYBOX 등 공유 링크(주소 앞부분이 http:// 또는 https://)
-                   · 인쇄용 PDF : 이 사이트와 같은 폴더에 올린 "reading_day3.pdf"(기본독해) · "foundation_reading_1.pdf"(기초독해) · "grammar_unit01_parts_speech.pdf"(기본문법) 형식의 파일명
+                   · 인쇄용 PDF : 이 사이트와 같은 폴더에 올린 "reading_day3.pdf"(기본독해) · "foundation_reading_1.pdf"(기초독해) · "grammar_unit01_parts_speech.pdf"(기본문법) · "grammar_basic01_parts_sentence.pdf"(기초문법) 형식의 파일명
                    · 비워 두면 "링크 연결 대기" 상태로 표시됩니다.
        date    : 날짜 표시 (선택 · 예: "2026-12-30")
        isSample: true 이면 "예시" 배지가 붙습니다.
@@ -1049,10 +1051,10 @@
        quizId  : type이 "quiz" · "basicReading"일 때 QUIZ_ITEMS의 키 (예: "day1" · "basic1")
        problemNum : type이 "basicReading"일 때 목록에 표시할 문제 번호 (1, 2, 3 …)
        readingDay : type이 "basicReading"일 때 원본 독해 회차 (3, 4, 5 …)
-       lectureUrl : type이 "basicReading"·"grammarUnit"일 때 강의 슬롯 — 같은 폴더에 올린 "reading_day3_lecture.mp3" · "foundation_reading_1_lecture.mp3" · "grammar_unit05_lecture.mp3" 또는 https:// 강의 주소.
+       lectureUrl : type이 "basicReading"·"grammarUnit"일 때 강의 슬롯 — 같은 폴더에 올린 "reading_day3_lecture.mp3" · "foundation_reading_1_lecture.mp3" · "grammar_unit05_lecture.mp3" · "grammar_basic05_lecture.mp3" 또는 https:// 강의 주소.
                    비워 두면 목록·모달에 강의 버튼이 나타나지 않습니다.
-       unitNum : type이 "grammarUnit"일 때 단원 번호 (1~14)
-       unitKey : type이 "grammarUnit"일 때 grammar_data.js의 단원 키 ("u01"~"u14")
+       unitNum : type이 "grammarUnit"일 때 단원 번호 (기본문법 1~14 · 기초문법 1~16)
+       unitKey : type이 "grammarUnit"일 때 단원 키 — 기본문법 "u01"~"u14"(grammar_data.js) · 기초문법 "fg01"~"fg16"(foundation_grammar_data.js)
 
      ※ 주소가 http(s)가 아니거나 유튜브 영상ID 형식이 아니면 안전하게 무시합니다.
      ※ 공개 웹페이지에는 맛보기·공개 자료만 올려 주세요.
@@ -1075,15 +1077,22 @@
     { class: "기본문법", type: "grammarUnit", unitNum: 12, unitKey: "u12", title: "단원 12 · 전치사", url: "grammar_unit12_prepositions.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
     { class: "기본문법", type: "grammarUnit", unitNum: 13, unitKey: "u13", title: "단원 13 · 접속사", url: "grammar_unit13_conjunctions.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
     { class: "기본문법", type: "grammarUnit", unitNum: 14, unitKey: "u14", title: "단원 14 · 관계사", url: "grammar_unit14_relatives.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
-    {
-      class: "기초문법",
-      type: "video",
-      title: "기초문법 1강 · 문장 성분 이해하기 (예시)",
-      summary: "주어·동사·목적어·보어가 문장에서 어떤 역할을 하는지 정리한 예시 카드입니다. 실제 유튜브 주소를 url에 넣으면 바로 재생됩니다.",
-      url: "",
-      date: "2026-12-30",
-      isSample: true
-    },
+    { class: "기초문법", type: "grammarUnit", unitNum: 1, unitKey: "fg01", title: "단원 1 · 품사와 문장 성분", url: "grammar_basic01_parts_sentence.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 2, unitKey: "fg02", title: "단원 2 · 문장", url: "grammar_basic02_sentences.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 3, unitKey: "fg03", title: "단원 3 · 명사", url: "grammar_basic03_nouns.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 4, unitKey: "fg04", title: "단원 4 · 관사", url: "grammar_basic04_articles.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 5, unitKey: "fg05", title: "단원 5 · 대명사", url: "grammar_basic05_pronouns.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 6, unitKey: "fg06", title: "단원 6 · 형용사, 부사", url: "grammar_basic06_adj_adv.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 7, unitKey: "fg07", title: "단원 7 · 비교", url: "grammar_basic07_comparison.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 8, unitKey: "fg08", title: "단원 8 · 동사", url: "grammar_basic08_verbs.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 9, unitKey: "fg09", title: "단원 9 · 시제", url: "grammar_basic09_tense.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 10, unitKey: "fg10", title: "단원 10 · 조동사", url: "grammar_basic10_modals.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 11, unitKey: "fg11", title: "단원 11 · 의문사", url: "grammar_basic11_wh_questions.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 12, unitKey: "fg12", title: "단원 12 · to 부정사", url: "grammar_basic12_infinitives.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 13, unitKey: "fg13", title: "단원 13 · 동명사", url: "grammar_basic13_gerunds.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 14, unitKey: "fg14", title: "단원 14 · 전치사", url: "grammar_basic14_prepositions.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 15, unitKey: "fg15", title: "단원 15 · 접속사", url: "grammar_basic15_conjunctions.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기초문법", type: "grammarUnit", unitNum: 16, unitKey: "fg16", title: "단원 16 · 일치, 병렬, 어순, 동격, 중복", url: "grammar_basic16_agreement_style.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
     {
       class: "기초독해",
       type: "video",
@@ -1124,6 +1133,8 @@
   const CLASS_NAMES = ["기초문법", "기본문법", "기초독해", "기본독해"];
   // 기본문법 14단원 개념 데이터 (grammar_data.js에서 window.GRAMMAR_UNITS로 로드 · 없으면 빈 배열)
   const GRAMMAR_UNITS = (typeof window !== "undefined" && Array.isArray(window.GRAMMAR_UNITS)) ? window.GRAMMAR_UNITS : [];
+  // 기초문법 16단원 개념 데이터 (foundation_grammar_data.js에서 window.FOUNDATION_GRAMMAR_UNITS로 로드 · 없으면 빈 배열)
+  const FOUNDATION_GRAMMAR_UNITS = (typeof window !== "undefined" && Array.isArray(window.FOUNDATION_GRAMMAR_UNITS)) ? window.FOUNDATION_GRAMMAR_UNITS : [];
   const TYPE_META = {
     video: { badge: "🎬 강의 영상", action: "▶ 강의 영상 보기" },
     audio: { badge: "🎧 음성 복습", action: "🎧 음성 파일 듣기" },
@@ -1146,14 +1157,14 @@
     }
   }
 
-  // 같은 폴더에 올린 인쇄용 PDF만 허용 — 고1 독해(reading_day3.pdf) · 기초독해(foundation_reading_1.pdf) · 기본문법(grammar_unit01_parts_speech.pdf)
+  // 같은 폴더에 올린 인쇄용 PDF만 허용 — 고1 독해(reading_day3.pdf) · 기초독해(foundation_reading_1.pdf) · 기본문법(grammar_unit01_parts_speech.pdf) · 기초문법(grammar_basic01_parts_sentence.pdf)
   function isSafeLocalPdf(value) {
-    return typeof value === "string" && /^(?:(?:reading_day|foundation_reading_)\d+|grammar_unit\d+_[a-z0-9_]+)\.pdf$/.test(value.trim());
+    return typeof value === "string" && /^(?:(?:reading_day|foundation_reading_)\d+|grammar_(?:unit|basic)\d+_[a-z0-9_]+)\.pdf$/.test(value.trim());
   }
 
-  // 같은 폴더에 올린 강의 미디어만 허용 — reading_day3_lecture.mp3 · foundation_reading_1_lecture.mp3 · grammar_unit05_lecture.mp3
+  // 같은 폴더에 올린 강의 미디어만 허용 — reading_day3_lecture.mp3 · foundation_reading_1_lecture.mp3 · grammar_unit05_lecture.mp3 · grammar_basic05_lecture.mp3
   function isSafeLocalMedia(value) {
-    return typeof value === "string" && /^(?:(?:reading_day|foundation_reading_)\d+|grammar_unit\d+)_lecture\.(mp3|m4a|mp4)$/i.test(value.trim());
+    return typeof value === "string" && /^(?:(?:reading_day|foundation_reading_)\d+|grammar_(?:unit|basic)\d+)_lecture\.(mp3|m4a|mp4)$/i.test(value.trim());
   }
 
   // 강의 슬롯 주소: http(s) 링크 또는 로컬 강의 미디어만 통과, 아니면 빈 문자열
@@ -1168,19 +1179,35 @@
     return !!(item && item.type === "basicReading");
   }
 
-  // 기본문법 14단원 한 줄 목록 항목인지
+  // 문법 단원(기초문법 16단원 · 기본문법 14단원) 한 줄 목록 항목인지
   function isGrammarUnitItem(item) {
     return !!(item && item.type === "grammarUnit");
   }
 
-  // 단원 항목(unitKey·unitNum)에 대응하는 개념 데이터 찾기
+  // 기초문법 단원 항목인지 (unitKey가 "fg01"~"fg16" 형식이면 기초문법 · "u01"~"u14"는 기본문법)
+  function isFoundationGrammarItem(item) {
+    return !!(item && item.type === "grammarUnit" && typeof item.unitKey === "string" && /^fg\d{2}$/.test(item.unitKey));
+  }
+
+  // 단원 종류에 맞는 반 이름표
+  function grammarSeriesLabel(item) {
+    return isFoundationGrammarItem(item) ? "기초문법" : "기본문법";
+  }
+
+  // 단원 항목(unitKey·unitNum)에 대응하는 개념 데이터 찾기 — "fgNN"은 FOUNDATION_GRAMMAR_UNITS, "uNN"은 GRAMMAR_UNITS에서만 찾는다
   function findGrammarUnit(item) {
     if (!item) return null;
-    for (let i = 0; i < GRAMMAR_UNITS.length; i++) {
-      const unit = GRAMMAR_UNITS[i];
+    const rawKey = typeof item.unitKey === "string" ? item.unitKey : "";
+    // "fg"로 시작하는 unitKey는 형식이 어긋나도 기본문법(GRAMMAR_UNITS)으로 넘어가지 않게 기초문법 쪽에서만 찾는다
+    const foundation = isFoundationGrammarItem(item) || /^fg/i.test(rawKey);
+    const pool = foundation ? FOUNDATION_GRAMMAR_UNITS : GRAMMAR_UNITS;
+    const prefix = foundation ? "fg" : "u";
+    for (let i = 0; i < pool.length; i++) {
+      const unit = pool[i];
       if (!unit || typeof unit !== "object") continue;
-      const key = "u" + (unit.num < 10 ? "0" + unit.num : String(unit.num));
-      if ((item.unitKey && item.unitKey === key) || (typeof item.unitNum === "number" && item.unitNum === unit.num)) return unit;
+      const key = prefix + (unit.num < 10 ? "0" + unit.num : String(unit.num));
+      if (rawKey && rawKey === key) return unit;
+      if (!foundation && typeof item.unitNum === "number" && item.unitNum === unit.num) return unit;
     }
     return null;
   }
@@ -1267,7 +1294,7 @@
     return row;
   }
 
-  // 기본문법 한 줄 목록 행: 왼쪽 "단원 N" 배지 + 단원 제목 버튼(클릭 → 개념 팝업) · 오른쪽 "PDF" 버튼(+ 강의 슬롯은 채워졌을 때만)
+  // 문법 단원(기초문법 · 기본문법) 한 줄 목록 행: 왼쪽 "단원 N" 배지 + 단원 제목 버튼(클릭 → 개념 팝업) · 오른쪽 "PDF" 버튼(+ 강의 슬롯은 채워졌을 때만)
   function buildGrammarRow(item) {
     const row = makeEl("div", "basic-row basic-grammar-row");
     const unit = findGrammarUnit(item);
@@ -1303,7 +1330,7 @@
     return row;
   }
 
-  // 한 줄 목록 항목(기본문법 단원 · 기본독해 항목)에 맞는 행 만들기
+  // 한 줄 목록 항목(문법 단원 · 기본독해 항목)에 맞는 행 만들기
   function buildBasicItemRow(item) {
     return isGrammarUnitItem(item) ? buildGrammarRow(item) : buildBasicRow(item);
   }
@@ -1312,7 +1339,7 @@
     reviewGrid.textContent = "";
     if (basicList) basicList.textContent = "";
     const rawItems = REVIEW_ITEMS.filter(item => item && (currentFilter === "전체" || item.class === currentFilter));
-    // 한 줄 목록(.basic-list): 기본문법 단원 1→14와 기본독해 항목 1→3을 번호 오름차순으로, 나머지는 카드 그리드에 그립니다.
+    // 한 줄 목록(.basic-list): 문법 단원(기초문법 1→16 · 기본문법 1→14)과 기본독해 항목 1→3을 번호 오름차순으로, 나머지는 카드 그리드에 그립니다.
     const grammarItems = rawItems
       .filter(isGrammarUnitItem)
       .slice()
@@ -2218,7 +2245,7 @@
     });
   }
 
-  // ===================== 기본문법 개념 모달 (개념 정리 전용) =====================
+  // ===================== 문법 개념 모달 (기초문법 · 기본문법 · 개념 정리 전용) =====================
   function openGrammarModal(item, opts) {
     if (!item) return;
     stopStudyAudio();
@@ -2246,7 +2273,7 @@
     const block = makeEl("section", "study-block grammar-block");
 
     const top = makeEl("div", "grammar-meta");
-    top.appendChild(makeBadge("기본문법", "review-class"));
+    top.appendChild(makeBadge(grammarSeriesLabel(item), "review-class"));
     const pages = unit && typeof unit.pages === "number" && unit.pages > 0 ? unit.pages : 0;
     top.appendChild(makeBadge("📘 개념 정리" + (pages ? " · A4 " + pages + "쪽" : ""), "review-type"));
     if (item.date) top.appendChild(makeEl("span", "review-date", item.date));
@@ -2254,7 +2281,7 @@
 
     const head = makeEl("div", "grammar-head");
     const info = makeEl("div", "grammar-head-info");
-    const titleText = item.title || (unit && grammarText(unit.title) ? "단원 " + unit.num + " · " + grammarText(unit.title) : "기본문법");
+    const titleText = item.title || (unit && grammarText(unit.title) ? "단원 " + unit.num + " · " + grammarText(unit.title) : grammarSeriesLabel(item));
     info.appendChild(makeEl("h3", "grammar-title", titleText));
     const summary = unit ? grammarText(unit.summary) : "";
     if (summary) info.appendChild(makeEl("p", "grammar-summary", summary));
@@ -2290,7 +2317,7 @@
         lectureAudio.className = "listen-audio lecture-audio";
         lectureAudio.setAttribute("playsinline", "");
         lectureAudio.setAttribute("webkit-playsinline", "");
-        lectureAudio.setAttribute("aria-label", (item.title || "기본문법") + " 강의 듣기");
+        lectureAudio.setAttribute("aria-label", (item.title || grammarSeriesLabel(item)) + " 강의 듣기");
         const lectureSource = document.createElement("source");
         lectureSource.src = lectureUrl;
         lectureSource.type = /\.(m4a|mp4)(\?|#|$)/i.test(lectureUrl) ? "audio/mp4" : "audio/mpeg";
