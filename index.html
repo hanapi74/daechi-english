@@ -701,7 +701,7 @@
         고3 수능 실전까지 1등급을 쉽게 맞춰 온 체계적인 로드맵으로 시작하세요.
       </p>
       <div class="hero-btns">
-        <a href="#try-listening" class="btn btn-gold">🎧 54초 듣기 바로 체험</a>
+        <a href="#try-listening" class="btn btn-gold">🎧 53초 듣기 바로 체험</a>
         <a href="tel:01087947809" class="btn btn-outline-w">📞 010-8794-7809 상담</a>
       </div>
     </div>
@@ -727,7 +727,7 @@
   <div class="wrap">
     <div class="try-card">
       <div class="try-head">
-        <span class="try-badge">🎧 무료 실전 체험 · 54초</span>
+        <span class="try-badge">🎧 무료 실전 체험 · 53초</span>
         <h2 id="tryListeningTitle">고1 영어 듣기 실전</h2>
         <p class="try-sub">듣기 시작 안내부터 1번(목적) 문제까지 — 재생, 구간 이동, 채점, 영·한 대본까지 한 번에 체험해 보세요.</p>
       </div>
@@ -740,11 +740,11 @@
             <span class="review-date">2026-12-30</span>
           </div>
           <h3 class="try-static-title">고1 영어 듣기 실전 · 시작 안내 + 1번 (목적)</h3>
-          <p class="study-lead">🎧 듣기 음성 (0:54)</p>
+          <p class="study-lead">🎧 듣기 음성 (0:53)</p>
           <audio class="listen-audio" controls playsinline preload="metadata">
-            <source src="intro_q01.mp3" type="audio/mpeg">
+            <source src="intro_q01.mp3?v=2" type="audio/mpeg">
           </audio>
-          <p class="listen-guide">구간 안내 — 0:00 안내 · 0:18 발문 · 0:25 영어 담화</p>
+          <p class="listen-guide">구간 안내 — 0:00 안내 · 0:17 발문 · 0:24 영어 담화</p>
           <p class="listen-guide">재생 버튼을 누르면 바로 들을 수 있고, 채점·대본·해설은 이 화면에서 그대로 작동합니다.</p>
           <p class="quiz-stem">1번. 다음을 듣고, 여자가 한 말의 목적으로 가장 적절한 것을 고르시오.</p>
           <div class="quiz-options">
@@ -1729,7 +1729,7 @@
   // 듣기 MP3는 같은 폴더의 실제 파일 intro_q01.mp3 를 그대로 재생합니다 —
   // 웹 서버(https)에서 Accept-Ranges 스트리밍으로 iOS Safari·카톡 인앱 브라우저까지 바로 재생됩니다.
   const LISTENING_AUDIO = {
-    intro_q01: "intro_q01.mp3"
+    intro_q01: "intro_q01.mp3?v=2"
   };
 
   // 고1 영어 듣기 실전 — answer는 0-indexed (0=① … 4=⑤), segments의 time은 초 단위 점프 지점
@@ -1738,13 +1738,13 @@
       title: "고1 영어 듣기 실전 · 시작 안내 + 1번 (목적)",
       typeLabel: "목적",
       date: "2026-12-30",
-      durationLabel: "0:54",
+      durationLabel: "0:53",
       audioKey: "intro_q01",
-      guide: "구간 안내 — 0:00 안내 · 0:18 발문 · 0:25 영어 담화",
+      guide: "구간 안내 — 0:00 안내 · 0:17 발문 · 0:24 영어 담화",
       segments: [
         { label: "처음부터", time: 0, stamp: "0:00" },
-        { label: "1번 발문", time: 18, stamp: "0:18" },
-        { label: "영어 담화", time: 25, stamp: "0:25" }
+        { label: "1번 발문", time: 17, stamp: "0:17" },
+        { label: "영어 담화", time: 24, stamp: "0:24" }
       ],
       stem: "1번. 다음을 듣고, 여자가 한 말의 목적으로 가장 적절한 것을 고르시오.",
       options: [
@@ -2179,7 +2179,7 @@
     audio.addEventListener("error", showListeningAudioError(errorNote));
     audioWrap.appendChild(audio);
     audioWrap.appendChild(errorNote);
-    audioWrap.appendChild(makeEl("p", "listen-guide", listening.guide || "0:00 안내 · 0:18 발문 · 0:25 영어 담화"));
+    audioWrap.appendChild(makeEl("p", "listen-guide", listening.guide || "0:00 안내 · 0:17 발문 · 0:24 영어 담화"));
     const segRow = makeEl("div", "listen-segs");
     (listening.segments || []).forEach(seg => {
       const segBtn = makeEl("button", "listen-seg-btn", seg.label + " " + seg.stamp);
