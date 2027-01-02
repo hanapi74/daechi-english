@@ -671,6 +671,77 @@
 
   /* 반 카드의 PDF 바로가기 버튼 */
   .class-actions .go-pdf { flex: 1 1 100%; background: var(--teal); }
+
+  /* 기본문법: 초간단 한 줄 목록 (단원 배지 · 제목 · PDF · 강의 슬롯) */
+  .basic-grammar-btn { gap: 10px; white-space: normal; align-items: center; }
+  .basic-unit-badge {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    min-width: 54px; padding: 4px 9px; border-radius: 8px;
+    background: var(--navy); color: #fff;
+    font-size: 12.5px; font-weight: 800; line-height: 1.35;
+    white-space: nowrap;
+  }
+  .basic-grammar-btn:hover .basic-unit-badge { background: var(--gold-dark); }
+  .basic-grammar-title {
+    flex: 1 1 auto; min-width: 0;
+    font-size: 17px; font-weight: 800; letter-spacing: -0.2px; line-height: 1.35;
+    color: var(--navy); word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .basic-grammar-btn:hover .basic-grammar-title { color: var(--gold-dark); }
+
+  /* 기본문법 개념 팝업 (개념 정리 전용 · 퀴즈 UI 없음) */
+  .grammar-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .grammar-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  .grammar-head-info { flex: 1 1 240px; min-width: 0; }
+  .grammar-title { margin: 0 0 6px; font-size: 19px; font-weight: 800; color: var(--navy); line-height: 1.35; letter-spacing: -0.3px; word-break: keep-all; }
+  .grammar-summary { margin: 0; font-size: 14px; line-height: 1.65; color: var(--body); word-break: keep-all; }
+  .grammar-head-actions { flex: 0 0 auto; display: flex; align-items: center; gap: 8px; }
+  .grammar-pdf-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 40px; padding: 8px 14px; border-radius: 9px; white-space: nowrap; text-decoration: none;
+    background: var(--gold-soft); color: var(--gold-dark);
+    border: 1px solid var(--gold); font-size: 13px; font-weight: 800;
+  }
+  .grammar-pdf-link:hover { background: var(--gold); color: var(--navy); }
+  .grammar-section {
+    margin-top: 14px; padding: 16px 16px 14px;
+    border: 1px solid var(--border); border-radius: 12px; background: var(--ivory);
+  }
+  .grammar-section-heading { margin: 0 0 8px; font-size: 15.5px; font-weight: 800; color: var(--navy); line-height: 1.45; word-break: keep-all; }
+  .grammar-points { margin: 0 0 4px; padding-left: 18px; font-size: 13.8px; line-height: 1.65; color: var(--body); }
+  .grammar-points li { margin-bottom: 5px; word-break: keep-all; overflow-wrap: anywhere; }
+  .grammar-table-wrap {
+    margin: 10px 0 4px; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+  }
+  .grammar-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 13px; line-height: 1.55; }
+  .grammar-table th, .grammar-table td {
+    padding: 8px 10px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+    text-align: left; vertical-align: top;
+  }
+  .grammar-table th:last-child, .grammar-table td:last-child { border-right: 0; }
+  .grammar-table tr:last-child td { border-bottom: 0; }
+  .grammar-table th { background: var(--navy); color: #fff; font-weight: 800; white-space: nowrap; }
+  .grammar-table tbody tr:nth-child(even) td { background: var(--surface-alt); }
+  .grammar-table td:first-child { font-weight: 700; color: var(--navy); white-space: nowrap; }
+  .grammar-examples { margin: 10px 0 4px; display: flex; flex-direction: column; gap: 6px; }
+  .grammar-ex { padding: 8px 12px; border-left: 3px solid var(--gold); border-radius: 0 8px 8px 0; background: var(--surface); }
+  .grammar-ex-en { display: block; font-size: 13.8px; font-weight: 700; color: var(--navy); line-height: 1.55; overflow-wrap: anywhere; }
+  .grammar-ex-ko { display: block; margin-top: 2px; font-size: 12.8px; color: var(--body); line-height: 1.55; word-break: keep-all; }
+  .grammar-tip {
+    margin: 10px 0 0; padding: 9px 12px; border-radius: 9px;
+    background: var(--gold-soft); border: 1px solid #eadcb8;
+    font-size: 13px; line-height: 1.6; color: #5c4415; word-break: keep-all;
+  }
+  .grammar-tip strong { margin-right: 6px; color: var(--gold-dark); }
+  @media (max-width: 420px) {
+    .basic-unit-badge { min-width: 46px; padding: 3px 7px; font-size: 11.5px; }
+    .basic-grammar-title { font-size: 15.5px; }
+    .study-body { padding: 16px 14px 22px; }
+    .study-block { padding: 14px 12px 12px; }
+    .grammar-title { font-size: 17px; }
+    .grammar-section { padding: 13px 12px 12px; }
+  }
 </style>
 </head>
 <body>
@@ -873,7 +944,7 @@
       <p>반에서 배운 문법·독해 내용을 영역별로 골라 편하게 복습할 수 있어요.</p>
     </div>
 
-    <button type="button" class="archive-toggle" id="archiveToggle" aria-expanded="false" aria-controls="archivePanel">복습 자료 6개 보기 ▾</button>
+    <button type="button" class="archive-toggle" id="archiveToggle" aria-expanded="false" aria-controls="archivePanel">복습 자료 19개 보기 ▾</button>
 
     <div class="archive-panel" id="archivePanel" hidden>
       <div class="filter-bar" role="tablist" aria-label="영역별 복습 자료 필터">
@@ -896,6 +967,7 @@
         <strong>안내</strong>
         <p>※ 공개 웹페이지에는 맛보기 영상·공개 학습자료만 올리시는 것을 권장해요. 수강생 전용 비공개 강의와 복습 완료 체크는 <strong>대치영어과외</strong> 복습방(로그인 기반)에서 운영하실 수 있어요.</p>
         <p>※ 기본독해는 [문제 1]·[문제 2]·[문제 3]을 누르면 웹에서 바로 풀 수 있고, 옆 [PDF] 버튼으로 흑백 인쇄용 A4 2쪽 PDF(문제지 1쪽 + 정답·해설·핵심 어휘 1쪽)를 바로 열 수 있어요. 강의 파일을 올린 문제에는 [🎧 강의] 버튼이 함께 표시돼요.</p>
+        <p>※ 기본문법은 단원 이름을 누르면 개념 정리가 팝업으로 열리고, 옆 [PDF] 버튼으로 인쇄용 A4 PDF를 바로 열 수 있어요. 강의 파일을 올린 단원에는 [🎧 강의] 버튼이 함께 표시돼요.</p>
       </div>
     </div>
   </div>
@@ -949,6 +1021,7 @@
   <a href="sms:01087947809" class="mb-sms">💬 문자 문의</a>
 </div>
 
+<script src="grammar_data.js?v=1"></script>
 <script>
   /* =====================================================================
      [ 복습 자료실 편집 가이드 ]
@@ -961,12 +1034,13 @@
        type    : "video" (유튜브 강의 영상) | "audio" (음성 파일) | "doc" (PDF · 자료)
                  | "listening" (실전 듣기 → 내장 MP3 재생 + 바로 풀기 모달) | "quiz" (실전 독해 → 웹에서 바로 풀기 모달)
                  | "basicReading" (복습 자료실 초간단 한 줄 목록 → "문제 1" 클릭 시 풀기 모달 · 옆 PDF 버튼 · 강의 슬롯 · class는 "기본독해" 또는 "기초독해")
+                 | "grammarUnit" (기본문법 14단원 한 줄 목록 → "단원 N" 클릭 시 개념 팝업 · 옆 PDF 버튼 · 강의 슬롯 · concepts는 grammar_data.js의 window.GRAMMAR_UNITS)
        title   : 카드 제목
        summary : 핵심 요약 (선택 · 한두 줄)
        url     : 실제 주소를 붙여넣기
                    · 유튜브   : 일반 시청 주소(.../watch 주소) 또는 공유 주소(youtu.be/영상ID)
                    · 음성·PDF : 구글 드라이브 · 네이버 MYBOX 등 공유 링크(주소 앞부분이 http:// 또는 https://)
-                   · 인쇄용 PDF : 이 사이트와 같은 폴더에 올린 "reading_day3.pdf"(기본독해) · "foundation_reading_1.pdf"(기초독해) · "grammar_unit1_verb_patterns.pdf"(기본문법) 형식의 파일명
+                   · 인쇄용 PDF : 이 사이트와 같은 폴더에 올린 "reading_day3.pdf"(기본독해) · "foundation_reading_1.pdf"(기초독해) · "grammar_unit01_parts_speech.pdf"(기본문법) 형식의 파일명
                    · 비워 두면 "링크 연결 대기" 상태로 표시됩니다.
        date    : 날짜 표시 (선택 · 예: "2026-12-30")
        isSample: true 이면 "예시" 배지가 붙습니다.
@@ -975,8 +1049,10 @@
        quizId  : type이 "quiz" · "basicReading"일 때 QUIZ_ITEMS의 키 (예: "day1" · "basic1")
        problemNum : type이 "basicReading"일 때 목록에 표시할 문제 번호 (1, 2, 3 …)
        readingDay : type이 "basicReading"일 때 원본 독해 회차 (3, 4, 5 …)
-       lectureUrl : type이 "basicReading"일 때 강의 슬롯 — 같은 폴더에 올린 "reading_day3_lecture.mp3" · "foundation_reading_1_lecture.mp3" 또는 https:// 강의 주소.
+       lectureUrl : type이 "basicReading"·"grammarUnit"일 때 강의 슬롯 — 같은 폴더에 올린 "reading_day3_lecture.mp3" · "foundation_reading_1_lecture.mp3" · "grammar_unit05_lecture.mp3" 또는 https:// 강의 주소.
                    비워 두면 목록·모달에 강의 버튼이 나타나지 않습니다.
+       unitNum : type이 "grammarUnit"일 때 단원 번호 (1~14)
+       unitKey : type이 "grammarUnit"일 때 grammar_data.js의 단원 키 ("u01"~"u14")
 
      ※ 주소가 http(s)가 아니거나 유튜브 영상ID 형식이 아니면 안전하게 무시합니다.
      ※ 공개 웹페이지에는 맛보기·공개 자료만 올려 주세요.
@@ -985,6 +1061,20 @@
     { class: "기본독해", type: "basicReading", problemNum: 1, readingDay: 3, title: "문제 1", quizId: "basic1", url: "reading_day3.pdf", lectureUrl: "", date: "2026-12-30", isSample: false },
     { class: "기본독해", type: "basicReading", problemNum: 2, readingDay: 4, title: "문제 2", quizId: "basic2", url: "reading_day4.pdf", lectureUrl: "", date: "2026-12-31", isSample: false },
     { class: "기본독해", type: "basicReading", problemNum: 3, readingDay: 5, title: "문제 3", quizId: "basic3", url: "reading_day5.pdf", lectureUrl: "", date: "2027-01-01", isSample: false },
+    { class: "기본문법", type: "grammarUnit", unitNum: 1, unitKey: "u01", title: "단원 1 · 품사, 구, 절, 문장", url: "grammar_unit01_parts_speech.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기본문법", type: "grammarUnit", unitNum: 2, unitKey: "u02", title: "단원 2 · 명사와 관사", url: "grammar_unit02_nouns_articles.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기본문법", type: "grammarUnit", unitNum: 3, unitKey: "u03", title: "단원 3 · 대명사", url: "grammar_unit03_pronouns.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기본문법", type: "grammarUnit", unitNum: 4, unitKey: "u04", title: "단원 4 · 형용사, 부사, 비교", url: "grammar_unit04_adj_adv_comp.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기본문법", type: "grammarUnit", unitNum: 5, unitKey: "u05", title: "단원 5 · 동사, 시제", url: "grammar_unit05_verbs_tense.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기본문법", type: "grammarUnit", unitNum: 6, unitKey: "u06", title: "단원 6 · 태 (능동태와 수동태)", url: "grammar_unit06_voice.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기본문법", type: "grammarUnit", unitNum: 7, unitKey: "u07", title: "단원 7 · 조동사", url: "grammar_unit07_modals.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기본문법", type: "grammarUnit", unitNum: 8, unitKey: "u08", title: "단원 8 · 가정법", url: "grammar_unit08_subjunctive.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기본문법", type: "grammarUnit", unitNum: 9, unitKey: "u09", title: "단원 9 · 일치, 병렬, 도치, 강조, 동격", url: "grammar_unit09_agreement_special.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기본문법", type: "grammarUnit", unitNum: 10, unitKey: "u10", title: "단원 10 · 부정사, 동명사, 분사", url: "grammar_unit10_verbals_core.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기본문법", type: "grammarUnit", unitNum: 11, unitKey: "u11", title: "단원 11 · 준동사 심화", url: "grammar_unit11_verbals_adv.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기본문법", type: "grammarUnit", unitNum: 12, unitKey: "u12", title: "단원 12 · 전치사", url: "grammar_unit12_prepositions.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기본문법", type: "grammarUnit", unitNum: 13, unitKey: "u13", title: "단원 13 · 접속사", url: "grammar_unit13_conjunctions.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
+    { class: "기본문법", type: "grammarUnit", unitNum: 14, unitKey: "u14", title: "단원 14 · 관계사", url: "grammar_unit14_relatives.pdf", lectureUrl: "", date: "2027-01-02", isSample: false },
     {
       class: "기초문법",
       type: "video",
@@ -993,15 +1083,6 @@
       url: "",
       date: "2026-12-30",
       isSample: true
-    },
-    {
-      class: "기본문법",
-      type: "doc",
-      title: "기본문법 Unit 1 · 동사와 문장의 형식 (PDF)",
-      summary: "1~5형식 핵심 정리, 사역·지각동사, 혼동 동사를 한눈에 담은 A4 3쪽 자체 교재입니다.",
-      url: "grammar_unit1_verb_patterns.pdf",
-      date: "2027-01-02",
-      isSample: false
     },
     {
       class: "기초독해",
@@ -1041,6 +1122,8 @@
 
   // ===================== 반별 복습 자료실 =====================
   const CLASS_NAMES = ["기초문법", "기본문법", "기초독해", "기본독해"];
+  // 기본문법 14단원 개념 데이터 (grammar_data.js에서 window.GRAMMAR_UNITS로 로드 · 없으면 빈 배열)
+  const GRAMMAR_UNITS = (typeof window !== "undefined" && Array.isArray(window.GRAMMAR_UNITS)) ? window.GRAMMAR_UNITS : [];
   const TYPE_META = {
     video: { badge: "🎬 강의 영상", action: "▶ 강의 영상 보기" },
     audio: { badge: "🎧 음성 복습", action: "🎧 음성 파일 듣기" },
@@ -1063,14 +1146,14 @@
     }
   }
 
-  // 같은 폴더에 올린 인쇄용 PDF만 허용 — 고1 독해(reading_day3.pdf) · 기초독해(foundation_reading_1.pdf) · 기본문법(grammar_unit1_verb_patterns.pdf)
+  // 같은 폴더에 올린 인쇄용 PDF만 허용 — 고1 독해(reading_day3.pdf) · 기초독해(foundation_reading_1.pdf) · 기본문법(grammar_unit01_parts_speech.pdf)
   function isSafeLocalPdf(value) {
     return typeof value === "string" && /^(?:(?:reading_day|foundation_reading_)\d+|grammar_unit\d+_[a-z0-9_]+)\.pdf$/.test(value.trim());
   }
 
-  // 같은 폴더에 올린 강의 미디어만 허용 — reading_day3_lecture.mp3 · foundation_reading_1_lecture.mp3
+  // 같은 폴더에 올린 강의 미디어만 허용 — reading_day3_lecture.mp3 · foundation_reading_1_lecture.mp3 · grammar_unit05_lecture.mp3
   function isSafeLocalMedia(value) {
-    return typeof value === "string" && /^(reading_day|foundation_reading_)\d+_lecture\.(mp3|m4a|mp4)$/i.test(value.trim());
+    return typeof value === "string" && /^(?:(?:reading_day|foundation_reading_)\d+|grammar_unit\d+)_lecture\.(mp3|m4a|mp4)$/i.test(value.trim());
   }
 
   // 강의 슬롯 주소: http(s) 링크 또는 로컬 강의 미디어만 통과, 아니면 빈 문자열
@@ -1083,6 +1166,23 @@
   // 기본독해 한 줄 목록 항목인지
   function isBasicReadingItem(item) {
     return !!(item && item.type === "basicReading");
+  }
+
+  // 기본문법 14단원 한 줄 목록 항목인지
+  function isGrammarUnitItem(item) {
+    return !!(item && item.type === "grammarUnit");
+  }
+
+  // 단원 항목(unitKey·unitNum)에 대응하는 개념 데이터 찾기
+  function findGrammarUnit(item) {
+    if (!item) return null;
+    for (let i = 0; i < GRAMMAR_UNITS.length; i++) {
+      const unit = GRAMMAR_UNITS[i];
+      if (!unit || typeof unit !== "object") continue;
+      const key = "u" + (unit.num < 10 ? "0" + unit.num : String(unit.num));
+      if ((item.unitKey && item.unitKey === key) || (typeof item.unitNum === "number" && item.unitNum === unit.num)) return unit;
+    }
+    return null;
   }
 
   // 유튜브 주소에서 11자 영상 ID 추출 (watch · youtu.be · shorts · embed · live)
@@ -1167,25 +1267,71 @@
     return row;
   }
 
+  // 기본문법 한 줄 목록 행: 왼쪽 "단원 N" 배지 + 단원 제목 버튼(클릭 → 개념 팝업) · 오른쪽 "PDF" 버튼(+ 강의 슬롯은 채워졌을 때만)
+  function buildGrammarRow(item) {
+    const row = makeEl("div", "basic-row basic-grammar-row");
+    const unit = findGrammarUnit(item);
+    const unitNum = item.unitNum ? String(item.unitNum) : "";
+    const label = item.title || ("단원 " + unitNum);
+    const unitTitle = unit && typeof unit.title === "string" && unit.title
+      ? unit.title
+      : label.replace(/^단원\s*\d+\s*·\s*/, "");
+    const unitBtn = makeEl("button", "basic-problem-btn basic-grammar-btn");
+    unitBtn.type = "button";
+    unitBtn.appendChild(makeEl("span", "basic-unit-badge", "단원 " + unitNum));
+    unitBtn.appendChild(makeEl("span", "basic-grammar-title", unitTitle));
+    unitBtn.addEventListener("click", () => openGrammarModal(item));
+    row.appendChild(unitBtn);
+
+    const acts = makeEl("div", "basic-row-actions");
+    const pdfUrl = typeof item.url === "string" ? item.url.trim() : "";
+    if (isSafeLocalPdf(pdfUrl)) {
+      const pdfBtn = makeEl("a", "basic-pdf-btn", "PDF");
+      pdfBtn.href = pdfUrl;
+      pdfBtn.target = "_blank";
+      pdfBtn.rel = "noopener noreferrer";
+      acts.appendChild(pdfBtn);
+    }
+    const lectureUrl = safeLectureUrl(item.lectureUrl);
+    if (lectureUrl) {
+      const lecBtn = makeEl("button", "basic-lecture-btn", "🎧 강의");
+      lecBtn.type = "button";
+      lecBtn.addEventListener("click", () => openGrammarModal(item, { focusLecture: true }));
+      acts.appendChild(lecBtn);
+    }
+    row.appendChild(acts);
+    return row;
+  }
+
+  // 한 줄 목록 항목(기본문법 단원 · 기본독해 항목)에 맞는 행 만들기
+  function buildBasicItemRow(item) {
+    return isGrammarUnitItem(item) ? buildGrammarRow(item) : buildBasicRow(item);
+  }
+
   function renderReviewItems() {
     reviewGrid.textContent = "";
     if (basicList) basicList.textContent = "";
     const rawItems = REVIEW_ITEMS.filter(item => item && (currentFilter === "전체" || item.class === currentFilter));
-    // 기본독해는 문제 번호 오름차순으로 한 줄 목록(.basic-list)에, 나머지는 카드 그리드에 그립니다.
-    const basicItems = rawItems
+    // 한 줄 목록(.basic-list): 기본문법 단원 1→14와 기본독해 항목 1→3을 번호 오름차순으로, 나머지는 카드 그리드에 그립니다.
+    const grammarItems = rawItems
+      .filter(isGrammarUnitItem)
+      .slice()
+      .sort((a, b) => (a.unitNum || 0) - (b.unitNum || 0));
+    const readingItems = rawItems
       .filter(isBasicReadingItem)
       .slice()
       .sort((a, b) => ((a.problemNum || 0) - (b.problemNum || 0)) || ((a.readingDay || 0) - (b.readingDay || 0)));
+    const basicItems = grammarItems.concat(readingItems);
     // 독해(quiz) 항목은 회차 오름차순(Day 3 → Day 4 → …)으로, 나머지는 원래 순서 유지
     const items = rawItems
-      .filter(item => !isBasicReadingItem(item))
+      .filter(item => !isBasicReadingItem(item) && !isGrammarUnitItem(item))
       .map((item, index) => ({ item: item, index: index, day: item.type === "quiz" ? quizReadingDay(item) : 0 }))
       .sort((a, b) => (a.day - b.day) || (a.index - b.index))
       .map(entry => entry.item);
     archiveEmpty.hidden = rawItems.length > 0;
     if (basicSection) basicSection.hidden = basicItems.length === 0;
-    // 한 줄 목록은 반(class)과 상관없이 type === "basicReading"이면 그립니다.
-    // 전체 보기에서만 어느 반 문제인지 알 수 있게 반 이름을 붙입니다(한 반이면 위쪽 라벨 하나, 여러 반이면 반별로 나눠 표시).
+    // 한 줄 목록은 반(class)과 상관없이 type === "grammarUnit" · "basicReading"이면 그립니다.
+    // 전체 보기에서만 어느 반 자료인지 알 수 있게 반 이름을 붙입니다(한 반이면 위쪽 라벨 하나, 여러 반이면 반별로 나눠 표시).
     const basicClasses = [];
     basicItems.forEach(item => { if (basicClasses.indexOf(item.class) < 0) basicClasses.push(item.class); });
     if (basicList) {
@@ -1194,10 +1340,10 @@
           const group = basicItems.filter(item => item.class === cls);
           if (!group.length) return;
           basicList.appendChild(makeEl("p", "basic-group-label", cls));
-          group.forEach(item => basicList.appendChild(buildBasicRow(item)));
+          group.forEach(item => basicList.appendChild(buildBasicItemRow(item)));
         });
       } else {
-        basicItems.forEach(item => basicList.appendChild(buildBasicRow(item)));
+        basicItems.forEach(item => basicList.appendChild(buildBasicItemRow(item)));
       }
     }
     if (basicSectionLabel) {
@@ -2070,6 +2216,178 @@
       gradeBtn.disabled = false;
       resetBtn.hidden = true;
     });
+  }
+
+  // ===================== 기본문법 개념 모달 (개념 정리 전용) =====================
+  function openGrammarModal(item, opts) {
+    if (!item) return;
+    stopStudyAudio();
+    lastFocusedStudy = document.activeElement;
+    studyModalTitle.textContent = item.title || ("단원 " + (item.unitNum || ""));
+    buildGrammarModal(item, opts);
+    openStudyModal();
+    // 목록의 [🎧 강의]로 열었으면 모달 안 강의 영역으로 바로 스크롤
+    if (opts && opts.focusLecture && typeof studyBody.querySelector === "function") {
+      const lecture = studyBody.querySelector(".grammar-lecture");
+      if (lecture && typeof lecture.scrollIntoView === "function") {
+        try { lecture.scrollIntoView({ block: "center" }); } catch (err) {}
+      }
+    }
+  }
+
+  // 문자열이면 그대로, 아니면 빈 문자열 (개념 데이터 방어적 읽기)
+  function grammarText(value) {
+    return typeof value === "string" ? value : "";
+  }
+
+  function buildGrammarModal(item, opts) {
+    studyBody.textContent = "";
+    const unit = findGrammarUnit(item);
+    const block = makeEl("section", "study-block grammar-block");
+
+    const top = makeEl("div", "grammar-meta");
+    top.appendChild(makeBadge("기본문법", "review-class"));
+    const pages = unit && typeof unit.pages === "number" && unit.pages > 0 ? unit.pages : 0;
+    top.appendChild(makeBadge("📘 개념 정리" + (pages ? " · A4 " + pages + "쪽" : ""), "review-type"));
+    if (item.date) top.appendChild(makeEl("span", "review-date", item.date));
+    block.appendChild(top);
+
+    const head = makeEl("div", "grammar-head");
+    const info = makeEl("div", "grammar-head-info");
+    const titleText = item.title || (unit && grammarText(unit.title) ? "단원 " + unit.num + " · " + grammarText(unit.title) : "기본문법");
+    info.appendChild(makeEl("h3", "grammar-title", titleText));
+    const summary = unit ? grammarText(unit.summary) : "";
+    if (summary) info.appendChild(makeEl("p", "grammar-summary", summary));
+    head.appendChild(info);
+
+    // 우측 PDF 버튼 (item.url이 안전한 로컬 PDF일 때만)
+    const headActs = makeEl("div", "grammar-head-actions");
+    const pdfUrl = typeof item.url === "string" ? item.url.trim() : "";
+    if (isSafeLocalPdf(pdfUrl)) {
+      const pdfLink = makeEl("a", "grammar-pdf-link", "📄 PDF 열기 · 인쇄");
+      pdfLink.href = pdfUrl;
+      pdfLink.target = "_blank";
+      pdfLink.rel = "noopener noreferrer";
+      headActs.appendChild(pdfLink);
+    }
+    head.appendChild(headActs);
+    block.appendChild(head);
+
+    // 강의 슬롯 (lectureUrl이 채워졌을 때만 · 비어 있으면 아무것도 그리지 않음)
+    const lectureUrl = safeLectureUrl(item.lectureUrl);
+    if (lectureUrl) {
+      const isMedia = isSafeLocalMedia(lectureUrl) || /\.(mp3|m4a|mp4)(\?|#|$)/i.test(lectureUrl);
+      const lecture = document.createElement("details");
+      lecture.className = "quiz-lecture grammar-lecture";
+      lecture.open = !!(opts && opts.focusLecture);
+      lecture.appendChild(makeEl("summary", "", "🎧 단원 강의 듣기"));
+      const lecBody = makeEl("div", "lecture-body");
+      lecBody.appendChild(makeEl("p", "lecture-note", "개념 정리를 소리로 한 번 더 확인해 보세요."));
+      if (isMedia) {
+        const lectureAudio = document.createElement("audio");
+        lectureAudio.controls = true;
+        lectureAudio.preload = "metadata";
+        lectureAudio.className = "listen-audio lecture-audio";
+        lectureAudio.setAttribute("playsinline", "");
+        lectureAudio.setAttribute("webkit-playsinline", "");
+        lectureAudio.setAttribute("aria-label", (item.title || "기본문법") + " 강의 듣기");
+        const lectureSource = document.createElement("source");
+        lectureSource.src = lectureUrl;
+        lectureSource.type = /\.(m4a|mp4)(\?|#|$)/i.test(lectureUrl) ? "audio/mp4" : "audio/mpeg";
+        lectureAudio.appendChild(lectureSource);
+        lecBody.appendChild(lectureAudio);
+      } else {
+        const lecLink = makeEl("a", "lecture-link", "🎧 강의 열기 ↗");
+        lecLink.href = lectureUrl;
+        lecLink.target = "_blank";
+        lecLink.rel = "noopener noreferrer";
+        lecBody.appendChild(lecLink);
+      }
+      lecture.appendChild(lecBody);
+      lecture.addEventListener("toggle", () => {
+        if (!lecture.open) {
+          lecture.querySelectorAll("audio").forEach(audio => {
+            try { audio.pause(); } catch (err) {}
+          });
+        }
+      });
+      block.appendChild(lecture);
+    }
+
+    // 본문: sections[] 순서대로 개념 카드 (제목 · 포인트 · 표 · 예문 · 팁)
+    const sections = unit && Array.isArray(unit.sections) ? unit.sections : [];
+    sections.forEach(section => {
+      if (!section || typeof section !== "object") return;
+      const card = makeEl("article", "grammar-section");
+
+      const heading = grammarText(section.heading);
+      if (heading) card.appendChild(makeEl("h4", "grammar-section-heading", heading));
+
+      if (Array.isArray(section.points) && section.points.length) {
+        const ul = makeEl("ul", "grammar-points");
+        section.points.forEach(point => {
+          const text = grammarText(point);
+          if (text) ul.appendChild(makeEl("li", "", text));
+        });
+        if (ul.children.length) card.appendChild(ul);
+      }
+
+      const table = section.table;
+      if (table && typeof table === "object" && Array.isArray(table.headers) && table.headers.length) {
+        const wrap = makeEl("div", "grammar-table-wrap");
+        const tbl = makeEl("table", "grammar-table");
+        const thead = document.createElement("thead");
+        const headRow = document.createElement("tr");
+        table.headers.forEach(cell => {
+          const th = makeEl("th", "", grammarText(cell) || String(cell === undefined || cell === null ? "" : cell));
+          th.setAttribute("scope", "col");
+          headRow.appendChild(th);
+        });
+        thead.appendChild(headRow);
+        tbl.appendChild(thead);
+        if (Array.isArray(table.rows) && table.rows.length) {
+          const tbody = document.createElement("tbody");
+          table.rows.forEach(row => {
+            if (!Array.isArray(row)) return;
+            const tr = document.createElement("tr");
+            row.forEach(cell => {
+              tr.appendChild(makeEl("td", "", grammarText(cell) || String(cell === undefined || cell === null ? "" : cell)));
+            });
+            tbody.appendChild(tr);
+          });
+          tbl.appendChild(tbody);
+        }
+        wrap.appendChild(tbl);
+        card.appendChild(wrap);
+      }
+
+      if (Array.isArray(section.examples) && section.examples.length) {
+        const exWrap = makeEl("div", "grammar-examples");
+        section.examples.forEach(ex => {
+          if (!ex || typeof ex !== "object") return;
+          const en = grammarText(ex.en);
+          const ko = grammarText(ex.ko);
+          if (!en && !ko) return;
+          const exEl = makeEl("div", "grammar-ex");
+          if (en) exEl.appendChild(makeEl("strong", "grammar-ex-en", en));
+          if (ko) exEl.appendChild(makeEl("span", "grammar-ex-ko", ko));
+          exWrap.appendChild(exEl);
+        });
+        if (exWrap.children.length) card.appendChild(exWrap);
+      }
+
+      const tipText = grammarText(section.tip);
+      if (tipText) {
+        const tip = makeEl("aside", "grammar-tip");
+        tip.appendChild(makeEl("strong", "", "💡 TIP"));
+        tip.appendChild(makeEl("span", "", tipText));
+        card.appendChild(tip);
+      }
+
+      block.appendChild(card);
+    });
+
+    studyBody.appendChild(block);
   }
 
   // ===================== 듣기 실전 모달 =====================
