@@ -966,7 +966,7 @@
        url     : 실제 주소를 붙여넣기
                    · 유튜브   : 일반 시청 주소(.../watch 주소) 또는 공유 주소(youtu.be/영상ID)
                    · 음성·PDF : 구글 드라이브 · 네이버 MYBOX 등 공유 링크(주소 앞부분이 http:// 또는 https://)
-                   · 인쇄용 PDF : 이 사이트와 같은 폴더에 올린 "reading_day3.pdf"(기본독해) · "foundation_reading_1.pdf"(기초독해) 형식의 파일명
+                   · 인쇄용 PDF : 이 사이트와 같은 폴더에 올린 "reading_day3.pdf"(기본독해) · "foundation_reading_1.pdf"(기초독해) · "grammar_unit1_verb_patterns.pdf"(기본문법) 형식의 파일명
                    · 비워 두면 "링크 연결 대기" 상태로 표시됩니다.
        date    : 날짜 표시 (선택 · 예: "2026-12-30")
        isSample: true 이면 "예시" 배지가 붙습니다.
@@ -996,12 +996,12 @@
     },
     {
       class: "기본문법",
-      type: "audio",
-      title: "기본문법 핵심 어법 음성 정리 (예시)",
-      summary: "관계사·분사·수동태 등 헷갈리기 쉬운 어법을 짧게 듣고 정리하는 음성 자료의 예시 카드입니다.",
-      url: "",
-      date: "2026-12-30",
-      isSample: true
+      type: "doc",
+      title: "기본문법 Unit 1 · 동사와 문장의 형식 (PDF)",
+      summary: "1~5형식 핵심 정리, 사역·지각동사, 혼동 동사를 한눈에 담은 A4 3쪽 자체 교재입니다.",
+      url: "grammar_unit1_verb_patterns.pdf",
+      date: "2027-01-02",
+      isSample: false
     },
     {
       class: "기초독해",
@@ -1063,9 +1063,9 @@
     }
   }
 
-  // 같은 폴더에 올린 인쇄용 PDF만 허용 — 고1 독해(reading_day3.pdf) · 중3 기초독해(foundation_reading_1.pdf)
+  // 같은 폴더에 올린 인쇄용 PDF만 허용 — 고1 독해(reading_day3.pdf) · 기초독해(foundation_reading_1.pdf) · 기본문법(grammar_unit1_verb_patterns.pdf)
   function isSafeLocalPdf(value) {
-    return typeof value === "string" && /^(reading_day|foundation_reading_)\d+\.pdf$/.test(value.trim());
+    return typeof value === "string" && /^(?:(?:reading_day|foundation_reading_)\d+|grammar_unit\d+_[a-z0-9_]+)\.pdf$/.test(value.trim());
   }
 
   // 같은 폴더에 올린 강의 미디어만 허용 — reading_day3_lecture.mp3 · foundation_reading_1_lecture.mp3
